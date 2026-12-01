@@ -1,0 +1,50 @@
+name: Test acceso a la Sheet
+
+on:
+  push:
+    branches: [test/acceso-sheet]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install google-auth requests
+      - name: Leer cabeceras y numero de filas (sin datos personales)
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          SHEET_ID: 1Vy5PuzBZwBlg4r4mIK98eX0_NfDpTTRVkxvXL_tVGuw
+        run: |
+          python - <<'PY'
+          import json, os, sys, requests
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import Request
+          raw = os.environ.get("GCP_SA_KEY", "")
+          if not raw.strip():
+              sys.exit("ERROR: el secreto GCP_SA_KEY no existe o esta vacio")
+          info = json.loads(raw)
+          print("Cuenta de servicio:", info.get("client_email"))
+          creds = service_account.Credentials.from_service_account_info(
+              info, scopes=["https://www.googleapis.com/auth/spreadsheets.readonly"])
+          creds.refresh(Request())
+          base = f"https://sheets.googleapis.com/v4/spreadsheets/{os.environ['SHEET_ID']}"
+          h = {"Authorization": f"Bearer {creds.token}"}
+          meta = requests.get(base, params={"fields": "properties.title,sheets.properties.title"}, headers=h, timeout=30)
+          meta.raise_for_status()
+          m = meta.json()
+          tab = m["sheets"][0]["properties"]["title"]
+          print("Archivo:", m["properties"]["title"], "| Pestana:", tab)
+          vals = requests.get(f"{base}/values/'{tab}'", headers=h, timeout=30)
+          vals.raise_for_status()
+          rows = vals.json().get("values", [])
+          print("Columnas:", len(rows[0]) if rows else 0)
+          print("Cabeceras:", rows[0] if rows else [])
+          print("Filas de datos:", sum(1 for r in rows[1:] if any(c.strip() for c in r)))
+          print("ACCESO OK")
+          PY
