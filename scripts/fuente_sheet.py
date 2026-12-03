@@ -64,7 +64,7 @@ def leer_valores() -> list[list[str]]:
         pestana = meta["sheets"][0]["properties"]["title"]
     rango = quote(f"'{pestana}'", safe="")
     datos = _get(f"{API}/{sheet_id}/values/{rango}", token,
-                 {"valueRenderOption": "FORMATTED_VALUE", "dateTimeRenderOption": "FORMATTED_STRING"})
+                 {"valueRenderOption": "UNFORMATTED_VALUE", "dateTimeRenderOption": "SERIAL_NUMBER"})
     valores = datos.get("values", [])
     if not valores:
         raise ErrorFuente(f"La pestaña '{pestana}' está vacía")

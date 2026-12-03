@@ -22,10 +22,11 @@ import hashlib
 import math
 import re
 import unicodedata
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 ZONA = ZoneInfo("Europe/Madrid")
+EPOCA_SHEETS = datetime(1899, 12, 30)  # día 0 de los números de serie de Google Sheets
 
 # Andalucía con margen (incluye Ceuta/Gibraltar y el borde con Portugal).
 BBOX_ANDALUCIA = {"lon_min": -7.7, "lon_max": -1.5, "lat_min": 35.8, "lat_max": 38.9}
@@ -114,10 +115,22 @@ def entero(valor) -> int | None:
     return int(resultado)
 
 
+def _desde_serie(valor) -> datetime | None:
+    """Número de serie de Sheets (p. ej. 45735.84) -> datetime. None si no lo es."""
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+        return None
+    if not 1 < valor < 2_958_465:
+        return None
+    return EPOCA_SHEETS + timedelta(seconds=round(float(valor) * 86400))
+
+
 def fecha_iso(valor) -> str:
-    """'9/4/2025' o '2025-04-09' -> '2025-04-09'. Lanza ErrorFila si no es válida."""
+    """'9/4/2025', '2025-04-09' o número de serie -> '2025-04-09'. Lanza ErrorFila si no es válida."""
     if es_vacio(valor):
         raise ErrorFila("FECHA vacía")
+    serie = _desde_serie(valor)
+    if serie:
+        return serie.date().isoformat()
     s = str(valor).strip()
     for formato in ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y"):
         try:
@@ -131,6 +144,9 @@ def marca_iso(valor) -> str | None:
     """'19/3/2025 20:06:32' -> '2025-03-19T20:06:32+01:00' (hora de Madrid)."""
     if es_vacio(valor):
         return None
+    serie = _desde_serie(valor)
+    if serie:
+        return serie.replace(tzinfo=ZONA).isoformat()
     s = str(valor).strip()
     for formato in ("%d/%m/%Y %H:%M:%S", "%d/%m/%Y %H:%M", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S"):
         try:

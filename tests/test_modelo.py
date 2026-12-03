@@ -201,3 +201,12 @@ def test_ortomosaico_no_enlace():
     r = procesar(fila(**{"IMAGEN ORTOMOSAICO": "pendiente"}))
     assert r["features"][0]["properties"]["ortomosaico_url"] is None
     assert any("no es un enlace" in a["aviso"] for a in r["avisos"])
+
+
+def test_numeros_de_serie_de_sheets_dan_el_mismo_resultado():
+    texto = procesar(fila())["features"][0]
+    serie = procesar(fila(**{"Marca temporal": 45735 + 72392 / 86400, "FECHA": 45323,
+                             "ALTURA DE VUELO (m)": 80, "GSD (cm/px)": 2.15,
+                             "NUMERO DE IMAGENES ": 88, "LONGITUD": -4.718731,
+                             "LATITUD": 37.357742, "EPSG DATUM": 4326}))["features"][0]
+    assert serie == texto
