@@ -1,0 +1,203 @@
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+import modelo  # noqa: E402
+
+CABECERA = [
+    "Marca temporal", "NOMBRE DE LA MISION", "FECHA", "LOCALIDAD", "DESCRIPCION", "TAXON",
+    "OPERADOR UAS", "DEPARTAMENTO", "TIPO DE VUELO", "PILOTO", "DRONE", "SENSOR",
+    "ALTURA DE VUELO (m)", "GSD (cm/px)", "CONTACTO", "NUMERO DE IMAGENES ", "LONGITUD",
+    "LATITUD", "COORDENADAS POLIGONO", "EPSG DATUM", "IMAGEN ORTOMOSAICO",
+    "Dirección de correo electrónico",
+]
+
+WKT_CORDOBILLA = ("POLYGON ((-4.718217 37.356377, -4.715515 37.356275, -4.715171 37.35856, "
+                  "-4.719246 37.360436, -4.723278 37.3574, -4.721906 37.356377, -4.718217 37.356377))")
+
+
+def fila(**cambios):
+    base = {
+        "Marca temporal": "19/3/2025 20:06:32",
+        "NOMBRE DE LA MISION": "20240201_CORDOBILLA",
+        "FECHA": "1/2/2024",
+        "LOCALIDAD": "Embalse Cordobilla",
+        "DESCRIPCION": "Visita  por el dia de los humedales ",
+        "TAXON": "Cormoranes",
+        "OPERADOR UAS": "AMAYA",
+        "DEPARTAMENTO": "IDi",
+        "TIPO DE VUELO": "Fotogrametria e inspeccion",
+        "PILOTO": "Piloto Prueba",
+        "DRONE": "DJI Mavic 3 Enterprise",
+        "SENSOR": "RGB",
+        "ALTURA DE VUELO (m)": "80",
+        "GSD (cm/px)": "2.15",
+        "CONTACTO": "persona@example.org",
+        "NUMERO DE IMAGENES ": "88",
+        "LONGITUD": "-4.718731",
+        "LATITUD": "37.357742",
+        "COORDENADAS POLIGONO": WKT_CORDOBILLA,
+        "EPSG DATUM": "4326",
+        "IMAGEN ORTOMOSAICO": "https://drive.google.com/open?id=13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum",
+        "Dirección de correo electrónico": "otra.persona@example.org",
+    }
+    base.update(cambios)
+    return [base[c] for c in CABECERA]
+
+
+def procesar(*filas):
+    return modelo.procesar([CABECERA, *filas])
+
+
+def test_fila_correcta_produce_feature_limpia():
+    r = procesar(fila())
+    assert r["rechazadas"] == [] and r["avisos"] == []
+    f = r["features"][0]
+    p = f["properties"]
+    assert f["id"] == p["id"] == "m20250319T200632"
+    assert p["fecha"] == "2024-02-01"
+    assert p["registrado"] == "2025-03-19T20:06:32+01:00"
+    assert p["descripcion"] == "Visita por el dia de los humedales"
+    assert p["dron"] == "DJI Mavic 3 Enterprise"
+    assert p["altura_m"] == 80 and p["gsd_cm_px"] == 2.15 and p["n_imagenes"] == 88
+    assert p["ortomosaico_url"] == "https://drive.google.com/file/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum/view"
+    assert f["geometry"]["type"] == "Polygon"
+    lon, lat = p["centroide"]
+    assert -4.724 < lon < -4.715 and 37.356 < lat < 37.361
+    assert list(p) == list(modelo.PROPIEDADES_PUBLICAS)
+
+
+def test_nunca_publica_correos():
+    salida = json.dumps(procesar(fila(), fila(**{"Marca temporal": "1/1/2025 0:00:00"})))
+    assert "@" not in salida
+    assert "contacto" not in salida.lower() and "correo" not in salida.lower()
+
+
+@pytest.mark.parametrize("vacio", ["-", "--", "N/A", "", "  ", "—"])
+def test_vacios_numericos_son_null(vacio):
+    p = procesar(fila(**{"ALTURA DE VUELO (m)": vacio, "GSD (cm/px)": vacio,
+                         "NUMERO DE IMAGENES ": vacio}))["features"][0]["properties"]
+    assert p["altura_m"] is None and p["gsd_cm_px"] is None and p["n_imagenes"] is None
+
+
+@pytest.mark.parametrize("valor,esperado", [
+    ("Variable (40-120)", (None, 40, 120, "Variable")),
+    ("Variable (60-100 m)", (None, 60, 100, "Variable")),
+    ("Variable", (None, None, None, "Variable")),
+    ("80", (80, None, None, None)),
+    ("80 m", (80, None, None, None)),
+])
+def test_altura(valor, esperado):
+    a = modelo.altura(valor)
+    assert (a["altura_m"], a["altura_min_m"], a["altura_max_m"], a["altura_nota"]) == esperado
+
+
+def test_parentesis_sobrante_se_rechaza():
+    r = procesar(fila(**{"COORDENADAS POLIGONO": WKT_CORDOBILLA + ")"}))
+    assert r["features"] == []
+    assert "sobrante" in r["rechazadas"][0]["motivo"]
+
+
+def test_lat_lon_intercambiadas_se_rechaza():
+    r = procesar(fila(**{"COORDENADAS POLIGONO": "POLYGON ((37.35 -4.71, 37.36 -4.71, 37.36 -4.72, 37.35 -4.71))"}))
+    assert "orden lat lon" in r["rechazadas"][0]["motivo"]
+
+
+def test_fuera_de_andalucia_se_rechaza():
+    r = procesar(fila(**{"COORDENADAS POLIGONO": "POLYGON ((-3.7 40.4, -3.6 40.4, -3.6 40.5, -3.7 40.4))"}))
+    assert "fuera de Andalucía" in r["rechazadas"][0]["motivo"]
+
+
+@pytest.mark.parametrize("wkt", ["", "POLYGON ((...))", "LINESTRING (-4.7 37.3, -4.6 37.3)",
+                                 "POLYGON ((-4.7 37.3, -4.6 37.3))", "POLYGON ((-4.7 37.3, -4.6 37.3, -4.6 abc))",
+                                 "POLYGON ((-4.7 37.3, -4.6 37.3, -4.5 37.3, -4.7 37.3))"])
+def test_wkt_invalidos_se_rechazan(wkt):
+    r = procesar(fila(**{"COORDENADAS POLIGONO": wkt}))
+    assert r["features"] == [] and len(r["rechazadas"]) == 1
+
+
+def test_poligono_sin_cerrar_se_cierra_con_aviso():
+    r = procesar(fila(**{"COORDENADAS POLIGONO": "POLYGON ((-4.72 37.35, -4.71 37.35, -4.71 37.36))"}))
+    anillo = r["features"][0]["geometry"]["coordinates"][0]
+    assert anillo[0] == anillo[-1]
+    assert "cerrado automáticamente" in r["avisos"][0]["aviso"]
+
+
+def test_multipolygon():
+    wkt = ("MULTIPOLYGON (((-4.72 37.35, -4.71 37.35, -4.71 37.36, -4.72 37.35)),"
+           " ((-4.70 37.35, -4.69 37.35, -4.69 37.36, -4.70 37.35)))")
+    f = procesar(fila(**{"COORDENADAS POLIGONO": wkt}))["features"][0]
+    assert f["geometry"]["type"] == "MultiPolygon" and len(f["geometry"]["coordinates"]) == 2
+
+
+def test_area_cuadrado_conocido():
+    wkt = "POLYGON ((-5.00 37.00, -4.99 37.00, -4.99 37.01, -5.00 37.01, -5.00 37.00))"
+    area = procesar(fila(**{"COORDENADAS POLIGONO": wkt}))["features"][0]["properties"]["area_ha"]
+    assert 97 < area < 100  # ≈ 0,889 km × 1,106 km
+
+
+def test_epsg_distinto_se_rechaza_y_vacio_avisa():
+    assert "no soportado" in procesar(fila(**{"EPSG DATUM": "25830"}))["rechazadas"][0]["motivo"]
+    assert "se asume 4326" in procesar(fila(**{"EPSG DATUM": ""}))["avisos"][0]["aviso"]
+
+
+def test_aviso_fecha_distinta_del_nombre():
+    r = procesar(fila(**{"NOMBRE DE LA MISION": "20250505_Don_Melendo", "FECHA": "24/4/2025"}))
+    assert any("empieza por 20250505" in a["aviso"] for a in r["avisos"])
+
+
+def test_aviso_centroide_de_la_hoja_lejos_del_poligono():
+    r = procesar(fila(**{"LATITUD": "37.107389"}))
+    assert any("no caen sobre el polígono" in a["aviso"] for a in r["avisos"])
+
+
+def test_ids_unicos_con_nombres_y_marcas_repetidas():
+    r = procesar(fila(), fila())
+    ids = [f["id"] for f in r["features"]]
+    assert len(set(ids)) == 2
+    assert any("nombre repetido" in a["aviso"] for a in r["avisos"])
+
+
+def test_id_sin_marca_temporal_es_estable():
+    a = procesar(fila(**{"Marca temporal": ""}))["features"][0]["id"]
+    b = procesar(fila(**{"Marca temporal": ""}))["features"][0]["id"]
+    assert a == b and a.startswith("h")
+
+
+def test_fecha_invalida_y_nombre_vacio_se_rechazan():
+    assert "FECHA" in procesar(fila(FECHA="31/2/2025"))["rechazadas"][0]["motivo"]
+    assert "NOMBRE" in procesar(fila(**{"NOMBRE DE LA MISION": " "}))["rechazadas"][0]["motivo"]
+
+
+def test_hoja_vacia_y_filas_en_blanco():
+    assert modelo.procesar([])["features"] == []
+    r = procesar(["" for _ in CABECERA], fila())
+    assert r["total_filas"] == 1 and len(r["features"]) == 1
+
+
+def test_fila_corta_no_rompe():
+    r = procesar(fila()[:19])
+    assert len(r["features"]) == 1
+
+
+def test_falta_columna_obligatoria():
+    with pytest.raises(ValueError, match="wkt"):
+        modelo.procesar([[c for c in CABECERA if c != "COORDENADAS POLIGONO"]])
+
+
+def test_enlace_repetido_en_muchas_misiones_avisa():
+    url = "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view?usp=drive_link"
+    filas = [fila(**{"Marca temporal": f"1/1/2025 0:00:0{i}", "IMAGEN ORTOMOSAICO": url,
+                     "NOMBRE DE LA MISION": f"20240201_M{i}"}) for i in range(3)]
+    r = procesar(*filas)
+    assert sum("se repite en 3" in a["aviso"] for a in r["avisos"]) == 3
+
+
+def test_ortomosaico_no_enlace():
+    r = procesar(fila(**{"IMAGEN ORTOMOSAICO": "pendiente"}))
+    assert r["features"][0]["properties"]["ortomosaico_url"] is None
+    assert any("no es un enlace" in a["aviso"] for a in r["avisos"])

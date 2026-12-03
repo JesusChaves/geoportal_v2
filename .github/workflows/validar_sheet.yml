@@ -1,0 +1,35 @@
+name: Validar Sheet (informe)
+
+# Solo lectura: valida la Sheet con el modelo de datos y publica un informe
+# en el resumen de la ejecución. No modifica el repositorio.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [f3-modelo-datos]
+    paths: ['scripts/**', 'tests/**', '.github/workflows/validar_sheet.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-sheet
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install google-auth==2.* requests==2.* pytest==8.*
+      - name: Tests del modelo
+        run: python -m pytest -q tests/test_modelo.py
+      - name: Informe de validación
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          SHEET_ID: 1Vy5PuzBZwBlg4r4mIK98eX0_NfDpTTRVkxvXL_tVGuw
+        run: python scripts/informe_validacion.py
