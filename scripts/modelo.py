@@ -36,7 +36,7 @@ EPOCA_SHEETS = datetime(1899, 12, 30)  # día 0 de los números de serie de Goog
 # Andalucía con margen (incluye Ceuta/Gibraltar y el borde con Portugal).
 BBOX_ANDALUCIA = {"lon_min": -7.7, "lon_max": -1.5, "lat_min": 35.8, "lat_max": 38.9}
 
-VACIOS = {"", "-", "--", "---", "—", "n/a", "na", "n.a.", "s/d", "sd", "nd", "null", "none"}
+VACIOS = {"", "-", "--", "---", "—", "n/a", "na", "n.a.", "s/d", "sd", "nd", "null", "none", "no aplica"}
 
 # Cabecera de la Sheet (normalizada) -> nombre interno.
 COLUMNAS = {
@@ -350,15 +350,28 @@ def punto_de_la_hoja(fila: dict, geom: dict, avisos: list[str]):
 
 
 def mapear_cabeceras(cabecera: list[str]) -> dict[int, str]:
+    """Índice de columna -> nombre interno. Si dos columnas acaban en el mismo
+    nombre (p. ej. al recrear una pregunta del Form), se leen las dos."""
     indices = {}
     for i, nombre in enumerate(cabecera):
-        clave = COLUMNAS.get(normalizar_cabecera(nombre))
-        if clave and clave not in indices.values():
+        clave = COLUMNAS.get(normalizar_cabecera(str(nombre)))
+        if clave:
             indices[i] = clave
     faltan = [c for c in OBLIGATORIAS if c not in indices.values()]
     if faltan:
         raise ValueError(f"Faltan columnas obligatorias en la Sheet: {', '.join(faltan)}")
     return indices
+
+
+def leer_fila(crudo: list, indices: dict[int, str]) -> dict:
+    """Valores de una fila por nombre interno. Con columnas repetidas gana la
+    primera que no esté vacía."""
+    fila: dict = {}
+    for i, clave in indices.items():
+        valor = crudo[i] if i < len(crudo) else ""
+        if clave not in fila or (str(fila[clave]).strip() == "" and str(valor).strip() != ""):
+            fila[clave] = valor
+    return fila
 
 
 def generar_id(marca: str | None, nombre: str, fecha: str) -> str:
@@ -459,7 +472,7 @@ def procesar(valores: list[list[str]]) -> dict:
         if not any(str(c).strip() for c in crudo):
             continue
         total += 1
-        fila = {clave: (crudo[i] if i < len(crudo) else "") for i, clave in indices.items()}
+        fila = leer_fila(crudo, indices)
         etiqueta = texto(fila.get("nombre")) or f"(fila {n} sin nombre)"
         try:
             feature, av = fila_a_feature(fila)

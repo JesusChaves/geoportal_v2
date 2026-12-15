@@ -270,3 +270,15 @@ def test_regex_del_form(wkt, valido):
     assert bool(re.search(modelo.REGEX_FORM_WKT, wkt)) is valido
     if valido:
         assert procesar(fila(**{"COORDENADAS POLIGONO": wkt}))["features"]
+
+
+def test_pregunta_recreada_con_el_mismo_titulo():
+    cab = CABECERA + ["TAXON"]
+    viejo = fila(TAXON="Cormoranes") + [""]
+    nuevo = fila(**{"Marca temporal": "2/1/2026 10:00:00", "TAXON": ""}) + ["Flamenco común (Phoenicopterus roseus)"]
+    fs = modelo.procesar([cab, viejo, nuevo])["features"]
+    assert [f["properties"]["taxon"] for f in fs] == ["Cormoranes", "Flamenco común (Phoenicopterus roseus)"]
+
+
+def test_no_aplica_es_vacio():
+    assert procesar(fila(TAXON="No aplica"))["features"][0]["properties"]["taxon"] is None

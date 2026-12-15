@@ -22,10 +22,9 @@ from fuente_sheet import ErrorFuente, leer_valores  # noqa: E402
 def fuera_de_regex(valores: list[list]) -> list[int]:
     """Filas cuyo WKT no pasaría la validación propuesta para el Form."""
     indices = modelo.mapear_cabeceras(valores[0])
-    col = next(i for i, c in indices.items() if c == "wkt")
-    return [n for n, fila in enumerate(valores[1:], start=2)
-            if any(str(c).strip() for c in fila)
-            and not re.search(modelo.REGEX_FORM_WKT, str(fila[col]) if col < len(fila) else "")]
+    return [n for n, crudo in enumerate(valores[1:], start=2)
+            if any(str(c).strip() for c in crudo)
+            and not re.search(modelo.REGEX_FORM_WKT, str(modelo.leer_fila(crudo, indices).get("wkt", "")))]
 
 
 def informe(resultado: dict, sin_regex: list[int] | None = None) -> str:
