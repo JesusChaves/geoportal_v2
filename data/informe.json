@@ -1,7 +1,13 @@
 {
- "actualizado": "2026-12-15T11:11:56+01:00",
+ "actualizado": "2026-12-15T11:13:25+01:00",
  "filas": 30,
  "publicadas": 30,
  "rechazadas": [],
- "avisos": []
+ "avisos": [
+  {
+   "fila": 31,
+   "nombre": "Prueba test",
+   "aviso": "NOMBRE no sigue el formato AAAAMMDD_Lugar_Objetivo (¿registro de prueba?)"
+  }
+ ]
 }

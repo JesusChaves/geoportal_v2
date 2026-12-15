@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-15T11:11:56+01:00",
+  "actualizado": "2026-12-15T11:13:25+01:00",
   "n_misiones": 30,
   "crs": "EPSG:4326",
-  "huella": "bf50e0ed966568f1e18838936fda0904735973d8199f085509eac74579fdace6"
+  "huella": "afbca454a31bde93937f623dd9b669ea7eba3a3ea6520707e646b585ab75b253"
  },
  "features": [
   {
