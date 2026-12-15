@@ -226,3 +226,13 @@ input:focus, select:focus { border-color: var(--foco); }
   .anillo { animation: latido 1.6s ease-out infinite; transform-origin: center; transform-box: fill-box; }
   @keyframes latido { 0% { opacity: .9; } 70% { opacity: .15; } 100% { opacity: .9; } }
 }
+
+/* Panel de simbología */
+.simbologia { margin-top: .6rem; border-top: 1px solid var(--linea, #d8d4ca); padding-top: .5rem; }
+.simbologia summary { cursor: pointer; font-size: .82rem; font-weight: 600; }
+.simb-cuerpo { display: grid; gap: .35rem; margin-top: .5rem; font-size: .8rem; }
+.simb-cuerpo select, .simb-cuerpo input[type=range] { width: 100%; }
+.simb-fila { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.simb-fila input[type=color] { width: 2.6rem; height: 1.7rem; padding: 0; border: 1px solid #0b0f14; background: none; cursor: pointer; }
+.simb-pie { display: flex; align-items: center; justify-content: space-between; margin-top: .3rem; }
+.muestra-grande { width: 2.6rem; height: 1.6rem; }

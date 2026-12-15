@@ -12,7 +12,6 @@
   // Colores suaves por departamento; el amarillo se reserva para lo filtrado y lo seleccionado.
   var COLORES = ['#8ec9de', '#eba383', '#bba6e6', '#e8a9c9', '#cbb593', '#d7d7d7', '#9fd3b8'];
   var COLORES_FIJOS = { IDi: '#8ec9de', UGC: '#eba383' };
-  var TRAZOS = ['', '7 5', '2 5', '10 4 2 4'];
   var AMARILLO = '#ffd60a';
   var SIN_DEP = 'Sin departamento';
 
@@ -133,6 +132,7 @@
       estado.porId[p.id] = { f: f };
     });
     pintarLeyenda();
+    rellenarPanelSimb();
     pintarEstado(origen);
     aplicarFiltros(!idSel);
     var deHash = (location.hash.match(/^#m=([\w.-]+)$/) || [])[1];
@@ -251,22 +251,111 @@
   }
 
   // ------------------------------------------------------------------ capas
-  // Doble trazo: un contorno oscuro debajo y el color encima. Así el borde se
-  // distingue tanto sobre ortofoto (campos verdes, agua) como sobre mapa claro.
+  // Doble trazo: un contorno oscuro debajo y el borde encima, para que se vea
+  // sobre ortofoto (campos verdes, agua) y sobre mapa claro.
   var OSCURO = '#0b0f14';
+  var CLAVE_SIMB = 'geoportal-amaya-simbologia';
+  var DISCONTINUOS = { continuo: null, discontinuo: '7 5', punteado: '1 5' };
+  var TEXTURAS = { liso: 'Relleno liso', rayado: 'Rayado diagonal', horizontal: 'Rayado horizontal',
+    cuadricula: 'Cuadrícula', puntos: 'Puntos', ninguno: 'Sin relleno' };
+
   function trazoDep(nombre) {
-    return TRAZOS[Object.keys(coloresDep).sort().indexOf(nombre) % TRAZOS.length] || null;
+    var orden = ['continuo', 'discontinuo', 'punteado'];
+    return orden[Object.keys(coloresDep).sort().indexOf(nombre) % orden.length] || 'continuo';
   }
+
+  // ------------------------------------------------------------- simbología
+  // Cada usuario puede cambiar la simbología de cada departamento. Se guarda
+  // solo en su navegador (localStorage); si no está disponible, dura la sesión.
+  var simbGuardada = (function () {
+    try { return JSON.parse(localStorage.getItem(CLAVE_SIMB) || '{}') || {}; } catch (e) { return {}; }
+  })();
+  function guardarSimb() {
+    try { localStorage.setItem(CLAVE_SIMB, JSON.stringify(simbGuardada)); } catch (e) { /* sin almacenamiento: solo esta sesión */ }
+  }
+  function simbDefecto(d) {
+    return { borde: colorDep(d), relleno: colorDep(d), opacidad: 14, textura: 'liso', grosor: 2.2, trazo: trazoDep(d) };
+  }
+  function simb(d) {
+    var s = Object.assign(simbDefecto(d), simbGuardada[d] || {});
+    if (!TEXTURAS[s.textura]) s.textura = 'liso';
+    if (!(s.trazo in DISCONTINUOS)) s.trazo = 'continuo';
+    s.opacidad = Math.max(0, Math.min(100, Number(s.opacidad) || 0));
+    s.grosor = Math.max(1, Math.min(5, Number(s.grosor) || 2.2));
+    if (!/^#[0-9a-f]{6}$/i.test(s.borde)) s.borde = colorDep(d);
+    if (!/^#[0-9a-f]{6}$/i.test(s.relleno)) s.relleno = colorDep(d);
+    return s;
+  }
+  function alfa(hex, a) {
+    return hex + ('0' + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16)).slice(-2);
+  }
+  function idTextura(d) { return 'tx-' + normalizar(d).replace(/[^a-z0-9]/g, '-'); }
+
+  /** Crea o actualiza el <pattern> SVG de la textura del departamento. */
+  function patronTextura(d, s) {
+    var NS = 'http://www.w3.org/2000/svg', defs = document.getElementById('texturas-defs');
+    var id = idTextura(d), viejo = document.getElementById(id), firma = [s.textura, s.relleno, s.opacidad].join('|');
+    if (viejo && viejo.getAttribute('data-firma') === firma) return 'url(#' + id + ')';
+    if (viejo) viejo.remove();
+    var pat = document.createElementNS(NS, 'pattern');
+    pat.setAttribute('id', id);
+    pat.setAttribute('patternUnits', 'userSpaceOnUse');
+    pat.setAttribute('width', '8');
+    pat.setAttribute('height', '8');
+    pat.setAttribute('data-firma', firma);
+    if (s.textura === 'rayado') pat.setAttribute('patternTransform', 'rotate(45)');
+    // Las líneas ocupan poca superficie: se refuerza su opacidad para que se vean.
+    var op = String(Math.min(1, 0.35 + s.opacidad / 100));
+    function linea(x1, y1, x2, y2) {
+      var l = document.createElementNS(NS, 'line');
+      [['x1', x1], ['y1', y1], ['x2', x2], ['y2', y2], ['stroke', s.relleno], ['stroke-width', '2'], ['stroke-opacity', op]]
+        .forEach(function (a) { l.setAttribute(a[0], a[1]); });
+      pat.appendChild(l);
+    }
+    if (s.textura === 'rayado') linea(0, 0, 0, 8);
+    if (s.textura === 'horizontal') linea(0, 4, 8, 4);
+    if (s.textura === 'cuadricula') { linea(0, 4, 8, 4); linea(4, 0, 4, 8); }
+    if (s.textura === 'puntos') {
+      var c = document.createElementNS(NS, 'circle');
+      [['cx', 4], ['cy', 4], ['r', 1.7], ['fill', s.relleno], ['fill-opacity', op]].forEach(function (a) { c.setAttribute(a[0], a[1]); });
+      pat.appendChild(c);
+    }
+    defs.appendChild(pat);
+    return 'url(#' + id + ')';
+  }
+
+  /** Fondo CSS equivalente para las muestras de la leyenda y del panel. */
+  function fondoMuestra(s) {
+    var c = alfa(s.relleno, Math.min(1, 0.35 + s.opacidad / 100));
+    switch (s.textura) {
+      case 'liso': return alfa(s.relleno, Math.max(0.12, s.opacidad / 100));
+      case 'rayado': return 'repeating-linear-gradient(45deg,' + c + ' 0 2px,transparent 2px 6px)';
+      case 'horizontal': return 'repeating-linear-gradient(0deg,' + c + ' 0 2px,transparent 2px 6px)';
+      case 'cuadricula': return 'repeating-linear-gradient(0deg,' + c + ' 0 1.5px,transparent 1.5px 6px),repeating-linear-gradient(90deg,' + c + ' 0 1.5px,transparent 1.5px 6px)';
+      case 'puntos': return 'radial-gradient(' + c + ' 1.3px,transparent 1.6px) 0 0/5px 5px';
+      default: return 'transparent';
+    }
+  }
+  function pintarMuestra(m, s) {
+    m.style.borderColor = s.borde;
+    m.style.borderStyle = { continuo: 'solid', discontinuo: 'dashed', punteado: 'dotted' }[s.trazo];
+    m.style.background = fondoMuestra(s);
+  }
+
   function estiloCasco(atenuado) {
     return { pane: 'poligonos', color: OSCURO, weight: 4.5, opacity: atenuado ? 0.35 : 0.6, fill: false, interactive: false };
   }
-  // Borde: color del departamento (amarillo si hay filtros activos) con trazo propio por departamento.
-  // Relleno: color del departamento muy transparente, para no tapar la ortofoto.
+  // Borde y relleno según la simbología del departamento. El amarillo queda
+  // reservado: borde de las misiones filtradas y misión seleccionada.
   function estiloPoligono(p, atenuado) {
-    var c = colorDep(dep(p)), filtrado = hayFiltros();
+    var d = dep(p), s = simb(d), filtrado = hayFiltros(), relleno, opRelleno;
+    if (s.textura === 'liso') { relleno = s.relleno; opRelleno = s.opacidad / 100; }
+    else if (s.textura === 'ninguno') { relleno = s.relleno; opRelleno = 0; }
+    else { relleno = patronTextura(d, s); opRelleno = 1; }
     return {
-      pane: 'poligonos', color: filtrado ? AMARILLO : c, weight: filtrado ? 2.6 : 2.2, dashArray: trazoDep(dep(p)),
-      opacity: atenuado ? 0.6 : 1, fillColor: c, fillOpacity: atenuado ? 0.05 : 0.14
+      pane: 'poligonos', color: filtrado ? AMARILLO : s.borde, weight: s.grosor + (filtrado ? 0.4 : 0),
+      dashArray: DISCONTINUOS[s.trazo], lineCap: 'round', opacity: atenuado ? 0.6 : 1,
+      fillColor: relleno, fillOpacity: atenuado ? opRelleno * 0.35 : opRelleno
     };
   }
 
@@ -275,7 +364,7 @@
     capaCentroides.clearLayers();
     var haySel = !!estado.seleccion;
     estado.filtradas.forEach(function (f) {
-      var p = f.properties, c = colorDep(dep(p)), atenuado = haySel && p.id !== estado.seleccion;
+      var p = f.properties, c = simb(dep(p)).borde, atenuado = haySel && p.id !== estado.seleccion;
       L.geoJSON(f, { style: function () { return estiloCasco(atenuado); }, interactive: false }).addTo(capaPoligonos);
       var poli = L.geoJSON(f, { style: function () { return estiloPoligono(p, atenuado); } });
       poli.on('click', function () { seleccionar(p.id, { centrar: false }); });
@@ -309,23 +398,72 @@
   }
 
   // ----------------------------------------------------------------- leyenda
-  function pintarLeyenda() {
+  function departamentos() {
     var cuenta = {};
     estado.datos.features.forEach(function (f) { var d = dep(f.properties); cuenta[d] = (cuenta[d] || 0) + 1; });
+    return cuenta;
+  }
+
+  function pintarLeyenda() {
+    var cuenta = departamentos();
     var items = Object.keys(cuenta).sort(function (a, b) { return a.localeCompare(b, 'es'); }).map(function (d) {
       var li = el('li', 'leyenda-item'), m = el('span', 'muestra');
-      m.style.borderColor = colorDep(d);
-      m.style.borderStyle = ['solid', 'dashed', 'dotted', 'double'][TRAZOS.indexOf(trazoDep(d) || '')] || 'solid';
-      m.style.background = colorDep(d) + '40';
+      pintarMuestra(m, simb(d));
       li.append(m, el('span', null, d), el('span', 'num', String(cuenta[d])));
       return li;
     });
     var am = el('li', 'leyenda-item'), ma = el('span', 'muestra');
     ma.style.borderColor = AMARILLO;
-    ma.style.background = AMARILLO + '40';
+    ma.style.background = alfa(AMARILLO, 0.25);
     am.append(ma, el('span', null, 'Filtrada o seleccionada'), el('span', 'num', ''));
     items.push(am);
     $('leyenda').replaceChildren.apply($('leyenda'), items);
+  }
+
+  // --------------------------------------------------- panel de simbología
+  function rellenarPanelSimb() {
+    var sel = $('s-dep'), previo = sel.value, deps = Object.keys(departamentos()).sort(function (a, b) { return a.localeCompare(b, 'es'); });
+    sel.replaceChildren.apply(sel, deps.map(function (d) { var o = el('option', null, d); o.value = d; return o; }));
+    sel.value = deps.indexOf(previo) >= 0 ? previo : deps[0] || '';
+    var tex = $('s-textura');
+    if (!tex.options.length) {
+      Object.keys(TEXTURAS).forEach(function (k) { var o = el('option', null, TEXTURAS[k]); o.value = k; tex.appendChild(o); });
+    }
+    mostrarSimb();
+  }
+
+  function mostrarSimb() {
+    var d = $('s-dep').value;
+    if (!d) return;
+    var s = simb(d);
+    $('s-borde').value = s.borde;
+    $('s-relleno').value = s.relleno;
+    $('s-opacidad').value = s.opacidad;
+    $('s-opacidad-valor').textContent = Math.round(s.opacidad) + ' %';
+    $('s-textura').value = s.textura;
+    $('s-grosor').value = s.grosor;
+    $('s-grosor-valor').textContent = String(s.grosor).replace('.', ',') + ' px';
+    $('s-trazo').value = s.trazo;
+    pintarMuestra($('s-muestra'), s);
+  }
+
+  function cambiarSimb() {
+    var d = $('s-dep').value;
+    if (!d) return;
+    simbGuardada[d] = {
+      borde: $('s-borde').value, relleno: $('s-relleno').value, opacidad: Number($('s-opacidad').value),
+      textura: $('s-textura').value, grosor: Number($('s-grosor').value), trazo: $('s-trazo').value
+    };
+    guardarSimb();
+    aplicarSimb();
+  }
+
+  function aplicarSimb() {
+    mostrarSimb();
+    pintarLeyenda();
+    pintarCapas();
+    pintarLista();
+    if (estado.seleccion) pintarFicha(estado.porId[estado.seleccion].f.properties);
   }
 
   // ------------------------------------------------------------------ lista
@@ -339,7 +477,7 @@
       var p = f.properties, b = el('button', 'item');
       b.type = 'button';
       b.dataset.id = p.id;
-      b.style.setProperty('--color', colorDep(dep(p)));
+      b.style.setProperty('--color', simb(dep(p)).borde);
       if (p.id === estado.seleccion) b.setAttribute('aria-current', 'true');
       var meta = el('span', 'item-meta');
       meta.append(el('span', 'fecha', fechaCorta(p.fecha)), document.createTextNode(p.localidad ? ' · ' + p.localidad : ''));
@@ -414,8 +552,7 @@
 
   function pintarFicha(p) {
     var d = dep(p), m = el('span', 'muestra');
-    m.style.borderColor = colorDep(d);
-    m.style.background = colorDep(d) + '33';
+    pintarMuestra(m, simb(d));
     $('ficha-dep').replaceChildren(m, document.createTextNode(d));
     $('ficha-nombre').textContent = p.nombre;
     $('ficha-fecha').textContent = fechaCorta(p.fecha);
@@ -473,6 +610,16 @@
     $('buscar').value = '';
     ['f-desde', 'f-hasta'].concat(SELECTS).forEach(function (id) { $(id).value = ''; });
     aplicarFiltros(true);
+  });
+  $('s-dep').addEventListener('change', mostrarSimb);
+  ['s-borde', 's-relleno', 's-opacidad', 's-textura', 's-grosor', 's-trazo'].forEach(function (id) {
+    $(id).addEventListener('input', cambiarSimb);
+    $(id).addEventListener('change', cambiarSimb);
+  });
+  $('s-restablecer').addEventListener('click', function () {
+    delete simbGuardada[$('s-dep').value];
+    guardarSimb();
+    aplicarSimb();
   });
   $('cerrar-ficha').addEventListener('click', function () { cerrarFicha(true); });
   $('ficha-zoom').addEventListener('click', function () { centrar(estado.seleccion); });
