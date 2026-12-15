@@ -5,8 +5,9 @@ GeoJSON limpias y publicables.
 
 Reglas principales:
 - Solo se publican los campos de la lista blanca PROPIEDADES_PUBLICAS.
-  CONTACTO se publica a propósito: es el correo para pedir los entregables.
-  "Dirección de correo electrónico" (quien rellena el Form) nunca sale.
+  El correo para pedir los entregables es siempre CONTACTO_ENTREGABLES y se
+  publica una vez, en los metadatos del GeoJSON. Las columnas de correo de la
+  Sheet no se publican nunca.
 - El centroide es el punto LONGITUD/LATITUD de la Sheet: ahí se abre la tabla
   de atributos. Vuelos repetidos comparten polígono y tienen centroides
   distintos. Solo si falta se calcula a partir del polígono.
@@ -62,18 +63,23 @@ COLUMNAS = {
     "EPSG DATUM": "epsg",
     "IMAGEN ORTOMOSAICO": "ortomosaico",
     "IMAGEN ORTOMOSAICO (ENLACE DRIVE)": "ortomosaico",
-    "CONTACTO": "contacto",
-    # Columna privada: se lee para no perderla de vista, nunca se publica.
+    "ALTURA MINIMA (M)": "altura_min",
+    "ALTURA MAXIMA (M)": "altura_max",
+    # Columnas privadas: se leen para no perderlas de vista, nunca se publican.
+    "CONTACTO": "_privado_contacto",
     "DIRECCION DE CORREO ELECTRONICO": "_privado_correo",
 }
 
 OBLIGATORIAS = ("nombre", "fecha", "wkt")
 
+# Dirección única para solicitar los entregables de cualquier vuelo (decisión de Jesús, 15-dic-2026).
+CONTACTO_ENTREGABLES = "jesus.chaves.posadillo@juntadeandalucia.es"
+
 PROPIEDADES_PUBLICAS = (
     "id", "nombre", "fecha", "registrado", "localidad", "descripcion", "taxon",
     "operador", "departamento", "tipo_vuelo", "piloto", "dron", "sensor",
     "altura_m", "altura_min_m", "altura_max_m", "altura_nota", "gsd_cm_px",
-    "n_imagenes", "centroide", "centroide_origen", "area_ha", "contacto",
+    "n_imagenes", "centroide", "centroide_origen", "area_ha",
     "imagen_url", "miniatura_url",
 )
 
@@ -188,9 +194,6 @@ REGEX_FORM_WKT = (
     r"^\s*POLYGON\s*\(\(\s*-[1-7](\.\d+)?\s+3[5-8](\.\d+)?"
     r"(\s*,\s*-[1-7](\.\d+)?\s+3[5-8](\.\d+)?){3,}\s*\)\)\s*$"
 )
-
-RE_CORREO = re.compile(r"[^@\s]+@[^@\s]+\.[A-Za-z]{2,}")
-
 
 def miniatura_drive(url: str | None) -> str | None:
     """Enlace de imagen pequeña que un <img> puede mostrar (el archivo debe estar
@@ -374,9 +377,7 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
     geom = parsear_wkt(fila.get("wkt"), avisos)
 
     epsg = texto(fila.get("epsg"))
-    if epsg is None:
-        avisos.append("EPSG vacío: se asume 4326")
-    elif re.sub(r"\D", "", epsg) != "4326":
+    if epsg is not None and re.sub(r"\D", "", epsg) != "4326":
         raise ErrorFila(f"EPSG {epsg} no soportado: solo 4326")
 
     area_ha, calculado = area_y_centroide(geom)
@@ -392,6 +393,18 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
         centro, centroide_origen = calculado, "calculado"
 
     alt = altura(fila.get("altura"))
+    a_min, a_max = numero(fila.get("altura_min")), numero(fila.get("altura_max"))
+    if a_min is not None or a_max is not None:
+        # Columnas nuevas del Form. Si solo hay una, es una altura fija.
+        if a_min is None:
+            a_min = a_max
+        if a_max is None:
+            a_max = a_min
+        a_min, a_max = sorted((a_min, a_max))
+        if a_min == a_max:
+            alt = {"altura_m": a_min, "altura_min_m": None, "altura_max_m": None, "altura_nota": None}
+        else:
+            alt = {"altura_m": None, "altura_min_m": a_min, "altura_max_m": a_max, "altura_nota": "Variable"}
     if alt["altura_m"] is None and alt["altura_min_m"] is None and not es_vacio(fila.get("altura")) and not alt["altura_nota"]:
         avisos.append(f"ALTURA no numérica: {fila.get('altura')!r}")
     for campo, valor in (("gsd", fila.get("gsd")), ("n_imagenes", fila.get("n_imagenes"))):
@@ -401,10 +414,6 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
     url = url_drive(fila.get("ortomosaico"))
     if not es_vacio(fila.get("ortomosaico")) and url is None:
         avisos.append("IMAGEN ORTOMOSAICO no es un enlace: se deja vacía")
-
-    contacto = texto(fila.get("contacto"))
-    if contacto and not RE_CORREO.fullmatch(contacto):
-        avisos.append("CONTACTO no parece un correo: se publica tal cual")
 
     marca = marca_iso(fila.get("marca_temporal"))
     props = {
@@ -427,7 +436,6 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
         "centroide": centro,
         "centroide_origen": centroide_origen,
         "area_ha": area_ha,
-        "contacto": contacto,
         "imagen_url": url,
         "miniatura_url": miniatura_drive(url),
     }

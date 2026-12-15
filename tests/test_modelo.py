@@ -66,16 +66,33 @@ def test_fila_correcta_produce_feature_limpia():
     assert p["altura_m"] == 80 and p["gsd_cm_px"] == 2.15 and p["n_imagenes"] == 88
     assert p["imagen_url"] == "https://drive.google.com/file/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum/view"
     assert p["miniatura_url"] == "https://drive.google.com/thumbnail?id=13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum&sz=w480"
-    assert p["contacto"] == "persona@example.org"
     assert f["geometry"]["type"] == "Polygon"
     assert p["centroide"] == [-4.718731, 37.357742] and p["centroide_origen"] == "hoja"
     assert list(p) == list(modelo.PROPIEDADES_PUBLICAS)
 
 
-def test_publica_contacto_pero_nunca_el_correo_de_quien_rellena():
+def test_no_publica_correos_de_la_sheet():
     salida = json.dumps(procesar(fila(), fila(**{"Marca temporal": "1/1/2025 0:00:00"})))
-    assert "persona@example.org" in salida
-    assert "otra.persona@example.org" not in salida and "correo" not in salida.lower()
+    assert "@" not in salida
+    assert "contacto" not in salida.lower() and "correo" not in salida.lower()
+
+
+def test_contacto_de_entregables_fijo():
+    assert modelo.CONTACTO_ENTREGABLES == "jesus.chaves.posadillo@juntadeandalucia.es"
+
+
+@pytest.mark.parametrize("minima,maxima,esperado", [
+    ("40", "120", (None, 40, 120, "Variable")),
+    ("120", "40", (None, 40, 120, "Variable")),
+    ("80", "80", (80, None, None, None)),
+    ("80", "", (80, None, None, None)),
+    ("", "", (80, None, None, None)),
+])
+def test_columnas_nuevas_de_altura(minima, maxima, esperado):
+    cab = CABECERA + ["ALTURA MINIMA (m)", "ALTURA MAXIMA (m)"]
+    r = modelo.procesar([cab, fila() + [minima, maxima]])
+    p = r["features"][0]["properties"]
+    assert (p["altura_m"], p["altura_min_m"], p["altura_max_m"], p["altura_nota"]) == esperado
 
 
 def test_vuelos_repetidos_mismo_poligono_distinto_centroide():
@@ -164,9 +181,10 @@ def test_area_cuadrado_conocido():
     assert 97 < area < 100  # ≈ 0,889 km × 1,106 km
 
 
-def test_epsg_distinto_se_rechaza_y_vacio_avisa():
+def test_epsg_distinto_se_rechaza_y_vacio_es_4326():
     assert "no soportado" in procesar(fila(**{"EPSG DATUM": "25830"}))["rechazadas"][0]["motivo"]
-    assert "se asume 4326" in procesar(fila(**{"EPSG DATUM": ""}))["avisos"][0]["aviso"]
+    r = procesar(fila(**{"EPSG DATUM": ""}))
+    assert r["avisos"] == [] and len(r["features"]) == 1
 
 
 def test_aviso_fecha_distinta_del_nombre():

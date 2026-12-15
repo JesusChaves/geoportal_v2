@@ -1,7 +1,7 @@
 """Valida la Sheet con el modelo de datos y escribe un informe en Markdown.
 
 No publica nada ni modifica el repositorio. Solo muestra campos públicos:
-el modelo descarta el correo de quien rellena el Form.
+el modelo descarta las columnas de correo de la Sheet.
 """
 
 from __future__ import annotations
@@ -48,10 +48,10 @@ def informe(resultado: dict, sin_regex: list[int] | None = None) -> str:
     lineas += ["", "## Valores distintos por campo (para listas desplegables del Form)"]
     origen = Counter(f["properties"]["centroide_origen"] for f in fs)
     lineas.append(f"- **centroide_origen**: " + " · ".join(f"{k} ({v})" for k, v in sorted(origen.items())))
-    for campo in ("departamento", "tipo_vuelo", "piloto", "dron", "sensor", "taxon", "contacto"):
+    for campo in ("departamento", "tipo_vuelo", "piloto", "dron", "sensor", "taxon"):
         cuenta = Counter(f["properties"][campo] or "(vacío)" for f in fs)
         lineas.append(f"- **{campo}** ({len(cuenta)}): " + " · ".join(f"{k} ({v})" for k, v in sorted(cuenta.items())))
-    nulos = {c: sum(f["properties"][c] is None for f in fs) for c in ("altura_m", "gsd_cm_px", "n_imagenes", "imagen_url", "contacto")}
+    nulos = {c: sum(f["properties"][c] is None for f in fs) for c in ("altura_m", "gsd_cm_px", "n_imagenes", "imagen_url")}
     lineas += ["", "## Campos numéricos vacíos", *[f"- {c}: {n} de {len(fs)}" for c, n in nulos.items()]]
     lineas += ["", "## Ejemplo de misión publicada", "```json",
                json.dumps(fs[0]["properties"] if fs else {}, ensure_ascii=False, indent=2), "```"]
@@ -65,6 +65,7 @@ def main() -> int:
         print(f"ERROR: {e}")
         return 1
     texto = informe(modelo.procesar(valores), fuera_de_regex(valores))
+    assert "@" not in texto, "El informe contiene un correo: abortado"
     print(texto)
     resumen = os.environ.get("GITHUB_STEP_SUMMARY")
     if resumen:
