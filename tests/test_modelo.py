@@ -64,17 +64,41 @@ def test_fila_correcta_produce_feature_limpia():
     assert p["descripcion"] == "Visita por el dia de los humedales"
     assert p["dron"] == "DJI Mavic 3 Enterprise"
     assert p["altura_m"] == 80 and p["gsd_cm_px"] == 2.15 and p["n_imagenes"] == 88
-    assert p["ortomosaico_url"] == "https://drive.google.com/file/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum/view"
+    assert p["imagen_url"] == "https://drive.google.com/file/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum/view"
+    assert p["miniatura_url"] == "https://drive.google.com/thumbnail?id=13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum&sz=w480"
+    assert p["contacto"] == "persona@example.org"
     assert f["geometry"]["type"] == "Polygon"
-    lon, lat = p["centroide"]
-    assert -4.724 < lon < -4.715 and 37.356 < lat < 37.361
+    assert p["centroide"] == [-4.718731, 37.357742] and p["centroide_origen"] == "hoja"
     assert list(p) == list(modelo.PROPIEDADES_PUBLICAS)
 
 
-def test_nunca_publica_correos():
+def test_publica_contacto_pero_nunca_el_correo_de_quien_rellena():
     salida = json.dumps(procesar(fila(), fila(**{"Marca temporal": "1/1/2025 0:00:00"})))
-    assert "@" not in salida
-    assert "contacto" not in salida.lower() and "correo" not in salida.lower()
+    assert "persona@example.org" in salida
+    assert "otra.persona@example.org" not in salida and "correo" not in salida.lower()
+
+
+def test_vuelos_repetidos_mismo_poligono_distinto_centroide():
+    a = fila(**{"Marca temporal": "1/1/2025 0:00:01"})
+    b = fila(**{"Marca temporal": "1/1/2025 0:00:02", "LONGITUD": "-4.7200", "LATITUD": "37.3580"})
+    fa, fb = procesar(a, b)["features"]
+    assert fa["geometry"] == fb["geometry"]
+    assert fa["properties"]["centroide"] != fb["properties"]["centroide"]
+
+
+def test_centroide_sin_lat_lon_se_calcula():
+    r = procesar(fila(LONGITUD="", LATITUD="-"))
+    p = r["features"][0]["properties"]
+    assert p["centroide_origen"] == "calculado"
+    lon, lat = p["centroide"]
+    assert -4.724 < lon < -4.715 and 37.356 < lat < 37.361
+    assert any("se usa el centroide calculado" in a["aviso"] for a in r["avisos"])
+
+
+def test_centroide_intercambiado_se_corrige():
+    r = procesar(fila(LONGITUD="37.357742", LATITUD="-4.718731"))
+    assert r["features"][0]["properties"]["centroide"] == [-4.718731, 37.357742]
+    assert any("intercambiadas" in a["aviso"] for a in r["avisos"])
 
 
 @pytest.mark.parametrize("vacio", ["-", "--", "N/A", "", "  ", "—"])
@@ -152,7 +176,8 @@ def test_aviso_fecha_distinta_del_nombre():
 
 def test_aviso_centroide_de_la_hoja_lejos_del_poligono():
     r = procesar(fila(**{"LATITUD": "37.107389"}))
-    assert any("no caen sobre el polígono" in a["aviso"] for a in r["avisos"])
+    assert any("más de ~500 m del polígono" in a["aviso"] for a in r["avisos"])
+    assert r["features"][0]["properties"]["centroide"] == [-4.718731, 37.107389]
 
 
 def test_ids_unicos_con_nombres_y_marcas_repetidas():
@@ -189,17 +214,18 @@ def test_falta_columna_obligatoria():
         modelo.procesar([[c for c in CABECERA if c != "COORDENADAS POLIGONO"]])
 
 
-def test_enlace_repetido_en_muchas_misiones_avisa():
+def test_misma_miniatura_en_varias_misiones_es_valido():
     url = "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view?usp=drive_link"
     filas = [fila(**{"Marca temporal": f"1/1/2025 0:00:0{i}", "IMAGEN ORTOMOSAICO": url,
                      "NOMBRE DE LA MISION": f"20240201_M{i}"}) for i in range(3)]
     r = procesar(*filas)
-    assert sum("se repite en 3" in a["aviso"] for a in r["avisos"]) == 3
+    assert r["avisos"] == [] and len(r["features"]) == 3
 
 
 def test_ortomosaico_no_enlace():
     r = procesar(fila(**{"IMAGEN ORTOMOSAICO": "pendiente"}))
-    assert r["features"][0]["properties"]["ortomosaico_url"] is None
+    assert r["features"][0]["properties"]["imagen_url"] is None
+    assert r["features"][0]["properties"]["miniatura_url"] is None
     assert any("no es un enlace" in a["aviso"] for a in r["avisos"])
 
 
@@ -210,3 +236,19 @@ def test_numeros_de_serie_de_sheets_dan_el_mismo_resultado():
                              "NUMERO DE IMAGENES ": 88, "LONGITUD": -4.718731,
                              "LATITUD": 37.357742, "EPSG DATUM": 4326}))["features"][0]
     assert serie == texto
+
+
+@pytest.mark.parametrize("wkt,valido", [
+    (WKT_CORDOBILLA, True),
+    ("POLYGON((-6.2 36.4,-6.1 36.4,-6.1 36.5,-6.2 36.4))", True),
+    ("POLYGON ((-2.741068 38.064514, -2.749223 38.055188, -2.738678 38.05093, -2.741068 38.064514)))", False),
+    ("POLYGON ((37.35 -4.71, 37.36 -4.71, 37.36 -4.72, 37.35 -4.71))", False),
+    ("POLYGON ((-4.7 37.3, -4.6 37.3, -4.7 37.3))", False),
+    ("POLYGON ((...))", False),
+    ("-4.7 37.3, -4.6 37.3, -4.6 37.4, -4.7 37.3", False),
+])
+def test_regex_del_form(wkt, valido):
+    import re
+    assert bool(re.search(modelo.REGEX_FORM_WKT, wkt)) is valido
+    if valido:
+        assert procesar(fila(**{"COORDENADAS POLIGONO": wkt}))["features"]

@@ -5,7 +5,11 @@ GeoJSON limpias y publicables.
 
 Reglas principales:
 - Solo se publican los campos de la lista blanca PROPIEDADES_PUBLICAS.
-  Los correos (CONTACTO y "Dirección de correo electrónico") nunca salen.
+  CONTACTO se publica a propósito: es el correo para pedir los entregables.
+  "Dirección de correo electrónico" (quien rellena el Form) nunca sale.
+- El centroide es el punto LONGITUD/LATITUD de la Sheet: ahí se abre la tabla
+  de atributos. Vuelos repetidos comparten polígono y tienen centroides
+  distintos. Solo si falta se calcula a partir del polígono.
 - Cada misión recibe un `id` único y estable, derivado de la marca temporal
   del Form.
 - Fechas en ISO 8601. Números como float/int o None.
@@ -58,8 +62,8 @@ COLUMNAS = {
     "EPSG DATUM": "epsg",
     "IMAGEN ORTOMOSAICO": "ortomosaico",
     "IMAGEN ORTOMOSAICO (ENLACE DRIVE)": "ortomosaico",
-    # Columnas privadas: se leen para no perderlas de vista, nunca se publican.
-    "CONTACTO": "_privado_contacto",
+    "CONTACTO": "contacto",
+    # Columna privada: se lee para no perderla de vista, nunca se publica.
     "DIRECCION DE CORREO ELECTRONICO": "_privado_correo",
 }
 
@@ -69,7 +73,8 @@ PROPIEDADES_PUBLICAS = (
     "id", "nombre", "fecha", "registrado", "localidad", "descripcion", "taxon",
     "operador", "departamento", "tipo_vuelo", "piloto", "dron", "sensor",
     "altura_m", "altura_min_m", "altura_max_m", "altura_nota", "gsd_cm_px",
-    "n_imagenes", "centroide", "area_ha", "ortomosaico_url",
+    "n_imagenes", "centroide", "centroide_origen", "area_ha", "contacto",
+    "imagen_url", "miniatura_url",
 )
 
 
@@ -174,6 +179,24 @@ def altura(valor) -> dict:
         a, b = sorted(float(x.replace(",", ".")) for x in rango.groups())
         return {**vacio, "altura_min_m": a, "altura_max_m": b, "altura_nota": nota}
     return {**vacio, "altura_nota": texto(s)}
+
+
+# Expresión regular para la validación de la pregunta del polígono en el Google Form
+# (Validación de respuesta → Expresión regular → Coincide con). Exige POLYGON,
+# al menos 4 vértices y el orden lon lat de Andalucía (lon -1…-7, lat 35…38).
+REGEX_FORM_WKT = (
+    r"^\s*POLYGON\s*\(\(\s*-[1-7](\.\d+)?\s+3[5-8](\.\d+)?"
+    r"(\s*,\s*-[1-7](\.\d+)?\s+3[5-8](\.\d+)?){3,}\s*\)\)\s*$"
+)
+
+RE_CORREO = re.compile(r"[^@\s]+@[^@\s]+\.[A-Za-z]{2,}")
+
+
+def miniatura_drive(url: str | None) -> str | None:
+    """Enlace de imagen pequeña que un <img> puede mostrar (el archivo debe estar
+    compartido como "Cualquier persona con el enlace")."""
+    m = re.match(r"https://drive\.google\.com/file/d/([A-Za-z0-9_-]+)/view$", url or "")
+    return f"https://drive.google.com/thumbnail?id={m.group(1)}&sz=w480" if m else None
 
 
 def url_drive(valor) -> str | None:
@@ -303,6 +326,26 @@ def _bbox(geom: dict):
 
 # ------------------------------------------------------------- filas -> GeoJSON
 
+def punto_de_la_hoja(fila: dict, geom: dict, avisos: list[str]):
+    """Centroide de la Sheet ([lon, lat], "hoja") o (None, None) si falta o no es válido."""
+    lon, lat = numero(fila.get("longitud")), numero(fila.get("latitud"))
+    if lon is None or lat is None:
+        avisos.append("sin LONGITUD/LATITUD: se usa el centroide calculado del polígono")
+        return None, None
+    b = BBOX_ANDALUCIA
+    if b["lat_min"] <= lon <= b["lat_max"] and b["lon_min"] <= lat <= b["lon_max"]:
+        lon, lat = lat, lon
+        avisos.append("LONGITUD y LATITUD estaban intercambiadas: se han corregido")
+    if not (b["lon_min"] <= lon <= b["lon_max"] and b["lat_min"] <= lat <= b["lat_max"]):
+        avisos.append("LONGITUD/LATITUD fuera de Andalucía: se usa el centroide calculado")
+        return None, None
+    x0, y0, x1, y1 = _bbox(geom)
+    margen = 0.005  # ≈ 500 m
+    if not (x0 - margen <= lon <= x1 + margen and y0 - margen <= lat <= y1 + margen):
+        avisos.append("LONGITUD/LATITUD a más de ~500 m del polígono: revisar (se usan igualmente)")
+    return [round(lon, 6), round(lat, 6)], "hoja"
+
+
 def mapear_cabeceras(cabecera: list[str]) -> dict[int, str]:
     indices = {}
     for i, nombre in enumerate(cabecera):
@@ -336,7 +379,7 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
     elif re.sub(r"\D", "", epsg) != "4326":
         raise ErrorFila(f"EPSG {epsg} no soportado: solo 4326")
 
-    area_ha, centro = area_y_centroide(geom)
+    area_ha, calculado = area_y_centroide(geom)
 
     prefijo = re.match(r"(\d{8})_", nombre)
     if prefijo and prefijo.group(1) != fecha.replace("-", ""):
@@ -344,12 +387,9 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
     if fecha > date.today().isoformat():
         avisos.append(f"FECHA en el futuro: {fecha}")
 
-    lon_hoja, lat_hoja = numero(fila.get("longitud")), numero(fila.get("latitud"))
-    if lon_hoja is not None and lat_hoja is not None:
-        x0, y0, x1, y1 = _bbox(geom)
-        margen = 0.005  # ≈ 500 m
-        if not (x0 - margen <= lon_hoja <= x1 + margen and y0 - margen <= lat_hoja <= y1 + margen):
-            avisos.append("LONGITUD/LATITUD de la Sheet no caen sobre el polígono (se usa el centroide calculado)")
+    centro, centroide_origen = punto_de_la_hoja(fila, geom, avisos)
+    if centro is None:
+        centro, centroide_origen = calculado, "calculado"
 
     alt = altura(fila.get("altura"))
     if alt["altura_m"] is None and alt["altura_min_m"] is None and not es_vacio(fila.get("altura")) and not alt["altura_nota"]:
@@ -360,7 +400,11 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
 
     url = url_drive(fila.get("ortomosaico"))
     if not es_vacio(fila.get("ortomosaico")) and url is None:
-        avisos.append("IMAGEN ORTOMOSAICO no es un enlace: se deja vacío")
+        avisos.append("IMAGEN ORTOMOSAICO no es un enlace: se deja vacía")
+
+    contacto = texto(fila.get("contacto"))
+    if contacto and not RE_CORREO.fullmatch(contacto):
+        avisos.append("CONTACTO no parece un correo: se publica tal cual")
 
     marca = marca_iso(fila.get("marca_temporal"))
     props = {
@@ -381,8 +425,11 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
         "gsd_cm_px": numero(fila.get("gsd")),
         "n_imagenes": entero(fila.get("n_imagenes")),
         "centroide": centro,
+        "centroide_origen": centroide_origen,
         "area_ha": area_ha,
-        "ortomosaico_url": url,
+        "contacto": contacto,
+        "imagen_url": url,
+        "miniatura_url": miniatura_drive(url),
     }
     props = {k: props[k] for k in PROPIEDADES_PUBLICAS}
     return {"type": "Feature", "id": props["id"], "geometry": geom, "properties": props}, avisos
@@ -398,7 +445,7 @@ def procesar(valores: list[list[str]]) -> dict:
         return {"features": [], "rechazadas": [], "avisos": [], "total_filas": 0}
     indices = mapear_cabeceras(valores[0])
     features, rechazadas, avisos = [], [], []
-    ids, nombres, urls = {}, {}, {}
+    ids, nombres = {}, {}
     total = 0
     for n, crudo in enumerate(valores[1:], start=2):
         if not any(str(c).strip() for c in crudo):
@@ -419,9 +466,6 @@ def procesar(valores: list[list[str]]) -> dict:
         else:
             ids[fid] = 1
         nombres.setdefault(etiqueta, []).append(n)
-        url = feature["properties"]["ortomosaico_url"]
-        if url:
-            urls.setdefault(url, []).append(n)
         for a in av:
             avisos.append({"fila": n, "nombre": etiqueta, "aviso": a})
         features.append(feature)
@@ -429,12 +473,6 @@ def procesar(valores: list[list[str]]) -> dict:
         if len(filas) > 1:
             for n in filas:
                 avisos.append({"fila": n, "nombre": nombre, "aviso": f"nombre repetido en las filas {filas}"})
-    nombre_por_fila = {n: nombre for nombre, filas in nombres.items() for n in filas}
-    for url, filas in urls.items():
-        if len(filas) > 2:
-            for n in filas:
-                avisos.append({"fila": n, "nombre": nombre_por_fila[n],
-                               "aviso": f"el mismo enlace de ortomosaico se repite en {len(filas)} misiones (¿enlace provisional?)"})
     features.sort(key=lambda f: (f["properties"]["fecha"], f["properties"]["nombre"]))
     avisos.sort(key=lambda a: a["fila"])
     return {"features": features, "rechazadas": rechazadas, "avisos": avisos, "total_filas": total}
