@@ -89,6 +89,7 @@ input, select {
 input:focus, select:focus { border-color: var(--foco); }
 .filtros { border: 0; border-top: 1px solid var(--regla); margin: 0; padding: 12px 0 0; display: grid; gap: 10px; }
 .filtros legend { padding: 0 6px 0 0; }
+.ayuda-filtros { font-size: 12.5px; color: var(--tinta-2); margin: 0; }
 .fila-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .boton-texto {
   justify-self: start; background: none; border: 0; padding: 4px 0; cursor: pointer;
@@ -100,7 +101,7 @@ input:focus, select:focus { border-color: var(--foco); }
 .leyenda ul { margin-top: 6px; }
 .leyenda li + li { margin-top: 4px; }
 .leyenda-item { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; padding: 3px 6px; font-size: 14px; }
-.muestra { width: 22px; height: 14px; border: 2px solid; border-radius: 2px; }
+.muestra { width: 22px; height: 14px; border: 2px solid; border-radius: 2px; box-shadow: 0 0 0 1px #0b0f14; }
 .leyenda .num { font: 12.5px var(--mono); color: var(--tinta-2); }
 
 .resultados { border-top: 1px solid var(--regla); padding-top: 12px; }
@@ -113,7 +114,7 @@ input:focus, select:focus { border-color: var(--foco); }
   display: grid; gap: 1px;
 }
 .item::before {
-  content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 2px; background: var(--color);
+  content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 5px; border-radius: 2px; background: var(--color); box-shadow: 0 0 0 1px #0b0f14;
 }
 .item:hover { background: var(--blanco); }
 .item[aria-current="true"] { background: var(--blanco); box-shadow: inset 0 0 0 2px var(--seleccion); }

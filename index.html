@@ -31,15 +31,16 @@
       <div class="explorador-contenido" id="explorador-contenido">
         <div class="campo">
           <label for="buscar">Buscar</label>
-          <input id="buscar" type="search" placeholder="Nombre, lugar, taxón…" autocomplete="off">
+          <input id="buscar" type="search" placeholder="Nombre, municipio, provincia, taxón…" autocomplete="off">
         </div>
 
         <fieldset class="filtros">
           <legend>Filtros</legend>
-          <div class="campo"><label for="f-dep">Departamento</label><select id="f-dep" data-campo="departamento"></select></div>
+          <p class="ayuda-filtros">Cada filtro solo ofrece los valores que quedan tras aplicar los de arriba.</p>
+          <div class="campo"><label for="f-dep">1 · Departamento</label><select id="f-dep" data-campo="departamento"></select></div>
           <div class="fila-2">
             <div class="campo">
-              <label for="f-desde">Desde</label>
+              <label for="f-desde">2 · Desde</label>
               <input id="f-desde" type="date">
             </div>
             <div class="campo">
@@ -47,9 +48,9 @@
               <input id="f-hasta" type="date">
             </div>
           </div>
-          <div class="campo"><label for="f-localidad">Localidad</label><select id="f-localidad" data-campo="localidad"></select></div>
-          <div class="campo"><label for="f-tipo">Tipo de vuelo</label><select id="f-tipo" data-campo="tipo_vuelo"></select></div>
-          <div class="campo"><label for="f-piloto">Piloto</label><select id="f-piloto" data-campo="piloto"></select></div>
+          <div class="campo"><label for="f-tipo">3 · Tipo de vuelo</label><select id="f-tipo" data-campo="tipo_vuelo"></select></div>
+          <div class="campo"><label for="f-piloto">4 · Piloto</label><select id="f-piloto" data-campo="piloto"></select></div>
+          <div class="campo"><label for="f-localidad">5 · Localidad</label><select id="f-localidad" data-campo="localidad"></select></div>
           <button class="boton-texto" id="limpiar" type="button">Quitar filtros</button>
         </fieldset>
 

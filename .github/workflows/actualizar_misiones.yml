@@ -2,7 +2,7 @@ name: Actualizar misiones
 
 # Form → Sheet → esta Action → data/misiones.geojson + data/misiones.js → GitHub Pages
 # Lee la Sheet con la cuenta de servicio (secreto GCP_SA_KEY), valida cada fila
-# y hace commit solo si los datos o el informe han cambiado.
+# regenera el README y hace commit solo si algo ha cambiado.
 
 on:
   schedule:
@@ -48,14 +48,16 @@ jobs:
           FORZAR: ${{ inputs.forzar && '1' || '' }}
         run: python scripts/generar.py
 
+      - name: Regenerar README
+        run: python scripts/readme.py
+
       - name: Commit si hay cambios
-        if: steps.generar.outputs.cambiado == 'true'
         env:
           MISIONES: ${{ steps.generar.outputs.misiones }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/misiones.geojson data/misiones.js data/informe.json
+          git add data/misiones.geojson data/misiones.js data/informe.json README.md
           if git diff --cached --quiet; then
             echo "Nada que guardar"
             exit 0

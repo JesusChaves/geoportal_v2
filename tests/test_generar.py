@@ -89,3 +89,19 @@ def test_un_aviso_nuevo_actualiza_el_informe(tmp_path):
     generar.actualizar(hoja(), tmp_path)
     r = generar.actualizar(hoja(**{"NOMBRE DE LA MISION": "Prueba test"}), tmp_path)
     assert r["cambiado"] and r["informe"]["avisos"]
+
+
+def test_anade_municipio_y_provincia(tmp_path):
+    r = generar.actualizar(hoja(1), tmp_path)
+    p = r["geojson"]["features"][0]["properties"]
+    assert (p["municipio"], p["provincia"]) == ("Puente Genil", "Córdoba")
+    claves = list(p)
+    assert claves.index("municipio") == claves.index("localidad") + 1
+
+
+def test_territorio_costa_y_fuera():
+    import territorio
+    # Isla de la Liebre (Marismas del Odiel)
+    assert territorio.localizar(-6.98915, 37.21225)["provincia"] == "Huelva"
+    # Madrid: fuera de Andalucía
+    assert territorio.localizar(-3.70, 40.42) == {"municipio": None, "provincia": None}

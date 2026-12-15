@@ -1,86 +1,120 @@
-# GEOPORTAL RPAs AMAYA
+<!-- Este archivo lo genera scripts/readme.py en cada actualización. No lo edites a mano. -->
 
-Este es un proyecto web que muestra un mapa interactivo con misiones de vuelo con dron sobre Andalucía, basado en la biblioteca Leaflet y alojado en GitHub Pages.
+# Geoportal RPAs AMAYA
 
-## 📌 Características
-- Visualización de mapas base: OpenStreetMap y Esri World Imagery.
-- Control de zoom y navegación interactiva.
-- Polígonos de vuelos con dron extraídos de un archivo GeoJSON.
-- Información emergente al hacer clic en un polígono.
+Repositorio de misiones aéreas con dron del operador **AMAYA** (departamento IDi) en Andalucía.
 
-## 🚀 Cómo ver la web en GitHub Pages
-1. Sube todos los archivos a un repositorio de GitHub.
-2. Ve a **Configuración → Páginas** en tu repositorio.
-3. En "Fuente", selecciona **main** (o la rama principal) y la carpeta **root**.
-4. Guarda los cambios y espera unos minutos.
-5. Accede a tu web en: `https://jesuschaves.github.io/geoportal-rpas-amaya/`.
+**[Abrir el visor →](https://jesuschaves.github.io/geoportal_v2/)**
 
-## 📥 Datos
-Los registros de misiones se encuentran en `Geodatabase/Geodatabase.csv`.
-El script `update_geojson.py` genera el archivo `Poligonos_RPAS.json` a partir de este CSV.
-La acción de GitHub usa solo este archivo local y ya no descarga datos de Google Sheets.
-Otros archivos CSV, como el exportado manualmente desde Google, se omiten por completo durante la ejecución del workflow.
+| Misiones | Superficie volada (suma) | Periodo | Última actualización |
+|---:|---:|---|---|
+| **29** | 6.181,7 ha | 01/02/2024 – 20/10/2026 | 15/12/2026 11:49 |
 
-## 📂 Estructura del Proyecto
+## Cómo funciona
+
 ```
-geoportal-rpas-amaya/
-│── css/
-│   └── styles.css
-│── js/
-│   ├── map.js
-│   ├── Poligonos_RPAs_AMAYA.js
-│── images/
-│   ├── logo_derecha.png
-│   ├── logo_izquierda.png
-│── index.html
-│── README.md
-│── .gitignore
+Piloto → Google Form → Google Sheet
+            │  (Apps Script: aviso inmediato a GitHub)
+            ▼
+GitHub Action «Actualizar misiones»  ← también cada hora y a mano
+  · lee la Sheet con una cuenta de servicio (solo lectura)
+  · valida cada fila (WKT, coordenadas en Andalucía, fechas, números)
+  · genera data/misiones.geojson, data/misiones.js y data/informe.json
+  · regenera este README · commit solo si algo cambia
+            ▼
+GitHub Pages → visor Leaflet (index.html)
 ```
 
-> **Nota:** Leaflet se carga desde un CDN y no está incluido en la carpeta `js`.
+Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no se publican: el motivo queda en `data/informe.json` y en el resumen de cada ejecución de la Action.
 
-## 📊 Datos
+## Misiones
 
-Los polígonos de vuelo se almacenan en `Geodatabase/Geodatabase.csv`. El script
-`update_geojson.py` ya **no** descarga la información de Google Sheets, sino que
-lee ese archivo para generar `Poligonos_RPAS.json`. La acción de GitHub que
-mantiene actualizado el repositorio se apoya en ese CSV local.
+### Últimas misiones
 
-### Actualizar el GeoJSON manualmente
-Cuando edites `Geodatabase/Geodatabase.csv` ejecuta el script para regenerar el
-archivo `Poligonos_RPAS.json`:
+| Fecha | Misión | Localidad |
+|---|---|---|
+| 20/10/2026 | [20261020_IR_Navas_B05](https://jesuschaves.github.io/geoportal_v2/#m=m20261215T103926) | Las Navas Berrocal |
+| 02/06/2025 | [20250602_Laguna_Ruiz_Sanchez_PHOROS](https://jesuschaves.github.io/geoportal_v2/#m=m20250610T112347) | Laguna de Ruiz Sánchez (TM Ecija) |
+| 27/05/2025 | [20250527_Montes_Dunas_Odiel_Garcera](https://jesuschaves.github.io/geoportal_v2/#m=m20250610T113329) | Montes Dunas del Odiel (TM Palos de la Frontera. Huelva) |
+| 26/05/2025 | [20250526_Jardin_Dinas_Odiel](https://jesuschaves.github.io/geoportal_v2/#m=m20250610T115037) | Jardin botánico Dunas del Odiel |
+| 26/05/2025 | [20250526_HU_Tomamuestras](https://jesuschaves.github.io/geoportal_v2/#m=m20250529T095332) | Huelva |
 
-```bash
-python update_geojson.py
+### Por departamento
+
+| Departamento | Misiones |
+|---|---:|
+| IDi | 28 |
+| UGC | 1 |
+
+### Por tipo de vuelo
+
+| Tipo de vuelo | Misiones |
+|---|---:|
+| Fotogrametria e inspeccion | 17 |
+| Inspeccion | 6 |
+| Fotogrametria | 2 |
+| Audiovisual | 1 |
+| Demostrativo | 1 |
+| Fotogrametria y audiovisual | 1 |
+| Toma de muestras | 1 |
+
+### Por año
+
+| Año | Misiones |
+|---|---:|
+| 2026 | 1 |
+| 2025 | 21 |
+| 2024 | 7 |
+
+## El visor
+
+- Mapas base: híbrido (ortofoto PNOA + nombres IGN, por defecto), OpenStreetMap, mapa base IGN y ortofoto PNOA. Necesitan internet.
+- Polígonos con borde y relleno suaves por departamento (cada uno con su color y tipo de trazo). Las misiones que cumplen un filtro o búsqueda se marcan en amarillo; la seleccionada, en amarillo con anillo en el centroide y ficha en el panel lateral.
+- La búsqueda también encuentra por municipio y provincia (calculados a partir del centroide con los límites municipales del IGN, CC-BY 4.0).
+- Búsqueda y filtros en cascada: Departamento › Fecha › Tipo de vuelo › Piloto › Localidad. Cada filtro solo ofrece los valores que quedan tras los anteriores, y el mapa se ajusta a las misiones filtradas.
+- Enlace directo a una misión: `index.html#m=<id>`.
+- Funciona también abriendo `index.html` en local (Leaflet incluido en `vendor/`, datos en `data/misiones.js`).
+
+## Cómo añadir una misión
+
+1. Rellena el Google Form de misiones (pide el enlace a la persona de contacto).
+2. Nombre de la misión: `AAAAMMDD_Lugar_Objetivo`. La fecha del nombre debe coincidir con la fecha del vuelo.
+3. Polígono en WKT, EPSG:4326, orden *longitud latitud*: `POLYGON ((-6.2 36.4, -6.1 36.4, -6.1 36.5, -6.2 36.4))`.
+4. LONGITUD y LATITUD: el punto donde se abrirá la ficha en el visor.
+5. Si un taxón, tipo de vuelo, departamento, piloto, dron o sensor no está en la lista, escríbelo en «Otro»: quedará como opción para la próxima vez.
+
+> Cualquier respuesta válida se publica. Si haces una prueba, borra después su fila de la Sheet.
+
+## Estructura del repositorio
+
+```
+index.html                      Visor
+css/visor.css · js/visor.js     Estilo y lógica del visor
+vendor/leaflet/                 Leaflet 1.9.4 (local)
+images/                         Logos
+data/misiones.geojson           Misiones publicadas (generado)
+data/misiones.js                Las mismas misiones para abrir el visor sin servidor (generado)
+data/informe.json               Filas rechazadas y avisos (generado)
+data/referencia/                Límites municipales de Andalucía (IGN, CC-BY 4.0, vía es-atlas)
+scripts/modelo.py               Validación y limpieza de cada fila de la Sheet
+scripts/fuente_sheet.py         Lectura de la Sheet con la cuenta de servicio
+scripts/generar.py              Genera data/
+scripts/territorio.py           Municipio y provincia de cada misión
+scripts/readme.py               Genera este README
+scripts/informe_validacion.py   Informe de calidad de la Sheet (Action «Validar Sheet»)
+apps-script/formulario.gs       Script del Form: listas que crecen y aviso a GitHub
+.github/workflows/              Actions «Actualizar misiones» y «Validar Sheet»
+tests/                          Tests de datos (pytest) y del visor (Chrome)
 ```
 
-Así podrás revisar los cambios en local antes de subirlos. El workflow
-automático (`.github/workflows/daily_csv_update.yml`) también realiza esta
-actualización de forma programada, por lo que el script resulta útil sobre todo
-para pruebas locales.
+## Mantenimiento
 
-El propio workflow ejecuta `scripts/check_and_update.py`, que comprueba si ha
-cambiado el CSV antes de regenerar el GeoJSON. Para lograrlo crea o actualiza
-`Geodatabase/.last_csv_hash`, un archivo que almacena el hash del CSV y evita
-generaciones innecesarias. Dicho archivo se versiona automáticamente cuando el
-workflow realiza sus commits.
+- **Secreto `GCP_SA_KEY`** (GitHub → Settings → Secrets → Actions): clave de la cuenta de servicio con permiso de lectura sobre la Sheet.
+- **Token del Form** (`GITHUB_TOKEN` en Propiedades del script de Apps Script): permite el aviso inmediato. Al caducar, las misiones siguen publicándose con la ejecución horaria; crea otro token y sustitúyelo.
+- **Ejecutar a mano**: Actions → «Actualizar misiones» → *Run workflow*. La casilla «forzar» publica aunque desaparezcan más del 30 % de las misiones.
+- **Informe de calidad**: Actions → «Validar Sheet (informe)» → *Run workflow*.
+- **Pruebas**: `pip install -r requirements.txt && python -m pytest tests`.
 
-## 🛠 Tecnologías Utilizadas
-- **HTML5**
-- **CSS3**
-- **JavaScript**
-- **Leaflet.js**
-- **GitHub Pages**
+## Contacto
 
-## 📧 Contacto
-Si tienes preguntas, puedes contactarme en `tuemail@example.com`. 🚀
-
-## 🧪 Pruebas
-Antes de ejecutar la suite de tests, ejecuta `./setup.sh` para instalar las dependencias.
-Para que las pruebas reconozcan los módulos del proyecto puedes exportar la variable
-`PYTHONPATH` con la ruta del repositorio o simplemente utilizar `python -m pytest -q`:
-
-```bash
-./setup.sh        # instala las dependencias
-python -m pytest -q
-```
+Para solicitar los entregables de un vuelo: jesus.chaves.posadillo@juntadeandalucia.es
