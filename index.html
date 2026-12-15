@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/visor.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="texturas-defs"></defs></svg>
   <a class="saltar" href="#lista">Saltar a la lista de misiones</a>
 
   <header class="cabecera">
@@ -57,6 +58,41 @@
         <section class="leyenda" aria-labelledby="leyenda-titulo">
           <h2 id="leyenda-titulo">Leyenda · departamento</h2>
           <ul id="leyenda"></ul>
+          <details class="simbologia">
+            <summary>Cambiar simbología</summary>
+            <div class="simb-cuerpo">
+              <label for="s-dep">Departamento</label>
+              <select id="s-dep"></select>
+              <label for="s-fondo">Editar estilo para</label>
+              <select id="s-fondo"></select>
+              <p class="ayuda-filtros" id="s-aviso-fondo" aria-live="polite"></p>
+              <div class="simb-fila">
+                <label for="s-borde">Color del borde</label>
+                <input type="color" id="s-borde">
+              </div>
+              <div class="simb-fila">
+                <label for="s-relleno">Color del relleno</label>
+                <input type="color" id="s-relleno">
+              </div>
+              <label for="s-opacidad">Opacidad del relleno <span id="s-opacidad-valor"></span></label>
+              <input type="range" id="s-opacidad" min="0" max="100" step="1">
+              <label for="s-textura">Textura</label>
+              <select id="s-textura"></select>
+              <label for="s-trazo">Tipo de borde</label>
+              <select id="s-trazo">
+                <option value="continuo">Continuo</option>
+                <option value="discontinuo">Discontinuo</option>
+                <option value="punteado">Punteado</option>
+              </select>
+              <label for="s-grosor">Grosor del borde <span id="s-grosor-valor"></span></label>
+              <input type="range" id="s-grosor" min="1" max="5" step="0.2">
+              <div class="simb-pie">
+                <span class="muestra muestra-grande" id="s-muestra" aria-hidden="true"></span>
+                <button type="button" id="s-restablecer">Restablecer</button>
+              </div>
+              <p class="ayuda-filtros">Cada departamento tiene dos estilos: uno para fondo de imagen y otro para mapa claro. Se guardan solo en este navegador.</p>
+            </div>
+          </details>
         </section>
 
         <section class="resultados" aria-labelledby="lista-titulo">
