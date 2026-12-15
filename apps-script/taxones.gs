@@ -68,7 +68,7 @@ function alEnviar(e) {
   try {
     const form = formulario_();
     const item = preguntaTaxon_(form);
-    const respuesta = e && e.response && e.response.getResponseForItem(item);
+    const respuesta = e && e.response && e.response.getResponseForItem(itemTaxon_(form));
     if (!respuesta) return;
     const valor = limpiar_(respuesta.getResponse());
     if (!valor) return;
@@ -103,11 +103,12 @@ function procesarUltimaRespuesta() {
 function ultimoTaxon_(form, item) {
   const respuestas = form.getResponses();
   if (!respuestas.length) return '';
-  const x = respuestas[respuestas.length - 1].getResponseForItem(item);
+  const x = respuestas[respuestas.length - 1].getResponseForItem(itemTaxon_(form));
   return x ? limpiar_(x.getResponse()) : '';
 }
 
-function preguntaTaxon_(form) {
+/** La pregunta TAXON como Item genérico (es lo que acepta getResponseForItem). */
+function itemTaxon_(form) {
   const items = form.getItems(FormApp.ItemType.MULTIPLE_CHOICE).filter(function (i) {
     return clave_(i.getTitle()) === clave_(TITULO_PREGUNTA);
   });
@@ -115,7 +116,12 @@ function preguntaTaxon_(form) {
     throw new Error('Debe haber exactamente una pregunta «' + TITULO_PREGUNTA +
       '» de tipo Opción múltiple. Encontradas: ' + items.length);
   }
-  return items[0].asMultipleChoiceItem();
+  return items[0];
+}
+
+/** La pregunta TAXON como MultipleChoiceItem (para leer y cambiar opciones). */
+function preguntaTaxon_(form) {
+  return itemTaxon_(form).asMultipleChoiceItem();
 }
 
 /** Ordena alfabéticamente con «No aplica» al final y mantiene «Otro:». */
