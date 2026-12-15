@@ -69,7 +69,8 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 ## El visor
 
 - Mapas base: híbrido (ortofoto PNOA + nombres IGN, por defecto), OpenStreetMap, mapa base IGN y ortofoto PNOA. Necesitan internet.
-- Polígonos y centroides coloreados por departamento. La ficha de cada misión se abre en un panel lateral y la misión seleccionada queda marcada en el mapa.
+- Polígonos con borde y relleno suaves por departamento (cada uno con su color y tipo de trazo). Las misiones que cumplen un filtro o búsqueda se marcan en amarillo; la seleccionada, en amarillo con anillo en el centroide y ficha en el panel lateral.
+- La búsqueda también encuentra por municipio y provincia (calculados a partir del centroide con los límites municipales del IGN, CC-BY 4.0).
 - Búsqueda y filtros en cascada: Departamento › Fecha › Tipo de vuelo › Piloto › Localidad. Cada filtro solo ofrece los valores que quedan tras los anteriores, y el mapa se ajusta a las misiones filtradas.
 - Enlace directo a una misión: `index.html#m=<id>`.
 - Funciona también abriendo `index.html` en local (Leaflet incluido en `vendor/`, datos en `data/misiones.js`).
@@ -94,9 +95,11 @@ images/                         Logos
 data/misiones.geojson           Misiones publicadas (generado)
 data/misiones.js                Las mismas misiones para abrir el visor sin servidor (generado)
 data/informe.json               Filas rechazadas y avisos (generado)
+data/referencia/                Límites municipales de Andalucía (IGN, CC-BY 4.0, vía es-atlas)
 scripts/modelo.py               Validación y limpieza de cada fila de la Sheet
 scripts/fuente_sheet.py         Lectura de la Sheet con la cuenta de servicio
 scripts/generar.py              Genera data/
+scripts/territorio.py           Municipio y provincia de cada misión
 scripts/readme.py               Genera este README
 scripts/informe_validacion.py   Informe de calidad de la Sheet (Action «Validar Sheet»)
 apps-script/formulario.gs       Script del Form: listas que crecen y aviso a GitHub

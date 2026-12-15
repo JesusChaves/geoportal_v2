@@ -22,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import modelo  # noqa: E402
+import territorio  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
 CARPETA = RAIZ / "data"
@@ -37,6 +38,18 @@ def huella(features: list[dict], rechazadas: list | None = None, avisos: list | 
     contenido = {"features": features, "rechazadas": rechazadas or [], "avisos": avisos or []}
     texto = json.dumps(contenido, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()
+
+
+def anadir_territorio(features: list[dict]) -> None:
+    """Añade municipio y provincia (según el centroide) justo después de «localidad»."""
+    for f in features:
+        lugar = territorio.localizar(*f["properties"]["centroide"])
+        nuevas = {}
+        for clave, valor in f["properties"].items():
+            nuevas[clave] = valor
+            if clave == "localidad":
+                nuevas.update(lugar)
+        f["properties"] = nuevas
 
 
 def construir(resultado: dict, ahora: str) -> tuple[dict, dict]:
@@ -103,6 +116,7 @@ def actualizar(valores: list[list], carpeta: Path = CARPETA, forzar: bool = Fals
                ahora: str | None = None) -> dict:
     """Devuelve {"cambiado": bool, "geojson", "informe"}. Lanza Bloqueo si no debe publicarse."""
     resultado = modelo.procesar(valores)
+    anadir_territorio(resultado["features"])
     publicado = leer_publicado(carpeta)
     comprobar(resultado, publicado, forzar)
     ahora = ahora or datetime.now(modelo.ZONA).replace(microsecond=0).isoformat()
