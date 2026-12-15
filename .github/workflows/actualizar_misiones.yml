@@ -2,7 +2,7 @@ name: Actualizar misiones
 
 # Form → Sheet → esta Action → data/misiones.geojson + data/misiones.js → GitHub Pages
 # Lee la Sheet con la cuenta de servicio (secreto GCP_SA_KEY), valida cada fila
-# y hace commit solo si los datos han cambiado.
+# y hace commit solo si los datos o el informe han cambiado.
 
 on:
   schedule:
