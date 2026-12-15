@@ -42,6 +42,10 @@
       '&TileMatrix={z}&TileRow={y}&TileCol={x}', { maxZoom: 20, attribution: 'Rótulos © <a href="https://www.ign.es">IGN</a>' })
   ]);
   hibrido.addTo(mapa);
+  // Grupo de fondo: la simbología de cada departamento tiene dos versiones,
+  // una para fondos de imagen (ortofoto, híbrido) y otra para mapas claros.
+  var FONDOS = { imagen: 'Imagen (ortofoto, híbrido)', claro: 'Mapa claro (OSM, IGN)' };
+  var fondoActivo = 'imagen';
   L.control.layers({
     'OpenStreetMap': osm, 'Mapa base IGN': ignBase, 'Ortofoto PNOA (IGN)': pnoa, 'Híbrido: ortofoto + nombres (IGN)': hibrido
   }, null,
@@ -254,7 +258,7 @@
   // Doble trazo: un contorno oscuro debajo y el borde encima, para que se vea
   // sobre ortofoto (campos verdes, agua) y sobre mapa claro.
   var OSCURO = '#0b0f14';
-  var CLAVE_SIMB = 'geoportal-amaya-simbologia';
+  var CLAVE_SIMB = 'geoportal-amaya-simbologia-v2';
   var DISCONTINUOS = { continuo: null, discontinuo: '7 5', punteado: '1 5' };
   var TEXTURAS = { liso: 'Relleno liso', rayado: 'Rayado diagonal', horizontal: 'Rayado horizontal',
     cuadricula: 'Cuadrícula', puntos: 'Puntos', ninguno: 'Sin relleno' };
@@ -268,28 +272,41 @@
   // Cada usuario puede cambiar la simbología de cada departamento. Se guarda
   // solo en su navegador (localStorage); si no está disponible, dura la sesión.
   var simbGuardada = (function () {
-    try { return JSON.parse(localStorage.getItem(CLAVE_SIMB) || '{}') || {}; } catch (e) { return {}; }
+    var g = {};
+    try { g = JSON.parse(localStorage.getItem(CLAVE_SIMB) || '{}') || {}; } catch (e) { g = {}; }
+    Object.keys(FONDOS).forEach(function (k) { if (!g[k] || typeof g[k] !== 'object') g[k] = {}; });
+    return g;
   })();
   function guardarSimb() {
     try { localStorage.setItem(CLAVE_SIMB, JSON.stringify(simbGuardada)); } catch (e) { /* sin almacenamiento: solo esta sesión */ }
   }
-  function simbDefecto(d) {
-    return { borde: colorDep(d), relleno: colorDep(d), opacidad: 14, textura: 'liso', grosor: 2.2, trazo: trazoDep(d) };
+  /** Oscurece un color #rrggbb (f entre 0 y 1) para que destaque sobre mapa claro. */
+  function oscurecer(hex, f) {
+    var n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return '#' + [r, g, b].map(function (v) { return ('0' + Math.round(v * (1 - f)).toString(16)).slice(-2); }).join('');
   }
-  function simb(d) {
-    var s = Object.assign(simbDefecto(d), simbGuardada[d] || {});
+  function colorDefecto(d, fondo) {
+    return fondo === 'claro' ? oscurecer(colorDep(d), 0.4) : colorDep(d);
+  }
+  function simbDefecto(d, fondo) {
+    var c = colorDefecto(d, fondo);
+    return { borde: c, relleno: c, opacidad: fondo === 'claro' ? 18 : 14, textura: 'liso', grosor: 2.2, trazo: trazoDep(d) };
+  }
+  function simb(d, fondo) {
+    fondo = fondo || fondoActivo;
+    var s = Object.assign(simbDefecto(d, fondo), simbGuardada[fondo][d] || {});
     if (!TEXTURAS[s.textura]) s.textura = 'liso';
     if (!(s.trazo in DISCONTINUOS)) s.trazo = 'continuo';
     s.opacidad = Math.max(0, Math.min(100, Number(s.opacidad) || 0));
     s.grosor = Math.max(1, Math.min(5, Number(s.grosor) || 2.2));
-    if (!/^#[0-9a-f]{6}$/i.test(s.borde)) s.borde = colorDep(d);
-    if (!/^#[0-9a-f]{6}$/i.test(s.relleno)) s.relleno = colorDep(d);
+    if (!/^#[0-9a-f]{6}$/i.test(s.borde)) s.borde = colorDefecto(d, fondo);
+    if (!/^#[0-9a-f]{6}$/i.test(s.relleno)) s.relleno = colorDefecto(d, fondo);
     return s;
   }
   function alfa(hex, a) {
     return hex + ('0' + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16)).slice(-2);
   }
-  function idTextura(d) { return 'tx-' + normalizar(d).replace(/[^a-z0-9]/g, '-'); }
+  function idTextura(d) { return 'tx-' + fondoActivo + '-' + normalizar(d).replace(/[^a-z0-9]/g, '-'); }
 
   /** Crea o actualiza el <pattern> SVG de la textura del departamento. */
   function patronTextura(d, s) {
@@ -425,6 +442,11 @@
     var sel = $('s-dep'), previo = sel.value, deps = Object.keys(departamentos()).sort(function (a, b) { return a.localeCompare(b, 'es'); });
     sel.replaceChildren.apply(sel, deps.map(function (d) { var o = el('option', null, d); o.value = d; return o; }));
     sel.value = deps.indexOf(previo) >= 0 ? previo : deps[0] || '';
+    var fo = $('s-fondo');
+    if (!fo.options.length) {
+      Object.keys(FONDOS).forEach(function (k) { var o = el('option', null, FONDOS[k]); o.value = k; fo.appendChild(o); });
+      fo.value = fondoActivo;
+    }
     var tex = $('s-textura');
     if (!tex.options.length) {
       Object.keys(TEXTURAS).forEach(function (k) { var o = el('option', null, TEXTURAS[k]); o.value = k; tex.appendChild(o); });
@@ -433,9 +455,11 @@
   }
 
   function mostrarSimb() {
-    var d = $('s-dep').value;
+    var d = $('s-dep').value, fondo = $('s-fondo').value || fondoActivo;
     if (!d) return;
-    var s = simb(d);
+    var s = simb(d, fondo);
+    $('s-aviso-fondo').textContent = fondo === fondoActivo ? 'Se ve ahora en el mapa.'
+      : 'No se ve ahora: el mapa base activo es de tipo «' + FONDOS[fondoActivo] + '».';
     $('s-borde').value = s.borde;
     $('s-relleno').value = s.relleno;
     $('s-opacidad').value = s.opacidad;
@@ -448,9 +472,9 @@
   }
 
   function cambiarSimb() {
-    var d = $('s-dep').value;
+    var d = $('s-dep').value, fondo = $('s-fondo').value || fondoActivo;
     if (!d) return;
-    simbGuardada[d] = {
+    simbGuardada[fondo][d] = {
       borde: $('s-borde').value, relleno: $('s-relleno').value, opacidad: Number($('s-opacidad').value),
       textura: $('s-textura').value, grosor: Number($('s-grosor').value), trazo: $('s-trazo').value
     };
@@ -612,12 +636,21 @@
     aplicarFiltros(true);
   });
   $('s-dep').addEventListener('change', mostrarSimb);
+  $('s-fondo').addEventListener('change', mostrarSimb);
+  // Al cambiar de mapa base se aplica la simbología de su grupo y el panel pasa a editarla.
+  mapa.on('baselayerchange', function (e) {
+    var nuevo = (e.layer === pnoa || e.layer === hibrido) ? 'imagen' : 'claro';
+    if (nuevo === fondoActivo) return;
+    fondoActivo = nuevo;
+    $('s-fondo').value = nuevo;
+    if (estado.datos) aplicarSimb();
+  });
   ['s-borde', 's-relleno', 's-opacidad', 's-textura', 's-grosor', 's-trazo'].forEach(function (id) {
     $(id).addEventListener('input', cambiarSimb);
     $(id).addEventListener('change', cambiarSimb);
   });
   $('s-restablecer').addEventListener('click', function () {
-    delete simbGuardada[$('s-dep').value];
+    delete simbGuardada[$('s-fondo').value || fondoActivo][$('s-dep').value];
     guardarSimb();
     aplicarSimb();
   });
