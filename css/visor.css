@@ -96,17 +96,10 @@ input:focus, select:focus { border-color: var(--foco); }
 }
 
 .leyenda { border-top: 1px solid var(--regla); padding-top: 12px; }
-.leyenda .ayuda { font-size: 12.5px; color: var(--tinta-2); margin: 2px 0 8px; }
 .leyenda ul, .resultados ol { list-style: none; margin: 0; padding: 0; }
+.leyenda ul { margin-top: 6px; }
 .leyenda li + li { margin-top: 4px; }
-.leyenda button {
-  width: 100%; display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px;
-  background: none; border: 1px solid transparent; border-radius: 3px; padding: 5px 6px;
-  font: inherit; font-size: 14px; color: var(--tinta); cursor: pointer; text-align: left;
-}
-.leyenda button:hover { border-color: var(--regla); background: var(--blanco); }
-.leyenda button[aria-pressed="false"] { color: var(--tinta-2); }
-.leyenda button[aria-pressed="false"] .muestra { background: transparent !important; }
+.leyenda-item { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; padding: 3px 6px; font-size: 14px; }
 .muestra { width: 22px; height: 14px; border: 2px solid; border-radius: 2px; }
 .leyenda .num { font: 12.5px var(--mono); color: var(--tinta-2); }
 

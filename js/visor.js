@@ -14,7 +14,7 @@
   var SIN_DEP = 'Sin departamento';
 
   var $ = function (id) { return document.getElementById(id); };
-  var estado = { datos: null, filtradas: [], seleccion: null, ocultosDep: {}, porId: {} };
+  var estado = { datos: null, filtradas: [], seleccion: null, porId: {} };
 
   // ------------------------------------------------------------------ mapa
   var mapa = L.map('mapa', { zoomControl: true, preferCanvas: false }).fitBounds(ANDALUCIA);
@@ -31,8 +31,18 @@
     '&TileMatrix={z}&TileRow={y}&TileCol={x}', {
     maxZoom: 20, attribution: 'Ortofoto PNOA © <a href="https://www.ign.es">IGN</a>'
   });
+  var hibrido = L.layerGroup([
+    L.tileLayer('https://www.ign.es/wmts/pnoa-ma?service=WMTS&request=GetTile&version=1.0.0' +
+      '&Format=image/jpeg&layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible' +
+      '&TileMatrix={z}&TileRow={y}&TileCol={x}', { maxZoom: 20, attribution: 'Ortofoto PNOA © <a href="https://www.ign.es">IGN</a>' }),
+    L.tileLayer('https://www.ign.es/wmts/ign-base?service=WMTS&request=GetTile&version=1.0.0' +
+      '&Format=image/png&layer=IGNBaseOrto&style=default&tilematrixset=GoogleMapsCompatible' +
+      '&TileMatrix={z}&TileRow={y}&TileCol={x}', { maxZoom: 20, attribution: 'Rótulos © <a href="https://www.ign.es">IGN</a>' })
+  ]);
   osm.addTo(mapa);
-  L.control.layers({ 'OpenStreetMap': osm, 'Mapa base IGN': ignBase, 'Ortofoto PNOA (IGN)': pnoa }, null,
+  L.control.layers({
+    'OpenStreetMap': osm, 'Mapa base IGN': ignBase, 'Ortofoto PNOA (IGN)': pnoa, 'Híbrido: ortofoto + nombres (IGN)': hibrido
+  }, null,
     { position: 'topright' }).addTo(mapa);
   L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(mapa);
 
@@ -122,7 +132,7 @@
     rellenarSelects();
     pintarLeyenda();
     pintarEstado(origen);
-    aplicarFiltros(true);
+    aplicarFiltros(!idSel);
     var deHash = (location.hash.match(/^#m=([\w.-]+)$/) || [])[1];
     var objetivo = idSel || deHash;
     if (objetivo && estado.porId[objetivo]) seleccionar(objetivo, { centrar: !idSel, enfocar: false });
@@ -143,13 +153,13 @@
   }
 
   // ---------------------------------------------------------------- filtros
-  var SELECTS = ['f-taxon', 'f-localidad', 'f-tipo', 'f-piloto'];
+  var SELECTS = ['f-dep', 'f-localidad', 'f-tipo', 'f-piloto'];
 
   function rellenarSelects() {
     SELECTS.forEach(function (id) {
       var sel = $(id), campo = sel.dataset.campo, previo = sel.value, cuenta = {};
       estado.datos.features.forEach(function (f) {
-        var v = f.properties[campo];
+        var v = campo === 'departamento' ? dep(f.properties) : f.properties[campo];
         if (v) cuenta[v] = (cuenta[v] || 0) + 1;
       });
       var opciones = [el('option', null, 'Todos')];
@@ -172,12 +182,14 @@
     if (hasta && p.fecha > hasta) return false;
     for (var i = 0; i < SELECTS.length; i++) {
       var sel = $(SELECTS[i]);
-      if (sel.value && p[sel.dataset.campo] !== sel.value) return false;
+      var valor = sel.dataset.campo === 'departamento' ? dep(p) : p[sel.dataset.campo];
+      if (sel.value && valor !== sel.value) return false;
     }
-    return !estado.ocultosDep[dep(p)];
+    return true;
   }
 
-  function aplicarFiltros(primeraVez) {
+  // encuadrar: true al cargar y al cambiar un filtro; ajusta el mapa a las misiones visibles.
+  function aplicarFiltros(encuadrar) {
     var fs = estado.datos.features.filter(function (f) { return pasaFiltros(f.properties); });
     fs.sort(function (a, b) {
       return a.properties.fecha === b.properties.fecha
@@ -190,9 +202,16 @@
     $('contador').textContent = fs.length;
     $('contador-mini').textContent = fs.length + ' de ' + estado.datos.features.length;
     if (estado.seleccion && !fs.some(function (f) { return f.properties.id === estado.seleccion; })) cerrarFicha(false);
-    if (primeraVez && !estado.seleccion && fs.length) {
-      mapa.fitBounds(L.geoJSON({ type: 'FeatureCollection', features: fs }).getBounds(), { padding: [30, 30], maxZoom: 14 });
-    }
+    if (encuadrar && fs.length) encuadrarVisibles();
+  }
+
+  function encuadrarVisibles() {
+    var b = L.latLngBounds([]);
+    estado.filtradas.forEach(function (f) {
+      b.extend(L.geoJSON(f).getBounds());
+      b.extend([f.properties.centroide[1], f.properties.centroide[0]]);
+    });
+    if (b.isValid()) mapa.fitBounds(b, { padding: [40, 40], maxZoom: 15 });
   }
 
   // ------------------------------------------------------------------ capas
@@ -240,20 +259,10 @@
     var cuenta = {};
     estado.datos.features.forEach(function (f) { var d = dep(f.properties); cuenta[d] = (cuenta[d] || 0) + 1; });
     var items = Object.keys(cuenta).sort(function (a, b) { return a.localeCompare(b, 'es'); }).map(function (d) {
-      var b = el('button');
-      b.type = 'button';
-      b.setAttribute('aria-pressed', estado.ocultosDep[d] ? 'false' : 'true');
-      var m = el('span', 'muestra');
+      var li = el('li', 'leyenda-item'), m = el('span', 'muestra');
       m.style.borderColor = colorDep(d);
       m.style.background = colorDep(d) + '33';
-      b.append(m, el('span', null, d), el('span', 'num', String(cuenta[d])));
-      b.addEventListener('click', function () {
-        estado.ocultosDep[d] = !estado.ocultosDep[d];
-        b.setAttribute('aria-pressed', estado.ocultosDep[d] ? 'false' : 'true');
-        aplicarFiltros(false);
-      });
-      var li = el('li');
-      li.append(b);
+      li.append(m, el('span', null, d), el('span', 'num', String(cuenta[d])));
       return li;
     });
     $('leyenda').replaceChildren.apply($('leyenda'), items);
@@ -394,17 +403,15 @@
   var temporizador;
   $('buscar').addEventListener('input', function () {
     clearTimeout(temporizador);
-    temporizador = setTimeout(function () { aplicarFiltros(false); }, 150);
+    temporizador = setTimeout(function () { aplicarFiltros(true); }, 300);
   });
   ['f-desde', 'f-hasta'].concat(SELECTS).forEach(function (id) {
-    $(id).addEventListener('change', function () { aplicarFiltros(false); });
+    $(id).addEventListener('change', function () { aplicarFiltros(true); });
   });
   $('limpiar').addEventListener('click', function () {
     $('buscar').value = '';
     ['f-desde', 'f-hasta'].concat(SELECTS).forEach(function (id) { $(id).value = ''; });
-    estado.ocultosDep = {};
-    pintarLeyenda();
-    aplicarFiltros(false);
+    aplicarFiltros(true);
   });
   $('cerrar-ficha').addEventListener('click', function () { cerrarFicha(true); });
   $('ficha-zoom').addEventListener('click', function () { centrar(estado.seleccion); });
