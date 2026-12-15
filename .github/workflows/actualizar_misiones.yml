@@ -1,0 +1,72 @@
+name: Actualizar misiones
+
+# Form → Sheet → esta Action → data/misiones.geojson + data/misiones.js → GitHub Pages
+# Lee la Sheet con la cuenta de servicio (secreto GCP_SA_KEY), valida cada fila
+# y hace commit solo si los datos han cambiado.
+
+on:
+  schedule:
+    - cron: '17 * * * *'        # cada hora, en el minuto 17
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Publicar aunque desaparezcan muchas misiones'
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [nueva-mision]       # lo envía el Apps Script del Form al recibir una respuesta
+  push:
+    branches: [f4-automatizacion]
+    paths: ['scripts/**', '.github/workflows/actualizar_misiones.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-misiones
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Tests
+        run: python -m pytest -q tests
+
+      - name: Generar datos
+        id: generar
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          SHEET_ID: 1Vy5PuzBZwBlg4r4mIK98eX0_NfDpTTRVkxvXL_tVGuw
+          FORZAR: ${{ inputs.forzar && '1' || '' }}
+        run: python scripts/generar.py
+
+      - name: Commit si hay cambios
+        if: steps.generar.outputs.cambiado == 'true'
+        env:
+          MISIONES: ${{ steps.generar.outputs.misiones }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/misiones.geojson data/misiones.js data/informe.json
+          if git diff --cached --quiet; then
+            echo "Nada que guardar"
+            exit 0
+          fi
+          git commit -m "Datos: ${MISIONES} misiones ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for intento in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudo hacer push tras 3 intentos"
+          exit 1

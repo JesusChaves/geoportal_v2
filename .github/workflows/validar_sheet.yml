@@ -5,9 +5,6 @@ name: Validar Sheet (informe)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [f3-modelo-datos]
-    paths: ['scripts/**', 'tests/**', '.github/workflows/validar_sheet.yml']
 
 permissions:
   contents: read
@@ -25,9 +22,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install google-auth==2.* requests==2.* pytest==8.*
+      - run: pip install -r requirements.txt
       - name: Tests del modelo
-        run: python -m pytest -q tests/test_modelo.py
+        run: python -m pytest -q tests
       - name: Informe de validación
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
