@@ -36,6 +36,7 @@
 
         <fieldset class="filtros">
           <legend>Filtros</legend>
+          <div class="campo"><label for="f-dep">Departamento</label><select id="f-dep" data-campo="departamento"></select></div>
           <div class="fila-2">
             <div class="campo">
               <label for="f-desde">Desde</label>
@@ -46,7 +47,6 @@
               <input id="f-hasta" type="date">
             </div>
           </div>
-          <div class="campo"><label for="f-taxon">Taxón</label><select id="f-taxon" data-campo="taxon"></select></div>
           <div class="campo"><label for="f-localidad">Localidad</label><select id="f-localidad" data-campo="localidad"></select></div>
           <div class="campo"><label for="f-tipo">Tipo de vuelo</label><select id="f-tipo" data-campo="tipo_vuelo"></select></div>
           <div class="campo"><label for="f-piloto">Piloto</label><select id="f-piloto" data-campo="piloto"></select></div>
@@ -54,8 +54,7 @@
         </fieldset>
 
         <section class="leyenda" aria-labelledby="leyenda-titulo">
-          <h2 id="leyenda-titulo">Departamento</h2>
-          <p class="ayuda">Pulsa para mostrar u ocultar.</p>
+          <h2 id="leyenda-titulo">Leyenda · departamento</h2>
           <ul id="leyenda"></ul>
         </section>
 
