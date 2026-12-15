@@ -282,3 +282,9 @@ def test_pregunta_recreada_con_el_mismo_titulo():
 
 def test_no_aplica_es_vacio():
     assert procesar(fila(TAXON="No aplica"))["features"][0]["properties"]["taxon"] is None
+
+
+def test_nombre_sin_formato_avisa():
+    r = procesar(fila(**{"NOMBRE DE LA MISION": "Prueba test"}))
+    assert len(r["features"]) == 1
+    assert any("formato AAAAMMDD" in a["aviso"] for a in r["avisos"])

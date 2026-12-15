@@ -395,6 +395,8 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
 
     area_ha, calculado = area_y_centroide(geom)
 
+    if not re.fullmatch(r"\d{8}_[A-Za-z0-9_.-]+", nombre):
+        avisos.append("NOMBRE no sigue el formato AAAAMMDD_Lugar_Objetivo (¿registro de prueba?)")
     prefijo = re.match(r"(\d{8})_", nombre)
     if prefijo and prefijo.group(1) != fecha.replace("-", ""):
         avisos.append(f"el nombre empieza por {prefijo.group(1)} pero FECHA es {fecha}")

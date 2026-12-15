@@ -32,8 +32,10 @@ class Bloqueo(RuntimeError):
     """Los datos nuevos parecen erróneos: no se publican."""
 
 
-def huella(features: list[dict]) -> str:
-    texto = json.dumps(features, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+def huella(features: list[dict], rechazadas: list | None = None, avisos: list | None = None) -> str:
+    """Cambia si cambia cualquier misión publicada o el informe de rechazos y avisos."""
+    contenido = {"features": features, "rechazadas": rechazadas or [], "avisos": avisos or []}
+    texto = json.dumps(contenido, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()
 
 
@@ -47,7 +49,7 @@ def construir(resultado: dict, ahora: str) -> tuple[dict, dict]:
             "actualizado": ahora,
             "n_misiones": len(fs),
             "crs": "EPSG:4326",
-            "huella": huella(fs),
+            "huella": huella(fs, resultado["rechazadas"], resultado["avisos"]),
         },
         "features": fs,
     }

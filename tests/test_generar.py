@@ -83,3 +83,9 @@ def test_archivos_publicados_sin_correos_de_la_sheet(tmp_path):
     for nombre in ("misiones.geojson", "misiones.js", "informe.json"):
         texto = (tmp_path / nombre).read_text(encoding="utf-8")
         assert "persona@example.org" not in texto and "otra.persona@example.org" not in texto
+
+
+def test_un_aviso_nuevo_actualiza_el_informe(tmp_path):
+    generar.actualizar(hoja(), tmp_path)
+    r = generar.actualizar(hoja(**{"NOMBRE DE LA MISION": "Prueba test"}), tmp_path)
+    assert r["cambiado"] and r["informe"]["avisos"]
