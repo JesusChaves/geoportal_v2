@@ -291,7 +291,7 @@
   // Estilos por defecto elegidos para departamentos concretos (sobrescriben el estilo genérico).
   var DEFECTOS = {
     imagen: { IDi: { borde: '#ffffff', relleno: '#ffffff', opacidad: 0, textura: 'ninguno', grosor: 2.4, trazo: 'discontinuo' } },
-    claro: {}
+    claro: { IDi: { borde: '#2c2c2c', relleno: '#2c2c2c', opacidad: 0, textura: 'ninguno', grosor: 2.4, trazo: 'discontinuo' } }
   };
   function simbDefecto(d, fondo) {
     var c = colorDefecto(d, fondo);
