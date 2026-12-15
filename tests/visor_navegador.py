@@ -170,6 +170,7 @@ with sync_playwright() as p:
     pag.wait_for_timeout(300)
     gris = pag.evaluate("[...document.querySelectorAll('.leaflet-poligonos-pane path')].filter(p => p.getAttribute('stroke') === '#2c2c2c' && p.getAttribute('stroke-dasharray') && p.getAttribute('fill-opacity') === '0').length")
     comprobar(gris == n_idi, f"IDi por defecto sobre mapa claro: gris antracita discontinuo sin relleno ({gris})")
+    pag.locator(".leaflet-control-layers").hover()
     pag.locator(".leaflet-control-layers-base label", has_text="Híbrido").click()
     pag.wait_for_timeout(400)
     n_idi_c = pag.evaluate("[...document.querySelectorAll('.leaflet-poligonos-pane path')].filter(p => p.getAttribute('stroke') === '#123456').length")
