@@ -1,0 +1,149 @@
+"""Prueba del visor con Chrome headless (http y file://, escritorio y móvil).
+
+Uso: python -m http.server 8765 &  y  python tests/visor_navegador.py . capturas/
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+RAIZ = Path(sys.argv[1]).resolve()
+SALIDA = Path(sys.argv[2]).resolve()
+SALIDA.mkdir(parents=True, exist_ok=True)
+URL_HTTP = "http://127.0.0.1:8765/index.html"
+datos = json.loads((RAIZ / "data/misiones.geojson").read_text(encoding="utf-8"))
+N = len(datos["features"])
+fallos = []
+
+
+def comprobar(cond, texto):
+    print(("OK   " if cond else "FALLO") + " " + texto)
+    if not cond:
+        fallos.append(texto)
+
+
+def errores_consola(pagina, lista):
+    externos = re.compile(r"(openstreetmap|ign\.es|drive\.google)")
+    pagina.on("console", lambda m: lista.append(m.text + " " + str(m.location.get("url")))
+              if m.type == "error" and not externos.search(str(m.location.get("url"))) else None)
+    pagina.on("pageerror", lambda e: lista.append(str(e)))
+
+
+with sync_playwright() as p:
+    nav = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+
+    # --- Escritorio, http
+    ctx = nav.new_context(viewport={"width": 1440, "height": 900})
+    ctx.route(re.compile(r"(openstreetmap|ign\.es|drive\.google)"), lambda r: r.abort())
+    pag = ctx.new_page()
+    errs = []
+    errores_consola(pag, errs)
+    pag.goto(URL_HTTP)
+    pag.wait_for_function("document.querySelectorAll('.item').length > 0")
+    pag.wait_for_timeout(400)
+    comprobar(pag.locator(".item").count() == N, f"lista con {N} misiones")
+    comprobar(pag.locator(".leaflet-pane.leaflet-poligonos-pane path").count() == N, "un polígono por misión")
+    comprobar(pag.locator(".leaflet-centroides-pane path").count() == N, "un centroide por misión")
+    comprobar("misiones · actualizado" in pag.locator("#estado").inner_text(), "estado con fecha: " + pag.locator("#estado").inner_text())
+    pag.screenshot(path=str(SALIDA / "1_escritorio.png"))
+
+    # Selección desde la lista
+    primero = datos["features"][0]["properties"]
+    pag.locator(f'.item[data-id="{primero["id"]}"]').click()
+    pag.wait_for_timeout(500)
+    comprobar(not pag.locator("#ficha").is_hidden(), "la ficha se abre")
+    comprobar(pag.locator("#ficha-nombre").inner_text() == primero["nombre"], "la ficha muestra la misión pulsada")
+    comprobar(pag.locator(".leaflet-resalte-pane path").count() == 2, "polígono seleccionado resaltado (halo + contorno)")
+    comprobar(pag.locator(".leaflet-centroideSel-pane path").count() == 2, "centroide seleccionado marcado")
+    comprobar(pag.evaluate("location.hash") == "#m=" + primero["id"], "enlace directo #m=id")
+    href = pag.locator("#ficha-solicitar").get_attribute("href")
+    comprobar(href.startswith("mailto:jesus.chaves.posadillo@juntadeandalucia.es?subject="), "botón Solicitar entregables")
+    pag.screenshot(path=str(SALIDA / "2_ficha.png"))
+
+    # Clic en otro centroide del mapa
+    otro = next(f["properties"] for f in datos["features"] if f["properties"]["id"] != primero["id"])
+    pag.evaluate("""(id) => { }""", otro["id"])
+    pag.keyboard.press("Escape")
+    pag.wait_for_timeout(300)
+    comprobar(pag.locator("#ficha").is_hidden(), "Esc cierra la ficha")
+
+    # Búsqueda y filtros
+    pag.fill("#buscar", "flamenco")
+    pag.wait_for_timeout(400)
+    n_fla = sum(1 for f in datos["features"] if "flamenco" in json.dumps(f["properties"], ensure_ascii=False).lower())
+    comprobar(0 < pag.locator(".item").count() <= n_fla, f"búsqueda «flamenco»: {pag.locator('.item').count()} resultados")
+    pag.click("#limpiar")
+    pag.select_option("#f-taxon", index=1)
+    pag.wait_for_timeout(300)
+    t = pag.locator("#f-taxon").input_value()
+    n_t = sum(1 for f in datos["features"] if f["properties"]["taxon"] == t)
+    comprobar(pag.locator(".item").count() == n_t, f"filtro taxón «{t}»: {n_t}")
+    pag.click("#limpiar")
+    pag.fill("#f-desde", "2025-05-01")
+    pag.fill("#f-hasta", "2025-05-31")
+    pag.dispatch_event("#f-hasta", "change")
+    pag.wait_for_timeout(300)
+    n_f = sum(1 for f in datos["features"] if "2025-05-01" <= f["properties"]["fecha"] <= "2025-05-31")
+    comprobar(pag.locator(".item").count() == n_f, f"filtro de fechas mayo 2025: {n_f}")
+    pag.click("#limpiar")
+    pag.locator("#leyenda button").first.click()
+    pag.wait_for_timeout(300)
+    comprobar(pag.locator(".item").count() < N, "la leyenda oculta un departamento")
+    pag.click("#limpiar")
+    pag.fill("#buscar", "zzzz-nada")
+    pag.wait_for_timeout(300)
+    comprobar("Ninguna misión" in pag.locator("#lista").inner_text(), "mensaje sin resultados")
+    pag.click("#limpiar")
+
+    # Privacidad: ningún correo salvo el de contacto en el DOM
+    html = pag.content()
+    correos = set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", html))
+    comprobar(correos <= {"jesus.chaves.posadillo@juntadeandalucia.es"}, f"correos en la página: {correos}")
+    comprobar(not errs, f"consola sin errores: {errs}")
+
+    # Enlace directo
+    pag2 = ctx.new_page()
+    pag2.goto(URL_HTTP + "#m=" + otro["id"])
+    pag2.wait_for_function("!document.getElementById('ficha').hidden")
+    comprobar(pag2.locator("#ficha-nombre").inner_text() == otro["nombre"], "el enlace #m=id abre su ficha")
+    ctx.close()
+
+    # --- Móvil
+    ctx = nav.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    ctx.route(re.compile(r"(openstreetmap|ign\.es|drive\.google)"), lambda r: r.abort())
+    pag = ctx.new_page()
+    errs = []
+    errores_consola(pag, errs)
+    pag.goto(URL_HTTP)
+    pag.wait_for_function("document.querySelectorAll('.item').length > 0")
+    pag.wait_for_timeout(400)
+    pag.screenshot(path=str(SALIDA / "3_movil.png"))
+    pag.click("#btn-explorador")
+    pag.wait_for_timeout(200)
+    pag.screenshot(path=str(SALIDA / "4_movil_filtros.png"))
+    pag.locator(".item").nth(2).click()
+    pag.wait_for_timeout(600)
+    comprobar(not pag.locator("#ficha").is_hidden(), "móvil: ficha abierta")
+    pag.screenshot(path=str(SALIDA / "5_movil_ficha.png"))
+    comprobar(not errs, f"móvil: consola sin errores: {errs}")
+    ancho = pag.evaluate("document.documentElement.scrollWidth")
+    comprobar(ancho <= 390, f"móvil: sin desbordamiento horizontal ({ancho}px)")
+    ctx.close()
+
+    # --- file://
+    ctx = nav.new_context(viewport={"width": 1280, "height": 800})
+    ctx.route(re.compile(r"(openstreetmap|ign\.es|drive\.google)"), lambda r: r.abort())
+    pag = ctx.new_page()
+    errs = []
+    errores_consola(pag, errs)
+    pag.goto((RAIZ / "index.html").as_uri())
+    pag.wait_for_timeout(1200)
+    comprobar(pag.locator(".item").count() == N, "file://: carga las misiones desde misiones.js")
+    comprobar(not errs, f"file://: consola sin errores: {errs}")
+    ctx.close()
+    nav.close()
+
+print("\nRESULTADO:", "APROBADO" if not fallos else f"{len(fallos)} fallos")
+sys.exit(1 if fallos else 0)

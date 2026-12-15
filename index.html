@@ -1,31 +1,106 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GEOPORTAL RPAs AMAYA</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Geoportal RPAs AMAYA · Misiones aéreas con dron</title>
+  <meta name="description" content="Repositorio de misiones aéreas con dron del operador AMAYA (IDi): polígonos de vuelo, fichas y miniaturas de ortomosaicos en Andalucía.">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="icon" href="images/logo_junta.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/visor.css">
 </head>
 <body>
-  <header>
-    <img src="images/logo_izquierda.png" alt="Logo Izquierda" class="logo">
-    <div class="title-container">
-      <h1>GEOPORTAL RPAs AMAYA</h1>
-      <h2>Repositorio de misiones aéreas con dron</h2>
+  <a class="saltar" href="#lista">Saltar a la lista de misiones</a>
+
+  <header class="cabecera">
+    <img class="logo logo-junta" src="images/logo_junta.png" alt="Junta de Andalucía" width="40" height="40">
+    <div class="titulo">
+      <h1>Geoportal RPAs AMAYA</h1>
+      <p>Repositorio de misiones aéreas con dron</p>
     </div>
-    <img src="images/logo_derecha.png" alt="Logo Derecha" class="logo">
+    <p class="estado" id="estado" aria-live="polite">Cargando misiones…</p>
+    <img class="logo logo-idi" src="images/logo_idi_amaya.png" alt="IDi AMAYA" width="45" height="42">
   </header>
 
-  <main>
-    <div id="map"></div>
-  </main>
+  <div class="cuerpo">
+    <aside class="explorador" id="explorador" aria-label="Buscar y filtrar misiones">
+      <button class="explorador-asa" id="btn-explorador" type="button" aria-expanded="false" aria-controls="explorador-contenido">
+        <span>Buscar y filtrar</span><span class="contador-mini" id="contador-mini"></span>
+      </button>
+      <div class="explorador-contenido" id="explorador-contenido">
+        <div class="campo">
+          <label for="buscar">Buscar</label>
+          <input id="buscar" type="search" placeholder="Nombre, lugar, taxón…" autocomplete="off">
+        </div>
 
-  <!-- Leaflet Library -->
-  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+        <fieldset class="filtros">
+          <legend>Filtros</legend>
+          <div class="fila-2">
+            <div class="campo">
+              <label for="f-desde">Desde</label>
+              <input id="f-desde" type="date">
+            </div>
+            <div class="campo">
+              <label for="f-hasta">Hasta</label>
+              <input id="f-hasta" type="date">
+            </div>
+          </div>
+          <div class="campo"><label for="f-taxon">Taxón</label><select id="f-taxon" data-campo="taxon"></select></div>
+          <div class="campo"><label for="f-localidad">Localidad</label><select id="f-localidad" data-campo="localidad"></select></div>
+          <div class="campo"><label for="f-tipo">Tipo de vuelo</label><select id="f-tipo" data-campo="tipo_vuelo"></select></div>
+          <div class="campo"><label for="f-piloto">Piloto</label><select id="f-piloto" data-campo="piloto"></select></div>
+          <button class="boton-texto" id="limpiar" type="button">Quitar filtros</button>
+        </fieldset>
 
-  <!-- Scripts propios (orden correcto) -->
-  <script src="js/map.js"></script>
-  <script src="js/Poligonos_RPAs_AMAYA.js"></script>
+        <section class="leyenda" aria-labelledby="leyenda-titulo">
+          <h2 id="leyenda-titulo">Departamento</h2>
+          <p class="ayuda">Pulsa para mostrar u ocultar.</p>
+          <ul id="leyenda"></ul>
+        </section>
+
+        <section class="resultados" aria-labelledby="lista-titulo">
+          <h2 id="lista-titulo"><span id="contador">0</span> misiones</h2>
+          <ol id="lista" tabindex="-1"></ol>
+        </section>
+      </div>
+    </aside>
+
+    <main class="mapa-zona">
+      <div id="mapa" role="region" aria-label="Mapa de misiones"></div>
+    </main>
+
+    <aside class="ficha" id="ficha" aria-labelledby="ficha-nombre" hidden>
+      <div class="ficha-cabecera">
+        <p class="ficha-tipo" id="ficha-dep"></p>
+        <h2 id="ficha-nombre" tabindex="-1"></h2>
+        <p class="ficha-fecha" id="ficha-fecha"></p>
+        <button class="cerrar" id="cerrar-ficha" type="button" aria-label="Cerrar ficha">×</button>
+      </div>
+      <figure class="ficha-imagen" id="ficha-figura" hidden>
+        <img id="ficha-img" alt="" loading="lazy">
+        <figcaption>Captura del ortomosaico</figcaption>
+      </figure>
+      <p class="ficha-descripcion" id="ficha-desc"></p>
+      <dl class="ficha-datos" id="ficha-datos"></dl>
+      <div class="ficha-acciones">
+        <button class="boton" id="ficha-zoom" type="button">Centrar en el mapa</button>
+        <a class="boton" id="ficha-drive" target="_blank" rel="noopener noreferrer">Ver imagen en Drive</a>
+        <a class="boton boton-principal" id="ficha-solicitar">Solicitar entregables</a>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="pie">
+    <span id="pie-actualizado"></span>
+    <span>Contacto: <a id="pie-contacto"></a></span>
+    <span>Mapas base: requieren conexión a internet</span>
+  </footer>
+
+  <noscript><p class="aviso-js">Este visor necesita JavaScript.</p></noscript>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="data/misiones.js"></script>
+  <script src="js/visor.js"></script>
 </body>
 </html>
