@@ -15,9 +15,6 @@ on:
         default: false
   repository_dispatch:
     types: [nueva-mision]       # lo envía el Apps Script del Form al recibir una respuesta
-  push:
-    branches: [f4-automatizacion]
-    paths: ['scripts/**', '.github/workflows/actualizar_misiones.yml']
 
 permissions:
   contents: write

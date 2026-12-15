@@ -1,5 +1,9 @@
 /**
- * Geoportal RPAS AMAYA · Lista de taxones que crece sola.
+ * Geoportal RPAS AMAYA · Script del Form.
+ *
+ * 1) Lista de taxones que crece sola.
+ * 2) Aviso inmediato a GitHub al recibir una respuesta (la misión aparece en
+ *    el visor en 1-2 minutos, sin esperar a la ejecución horaria).
  *
  * La pregunta TAXON del Form es de tipo "Opción múltiple" con la opción "Otro:".
  * Cuando alguien escribe un taxón nuevo en "Otro:", este script lo añade a la
@@ -13,11 +17,18 @@
  *   4. Acepta los permisos (Google avisa de «app no verificada»: es tu propio script).
  * Ejecutar «instalar» otra vez es seguro: no duplica el activador ni las opciones.
  *
+ * Aviso a GitHub: guarda el token en Configuración del proyecto (⚙) →
+ * Propiedades del script → GITHUB_TOKEN. Nunca en este código. Después ejecuta
+ * «probarAvisoGitHub». Si falta o falla el token, la Action horaria sigue
+ * publicando igualmente.
+ *
  * Si algo no funciona, ejecuta «revisar» y mira el Registro de ejecución.
  * Funciona tanto si el script está en el Form como si está en la Sheet de respuestas.
  */
 
 const TITULO_PREGUNTA = 'TAXON';
+const REPOSITORIO = 'JesusChaves/geoportal_v2';
+const EVENTO = 'nueva-mision';
 const NO_APLICA = 'No aplica';
 const LISTA_INICIAL = [
   'Cormorán grande (Phalacrocorax carbo)',
@@ -59,10 +70,62 @@ function revisar() {
     return t.getHandlerFunction() + ' · ' + t.getEventType() + ' · ' + t.getTriggerSourceId();
   });
   Logger.log('Activadores: ' + (act.length ? act.join(' ; ') : 'NINGUNO → ejecuta «instalar»'));
+  Logger.log('GITHUB_TOKEN guardado: ' + (PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN') ? 'sí' : 'NO'));
 }
 
-/** Activador: añade a la lista el taxón escrito en «Otro:». */
+/** Activador al enviar el Form: actualiza la lista de taxones y avisa a GitHub. */
 function alEnviar(e) {
+  try {
+    actualizarTaxones_(e);
+  } finally {
+    avisarGitHub_();
+  }
+}
+
+/** Ejecútala a mano para comprobar el token. Debe registrar «GitHub respondió 204». */
+function probarAvisoGitHub() {
+  const codigo = avisarGitHub_();
+  if (codigo !== 204) throw new Error('El aviso a GitHub no ha funcionado (código ' + codigo + '). Revisa el token.');
+}
+
+/** Lanza la Action «Actualizar misiones» (repository_dispatch). Devuelve el código HTTP o 0. */
+function avisarGitHub_() {
+  const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!token) {
+    Logger.log('Sin GITHUB_TOKEN en Propiedades del script: no se avisa a GitHub (la Action horaria publicará la misión).');
+    return 0;
+  }
+  try {
+    const r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPOSITORIO + '/dispatches', {
+      method: 'post',
+      contentType: 'application/json',
+      headers: {
+        Authorization: 'Bearer ' + token.trim(),
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+      payload: JSON.stringify({ event_type: EVENTO }),
+      muteHttpExceptions: true,
+    });
+    const codigo = r.getResponseCode();
+    if (codigo === 204) {
+      Logger.log('GitHub respondió 204: Action lanzada');
+    } else if (codigo === 401) {
+      Logger.log('GitHub respondió 401: token caducado o incorrecto');
+    } else if (codigo === 403 || codigo === 404) {
+      Logger.log('GitHub respondió ' + codigo + ': el token no tiene permiso «Contents: Read and write» sobre ' + REPOSITORIO);
+    } else {
+      Logger.log('GitHub respondió ' + codigo + ': ' + r.getContentText().slice(0, 300));
+    }
+    return codigo;
+  } catch (err) {
+    Logger.log('No se pudo contactar con GitHub: ' + err);
+    return 0;
+  }
+}
+
+/** Añade a la lista el taxón escrito en «Otro:». */
+function actualizarTaxones_(e) {
   const candado = LockService.getScriptLock();
   candado.waitLock(30000);
   try {
@@ -96,7 +159,7 @@ function procesarUltimaRespuesta() {
   const form = formulario_();
   const respuestas = form.getResponses();
   if (!respuestas.length) return Logger.log('El Form no tiene respuestas');
-  alEnviar({ response: respuestas[respuestas.length - 1] });
+  actualizarTaxones_({ response: respuestas[respuestas.length - 1] });
   Logger.log('Opciones: ' + preguntaTaxon_(form).getChoices().map(function (c) { return c.getValue(); }).join(' | '));
 }
 
