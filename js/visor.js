@@ -288,9 +288,15 @@
   function colorDefecto(d, fondo) {
     return fondo === 'claro' ? oscurecer(colorDep(d), 0.4) : colorDep(d);
   }
+  // Estilos por defecto elegidos para departamentos concretos (sobrescriben el estilo genérico).
+  var DEFECTOS = {
+    imagen: { IDi: { borde: '#ffffff', relleno: '#ffffff', opacidad: 0, textura: 'ninguno', grosor: 2.4, trazo: 'discontinuo' } },
+    claro: {}
+  };
   function simbDefecto(d, fondo) {
     var c = colorDefecto(d, fondo);
-    return { borde: c, relleno: c, opacidad: fondo === 'claro' ? 18 : 14, textura: 'liso', grosor: 2.2, trazo: trazoDep(d) };
+    return Object.assign({ borde: c, relleno: c, opacidad: fondo === 'claro' ? 18 : 14, textura: 'liso', grosor: 2.2, trazo: trazoDep(d) },
+      DEFECTOS[fondo][d] || {});
   }
   function simb(d, fondo) {
     fondo = fondo || fondoActivo;
