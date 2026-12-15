@@ -12,6 +12,9 @@
  *   3. En la barra superior elige la función «instalar» y pulsa Ejecutar.
  *   4. Acepta los permisos (Google avisa de «app no verificada»: es tu propio script).
  * Ejecutar «instalar» otra vez es seguro: no duplica el activador ni las opciones.
+ *
+ * Si algo no funciona, ejecuta «revisar» y mira el Registro de ejecución.
+ * Funciona tanto si el script está en el Form como si está en la Sheet de respuestas.
  */
 
 const TITULO_PREGUNTA = 'TAXON';
@@ -29,7 +32,7 @@ const LISTA_INICIAL = [
 
 /** Fija la lista inicial y crea el activador «al enviar». */
 function instalar() {
-  const form = FormApp.getActiveForm();
+  const form = formulario_();
   const item = preguntaTaxon_(form);
   const actuales = item.getChoices().map(function (c) { return c.getValue(); });
   fijarOpciones_(item, unir_(LISTA_INICIAL.concat(actuales)));
@@ -37,7 +40,25 @@ function instalar() {
     .filter(function (t) { return t.getHandlerFunction() === 'alEnviar'; })
     .forEach(function (t) { ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('alEnviar').forForm(form).onFormSubmit().create();
-  Logger.log('Instalado. Opciones: ' + item.getChoices().length);
+  Logger.log('Instalado. Opciones: ' + item.getChoices().length + ' → ' +
+    item.getChoices().map(function (c) { return c.getValue(); }).join(' | '));
+}
+
+/** Diagnóstico: dónde está el script, qué pregunta encuentra y qué activadores hay. */
+function revisar() {
+  const form = formulario_();
+  Logger.log('Form: ' + form.getTitle() + ' (' + form.getId() + ')');
+  const todas = form.getItems().filter(function (i) { return clave_(i.getTitle()) === clave_(TITULO_PREGUNTA); });
+  Logger.log('Preguntas «' + TITULO_PREGUNTA + '»: ' + todas.map(function (i) { return i.getType(); }).join(', '));
+  const item = preguntaTaxon_(form);
+  Logger.log('«Otro» activado: ' + item.hasOtherOption());
+  Logger.log('Opciones (' + item.getChoices().length + '): ' +
+    item.getChoices().map(function (c) { return c.getValue(); }).join(' | '));
+  Logger.log('Taxón de la última respuesta: ' + (ultimoTaxon_(form, item) || '(ninguno)'));
+  const act = ScriptApp.getProjectTriggers().map(function (t) {
+    return t.getHandlerFunction() + ' · ' + t.getEventType() + ' · ' + t.getTriggerSourceId();
+  });
+  Logger.log('Activadores: ' + (act.length ? act.join(' ; ') : 'NINGUNO → ejecuta «instalar»'));
 }
 
 /** Activador: añade a la lista el taxón escrito en «Otro:». */
@@ -45,7 +66,7 @@ function alEnviar(e) {
   const candado = LockService.getScriptLock();
   candado.waitLock(30000);
   try {
-    const form = FormApp.getActiveForm();
+    const form = formulario_();
     const item = preguntaTaxon_(form);
     const respuesta = e && e.response && e.response.getResponseForItem(item);
     if (!respuesta) return;
@@ -57,6 +78,33 @@ function alEnviar(e) {
   } finally {
     candado.releaseLock();
   }
+}
+
+/** El Form, tanto si el script está dentro del Form como en la Sheet de respuestas. */
+function formulario_() {
+  const delForm = FormApp.getActiveForm();
+  if (delForm) return delForm;
+  const hoja = SpreadsheetApp.getActiveSpreadsheet();
+  const url = hoja && hoja.getFormUrl();
+  if (!url) throw new Error('No encuentro el Form: abre este script desde el Form (⋮ → Editor de secuencias de comandos).');
+  return FormApp.openByUrl(url);
+}
+
+/** Añade a la lista el taxón de la última respuesta (por si el activador no la procesó).
+ *  No recorre respuestas antiguas: guardan los textos previos a la limpieza. */
+function procesarUltimaRespuesta() {
+  const form = formulario_();
+  const respuestas = form.getResponses();
+  if (!respuestas.length) return Logger.log('El Form no tiene respuestas');
+  alEnviar({ response: respuestas[respuestas.length - 1] });
+  Logger.log('Opciones: ' + preguntaTaxon_(form).getChoices().map(function (c) { return c.getValue(); }).join(' | '));
+}
+
+function ultimoTaxon_(form, item) {
+  const respuestas = form.getResponses();
+  if (!respuestas.length) return '';
+  const x = respuestas[respuestas.length - 1].getResponseForItem(item);
+  return x ? limpiar_(x.getResponse()) : '';
 }
 
 function preguntaTaxon_(form) {
