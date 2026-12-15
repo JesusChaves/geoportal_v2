@@ -9,8 +9,9 @@
   'use strict';
 
   var ANDALUCIA = [[35.9, -7.6], [38.8, -1.6]];
-  var COLORES = ['#3f6b2a', '#b5622b', '#1f5f9e', '#7a4e9c', '#a0761c', '#2e8a8a', '#9c3d54'];
-  var COLORES_FIJOS = { IDi: '#3f6b2a', UGC: '#b5622b' };
+  // Colores saturados que destacan sobre ortofoto (verdes, ocres, agua) y sobre mapa claro.
+  var COLORES = ['#ffd60a', '#ff2e93', '#00e5ff', '#ff7a00', '#b4ff1f', '#c792ff', '#ff3b30'];
+  var COLORES_FIJOS = { IDi: '#ffd60a', UGC: '#ff2e93' };
   var SIN_DEP = 'Sin departamento';
 
   var $ = function (id) { return document.getElementById(id); };
@@ -39,7 +40,7 @@
       '&Format=image/png&layer=IGNBaseOrto&style=default&tilematrixset=GoogleMapsCompatible' +
       '&TileMatrix={z}&TileRow={y}&TileCol={x}', { maxZoom: 20, attribution: 'Rótulos © <a href="https://www.ign.es">IGN</a>' })
   ]);
-  osm.addTo(mapa);
+  hibrido.addTo(mapa);
   L.control.layers({
     'OpenStreetMap': osm, 'Mapa base IGN': ignBase, 'Ortofoto PNOA (IGN)': pnoa, 'Híbrido: ortofoto + nombres (IGN)': hibrido
   }, null,
@@ -129,7 +130,6 @@
       p._busqueda = normalizar([p.nombre, p.localidad, p.descripcion, p.taxon, p.piloto, p.tipo_vuelo, p.dron].join(' '));
       estado.porId[p.id] = { f: f };
     });
-    rellenarSelects();
     pintarLeyenda();
     pintarEstado(origen);
     aplicarFiltros(!idSel);
@@ -153,16 +153,58 @@
   }
 
   // ---------------------------------------------------------------- filtros
-  var SELECTS = ['f-dep', 'f-localidad', 'f-tipo', 'f-piloto'];
+  // Jerarquía: Departamento > Fecha > Tipo de vuelo > Piloto > Localidad.
+  // Cada desplegable solo ofrece los valores de las misiones que cumplen la
+  // búsqueda y los filtros de nivel superior.
+  var NIVELES = ['f-dep', 'fecha', 'f-tipo', 'f-piloto', 'f-localidad'];
+  var SELECTS = NIVELES.filter(function (n) { return n !== 'fecha'; });
 
+  function valorCampo(p, campo) { return campo === 'departamento' ? dep(p) : p[campo]; }
+
+  function pasaBusqueda(p) {
+    var texto = normalizar($('buscar').value.trim());
+    return !texto || texto.split(/\s+/).every(function (t) { return p._busqueda.indexOf(t) >= 0; });
+  }
+
+  function pasaNivel(p, nivel) {
+    if (nivel === 'fecha') {
+      var desde = $('f-desde').value, hasta = $('f-hasta').value;
+      return !(desde && p.fecha < desde) && !(hasta && p.fecha > hasta);
+    }
+    var sel = $(nivel);
+    return !sel.value || valorCampo(p, sel.dataset.campo) === sel.value;
+  }
+
+  /** Misiones que cumplen la búsqueda y los niveles anteriores a «hasta» (todos si se omite). */
+  function cumplen(hasta) {
+    var limite = hasta == null ? NIVELES.length : NIVELES.indexOf(hasta);
+    return estado.datos.features.filter(function (f) {
+      var p = f.properties;
+      if (!pasaBusqueda(p)) return false;
+      for (var i = 0; i < limite; i++) if (!pasaNivel(p, NIVELES[i])) return false;
+      return true;
+    });
+  }
+
+  /** Recalcula las opciones de cada nivel en orden. Si el valor elegido ya no
+   *  existe con los filtros superiores, vuelve a «Todos». */
   function rellenarSelects() {
-    SELECTS.forEach(function (id) {
-      var sel = $(id), campo = sel.dataset.campo, previo = sel.value, cuenta = {};
-      estado.datos.features.forEach(function (f) {
-        var v = campo === 'departamento' ? dep(f.properties) : f.properties[campo];
+    NIVELES.forEach(function (nivel) {
+      var base = cumplen(nivel);
+      if (nivel === 'fecha') {
+        var fechas = base.map(function (f) { return f.properties.fecha; }).sort();
+        ['f-desde', 'f-hasta'].forEach(function (id) {
+          $(id).min = fechas[0] || '';
+          $(id).max = fechas[fechas.length - 1] || '';
+        });
+        return;
+      }
+      var sel = $(nivel), campo = sel.dataset.campo, previo = sel.value, cuenta = {};
+      base.forEach(function (f) {
+        var v = valorCampo(f.properties, campo);
         if (v) cuenta[v] = (cuenta[v] || 0) + 1;
       });
-      var opciones = [el('option', null, 'Todos')];
+      var opciones = [el('option', null, 'Todos (' + base.length + ')')];
       opciones[0].value = '';
       Object.keys(cuenta).sort(function (a, b) { return a.localeCompare(b, 'es'); }).forEach(function (v) {
         var o = el('option', null, v + ' (' + cuenta[v] + ')');
@@ -174,23 +216,10 @@
     });
   }
 
-  function pasaFiltros(p) {
-    var texto = normalizar($('buscar').value.trim());
-    if (texto && texto.split(/\s+/).some(function (t) { return p._busqueda.indexOf(t) < 0; })) return false;
-    var desde = $('f-desde').value, hasta = $('f-hasta').value;
-    if (desde && p.fecha < desde) return false;
-    if (hasta && p.fecha > hasta) return false;
-    for (var i = 0; i < SELECTS.length; i++) {
-      var sel = $(SELECTS[i]);
-      var valor = sel.dataset.campo === 'departamento' ? dep(p) : p[sel.dataset.campo];
-      if (sel.value && valor !== sel.value) return false;
-    }
-    return true;
-  }
-
   // encuadrar: true al cargar y al cambiar un filtro; ajusta el mapa a las misiones visibles.
   function aplicarFiltros(encuadrar) {
-    var fs = estado.datos.features.filter(function (f) { return pasaFiltros(f.properties); });
+    rellenarSelects();
+    var fs = cumplen();
     fs.sort(function (a, b) {
       return a.properties.fecha === b.properties.fecha
         ? a.properties.nombre.localeCompare(b.properties.nombre, 'es')
@@ -215,9 +244,15 @@
   }
 
   // ------------------------------------------------------------------ capas
+  // Doble trazo: un contorno oscuro debajo y el color encima. Así el borde se
+  // distingue tanto sobre ortofoto (campos verdes, agua) como sobre mapa claro.
+  var OSCURO = '#0b0f14';
+  function estiloCasco(atenuado) {
+    return { pane: 'poligonos', color: OSCURO, weight: 5, opacity: atenuado ? 0.45 : 0.7, fill: false, interactive: false };
+  }
   function estiloPoligono(p, atenuado) {
     var c = colorDep(dep(p));
-    return { pane: 'poligonos', color: c, weight: 1.6, opacity: atenuado ? 0.45 : 0.95, fillColor: c, fillOpacity: atenuado ? 0.06 : 0.2 };
+    return { pane: 'poligonos', color: c, weight: 2.6, opacity: atenuado ? 0.75 : 1, fillColor: c, fillOpacity: atenuado ? 0.06 : 0.18 };
   }
 
   function pintarCapas() {
@@ -226,13 +261,14 @@
     var haySel = !!estado.seleccion;
     estado.filtradas.forEach(function (f) {
       var p = f.properties, c = colorDep(dep(p)), atenuado = haySel && p.id !== estado.seleccion;
+      L.geoJSON(f, { style: function () { return estiloCasco(atenuado); }, interactive: false }).addTo(capaPoligonos);
       var poli = L.geoJSON(f, { style: function () { return estiloPoligono(p, atenuado); } });
       poli.on('click', function () { seleccionar(p.id, { centrar: false }); });
       poli.bindTooltip(p.nombre, { sticky: true, className: 'etiqueta', direction: 'top' });
       poli.addTo(capaPoligonos);
       var latlng = [p.centroide[1], p.centroide[0]];
       var punto = L.circleMarker(latlng, {
-        pane: 'centroides', radius: 6.5, color: '#ffffff', weight: 2, fillColor: c, fillOpacity: atenuado ? 0.55 : 1
+        pane: 'centroides', radius: 7, color: OSCURO, weight: 2, fillColor: c, fillOpacity: atenuado ? 0.5 : 1
       });
       punto.on('click', function () { seleccionar(p.id, { centrar: false }); });
       punto.bindTooltip(p.nombre + ' · ' + fechaCorta(p.fecha), { className: 'etiqueta', direction: 'top', offset: [0, -6] });
@@ -248,10 +284,13 @@
     var e = estado.porId[estado.seleccion];
     if (!e) return;
     var p = e.f.properties, latlng = [p.centroide[1], p.centroide[0]];
-    L.geoJSON(e.f, { style: { pane: 'resalte', color: '#ffffff', weight: 9, opacity: 0.95, fill: false }, interactive: false }).addTo(capaSeleccion);
-    L.geoJSON(e.f, { style: { pane: 'resalte', color: '#111111', weight: 3.5, opacity: 1, fillColor: colorDep(dep(p)), fillOpacity: 0.32 }, interactive: false }).addTo(capaSeleccion);
-    L.circleMarker(latlng, { pane: 'centroideSel', radius: 17, color: '#111111', weight: 2.5, fill: false, className: 'anillo', interactive: false }).addTo(capaSeleccion);
-    L.circleMarker(latlng, { pane: 'centroideSel', radius: 9, color: '#ffffff', weight: 3, fillColor: '#111111', fillOpacity: 1, interactive: false }).addTo(capaSeleccion);
+    var c = colorDep(dep(p));
+    // Selección: contorno blanco grueso con borde negro y relleno más intenso.
+    L.geoJSON(e.f, { style: { pane: 'resalte', color: OSCURO, weight: 9, opacity: 0.85, fill: false }, interactive: false }).addTo(capaSeleccion);
+    L.geoJSON(e.f, { style: { pane: 'resalte', color: '#ffffff', weight: 4, opacity: 1, fillColor: c, fillOpacity: 0.35 }, interactive: false }).addTo(capaSeleccion);
+    L.circleMarker(latlng, { pane: 'centroideSel', radius: 18, color: OSCURO, weight: 5, opacity: 0.8, fill: false, interactive: false }).addTo(capaSeleccion);
+    L.circleMarker(latlng, { pane: 'centroideSel', radius: 18, color: '#ffffff', weight: 2.5, fill: false, className: 'anillo', interactive: false }).addTo(capaSeleccion);
+    L.circleMarker(latlng, { pane: 'centroideSel', radius: 9, color: OSCURO, weight: 3, fillColor: c, fillOpacity: 1, interactive: false }).addTo(capaSeleccion);
   }
 
   // ----------------------------------------------------------------- leyenda
