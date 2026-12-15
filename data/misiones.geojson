@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-15T11:13:25+01:00",
-  "n_misiones": 30,
+  "actualizado": "2026-12-15T11:49:25+01:00",
+  "n_misiones": 29,
   "crs": "EPSG:4326",
-  "huella": "afbca454a31bde93937f623dd9b669ea7eba3a3ea6520707e646b585ab75b253"
+  "huella": "1a71a8e7c6643bf5f1f21c0b894ee94bad545c442f46a7d1ab2717d57433f999"
  },
  "features": [
   {
@@ -1921,74 +1921,6 @@
     ],
     "centroide_origen": "hoja",
     "area_ha": 174.47,
-    "imagen_url": null,
-    "miniatura_url": null
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "m20261215T110703",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -6.008127,
-       37.40267
-      ],
-      [
-       -6.008878,
-       37.401699
-      ],
-      [
-       -6.008341,
-       37.400574
-      ],
-      [
-       -6.006367,
-       37.401204
-      ],
-      [
-       -6.005037,
-       37.402074
-      ],
-      [
-       -6.00774,
-       37.402807
-      ],
-      [
-       -6.008127,
-       37.40267
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "m20261215T110703",
-    "nombre": "Prueba test",
-    "fecha": "2026-12-15",
-    "registrado": "2026-12-15T11:07:03+01:00",
-    "localidad": "Sevilla",
-    "descripcion": "prueba de script",
-    "taxon": "Claude",
-    "operador": "AMAYA",
-    "departamento": "IDi",
-    "tipo_vuelo": "Inspeccion",
-    "piloto": "Jesus Chaves",
-    "dron": "DJI Matrice 4 Enterprise",
-    "sensor": "MULTIESPECTRAL",
-    "altura_m": 100.0,
-    "altura_min_m": null,
-    "altura_max_m": null,
-    "altura_nota": null,
-    "gsd_cm_px": 5.0,
-    "n_imagenes": 900,
-    "centroide": [
-     -6.00707,
-     37.401631
-    ],
-    "centroide_origen": "hoja",
-    "area_ha": 4.65,
     "imagen_url": null,
     "miniatura_url": null
    }
