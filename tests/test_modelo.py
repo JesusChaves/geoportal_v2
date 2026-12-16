@@ -336,3 +336,10 @@ def test_imagen_de_relleno_no_disponible_equivale_a_sin_imagen():
 def test_columna_zona(valor, esperado):
     r = modelo.procesar([CABECERA + ["ZONA"], fila() + [valor]])
     assert r["features"][0]["properties"]["zona"] == esperado
+
+
+@pytest.mark.parametrize("cabecera", ["DRONE", "AERONAVE", "Aeronave"])
+def test_columna_aeronave_o_drone(cabecera):
+    cab = [cabecera if c == "DRONE" else c for c in CABECERA]
+    r = modelo.procesar([cab, fila()])
+    assert r["features"][0]["properties"]["dron"] == "DJI Mavic 3 Enterprise"

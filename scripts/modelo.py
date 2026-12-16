@@ -50,6 +50,7 @@ COLUMNAS = {
     "DEPARTAMENTO": "departamento",
     "TIPO DE VUELO": "tipo_vuelo",
     "PILOTO": "piloto",
+    "AERONAVE": "dron",
     "DRONE": "dron",
     "DRON": "dron",
     "SENSOR": "sensor",

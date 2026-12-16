@@ -49,7 +49,7 @@ const PREGUNTAS = [
   { titulo: 'TIPO DE VUELO' },
   { titulo: 'DEPARTAMENTO' },
   { titulo: 'PILOTO' },
-  { titulo: 'DRONE' },
+  { titulo: 'AERONAVE', alias: ['DRONE'] },  // antes «DRONE» (renombrada el 16-dic-2026)
   { titulo: 'SENSOR' },
   // Zona recurrente (M3). No es obligatoria: si el piloto no elige ninguna, el geoportal agrupa
   // por solape de polígonos. «quitar» elimina opciones que ya no deben aparecer.
@@ -78,7 +78,8 @@ function revisar() {
   const form = formulario_();
   Logger.log('Form: ' + form.getTitle() + ' (' + form.getId() + ')');
   PREGUNTAS.forEach(function (p) {
-    const todas = form.getItems().filter(function (i) { return clave_(i.getTitle()) === clave_(p.titulo); });
+    const nombres = [p.titulo].concat(p.alias || []).map(clave_);
+    const todas = form.getItems().filter(function (i) { return nombres.indexOf(clave_(i.getTitle())) >= 0; });
     if (!todas.length) return Logger.log('✗ ' + p.titulo + ': no existe en el Form');
     const item = pregunta_(form, p);
     if (!item) return Logger.log('✗ ' + p.titulo + ': es ' + todas[0].getType() + '; pásala a «Opción múltiple» con «Otro»');
@@ -198,7 +199,8 @@ function formulario_() {
  *  no existe o no es de opción múltiple. */
 function pregunta_(form, p) {
   const items = form.getItems(FormApp.ItemType.MULTIPLE_CHOICE).filter(function (i) {
-    return clave_(i.getTitle()) === clave_(p.titulo);
+    const t = clave_(i.getTitle());
+    return t === clave_(p.titulo) || (p.alias || []).some(function (a) { return t === clave_(a); });
   });
   return items.length ? items[0] : null;
 }
