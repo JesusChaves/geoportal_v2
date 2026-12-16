@@ -7,8 +7,8 @@
   <meta name="description" content="Repositorio de misiones aéreas con dron del operador AMAYA (IDi): polígonos de vuelo, fichas y miniaturas de ortomosaicos en Andalucía.">
   <meta name="theme-color" content="#f6f4ee">
   <link rel="icon" href="images/logo_junta.png">
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/visor.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
+  <link rel="stylesheet" href="css/visor.css?v=8fc9133a86">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="texturas-defs"></defs></svg>
@@ -122,6 +122,7 @@
       <div class="ficha-acciones">
         <button class="boton" id="ficha-zoom" type="button">Centrar en el mapa</button>
         <a class="boton" id="ficha-drive" target="_blank" rel="noopener noreferrer">Ver imagen en Drive</a>
+        <a class="boton" id="ficha-pix4d" target="_blank" rel="noopener noreferrer" hidden>Ver entregables en Pix4D <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
         <a class="boton boton-principal" id="ficha-solicitar">Solicitar entregables</a>
       </div>
     </aside>
@@ -135,8 +136,8 @@
 
   <noscript><p class="aviso-js">Este visor necesita JavaScript.</p></noscript>
 
-  <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="data/misiones.js"></script>
-  <script src="js/visor.js"></script>
+  <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
+  <script src="data/misiones.js?v=629984ecfe"></script>
+  <script src="js/visor.js?v=85e947ec34"></script>
 </body>
 </html>

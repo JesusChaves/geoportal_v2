@@ -288,3 +288,35 @@ def test_nombre_sin_formato_avisa():
     r = procesar(fila(**{"NOMBRE DE LA MISION": "Prueba test"}))
     assert len(r["features"]) == 1
     assert any("formato AAAAMMDD" in a["aviso"] for a in r["avisos"])
+
+
+PIX4D = "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101"
+
+
+def procesar_con_pix4d(valor, cabecera="ENLACE PIX4D"):
+    return modelo.procesar([CABECERA + [cabecera], fila() + [valor]])
+
+
+@pytest.mark.parametrize("cabecera", ["ENLACE PIX4D", "Enlace Pix4D Cloud", "PIX4D"])
+def test_enlace_pix4d_se_publica(cabecera):
+    r = procesar_con_pix4d(PIX4D, cabecera)
+    assert r["avisos"] == []
+    assert r["features"][0]["properties"]["pix4d_url"] == PIX4D
+
+
+@pytest.mark.parametrize("valor", ["", "-", None])
+def test_enlace_pix4d_vacio_es_null(valor):
+    r = procesar_con_pix4d(valor)
+    assert r["avisos"] == [] and r["features"][0]["properties"]["pix4d_url"] is None
+
+
+@pytest.mark.parametrize("valor", ["https://ejemplo.com/cloud.pix4d.com/x", "javascript:alert(1)",
+                                   "cloud.pix4d.com/dataset/1", "https://cloud.pix4d.com/a b"])
+def test_enlace_pix4d_no_valido_avisa_y_no_publica(valor):
+    r = procesar_con_pix4d(valor)
+    assert r["features"][0]["properties"]["pix4d_url"] is None
+    assert any("PIX4D" in a["aviso"] for a in r["avisos"])
+
+
+def test_sin_columna_pix4d_sigue_funcionando():
+    assert procesar(fila())["features"][0]["properties"]["pix4d_url"] is None

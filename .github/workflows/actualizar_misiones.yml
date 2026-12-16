@@ -51,13 +51,16 @@ jobs:
       - name: Regenerar README
         run: python scripts/readme.py
 
+      - name: Versionar CSS y JS (evita la caché antigua)
+        run: python scripts/versionar.py .
+
       - name: Commit si hay cambios
         env:
           MISIONES: ${{ steps.generar.outputs.misiones }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/misiones.geojson data/misiones.js data/informe.json README.md
+          git add data/misiones.geojson data/misiones.js data/informe.json README.md index.html
           if git diff --cached --quiet; then
             echo "Nada que guardar"
             exit 0

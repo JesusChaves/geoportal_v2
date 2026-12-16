@@ -39,6 +39,13 @@ with sync_playwright() as p:
     tesela = Path("/tmp/tesela_orto.png")
     ctx.route(re.compile(r"(openstreetmap|drive\.google)"), lambda r: r.abort())
     ctx.route(re.compile(r"ign\.es"), lambda r: r.fulfill(path=str(tesela)) if tesela.exists() and "IGNBaseOrto" not in r.request.url else r.abort())
+    # Datos de prueba: la primera misión lleva enlace de Pix4D Cloud.
+    PIX4D = "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101"
+    datos_prueba = json.loads(json.dumps(datos))
+    datos_prueba["features"][0]["properties"]["pix4d_url"] = PIX4D
+    datos_prueba["metadata"]["huella"] = "prueba-pix4d"  # distinta de misiones.js: el visor usa la versión remota
+    ctx.route(re.compile(r"data/misiones\.geojson"), lambda r: r.fulfill(status=200, content_type="application/geo+json",
+                                                                          body=json.dumps(datos_prueba)))
     pag = ctx.new_page()
     errs = []
     errores_consola(pag, errs)
@@ -64,6 +71,9 @@ with sync_playwright() as p:
     comprobar(pag.evaluate("location.hash") == "#m=" + primero["id"], "enlace directo #m=id")
     href = pag.locator("#ficha-solicitar").get_attribute("href")
     comprobar(href.startswith("mailto:jesus.chaves.posadillo@juntadeandalucia.es?subject="), "botón Solicitar entregables")
+    pix = pag.locator("#ficha-pix4d")
+    comprobar(pix.is_visible() and pix.get_attribute("href") == PIX4D and pix.get_attribute("target") == "_blank",
+              "botón Pix4D visible con su enlace en la misión que lo tiene")
     pag.screenshot(path=str(SALIDA / "2_ficha.png"))
     pag.locator(".leaflet-control-layers").hover()
     pag.wait_for_timeout(200)
@@ -72,6 +82,9 @@ with sync_playwright() as p:
     # Clic en otro centroide del mapa
     otro = next(f["properties"] for f in datos["features"] if f["properties"]["id"] != primero["id"])
     pag.evaluate("""(id) => { }""", otro["id"])
+    pag.locator(f'.item[data-id="{otro["id"]}"]').click()
+    pag.wait_for_timeout(400)
+    comprobar(pag.locator("#ficha-pix4d").is_hidden(), "sin enlace Pix4D no aparece el botón")
     pag.keyboard.press("Escape")
     pag.wait_for_timeout(300)
     comprobar(pag.locator("#ficha").is_hidden(), "Esc cierra la ficha")
@@ -132,6 +145,10 @@ with sync_playwright() as p:
     n_idi = sum(1 for f in datos["features"] if f["properties"]["departamento"] == "IDi")
     defecto = pag.evaluate("[...document.querySelectorAll('.leaflet-poligonos-pane path')].filter(p => p.getAttribute('stroke') === '#ffffff' && p.getAttribute('stroke-dasharray') && p.getAttribute('fill-opacity') === '0').length")
     comprobar(defecto == n_idi, f"IDi por defecto sobre imagen: blanco discontinuo sin relleno ({defecto})")
+    colores_lista = set(pag.evaluate("[...document.querySelectorAll('.item')].map(i => i.style.getPropertyValue('--color'))"))
+    comprobar("#ffffff" not in colores_lista, f"lista: ninguna barra blanca sobre el panel claro ({colores_lista})")
+    vers = pag.evaluate("[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e => e.getAttribute('src') || e.getAttribute('href'))")
+    comprobar(all("?v=" in v for v in vers), f"CSS y JS versionados contra la caché ({vers})")
     pag.evaluate("""() => { const b = document.getElementById('s-borde'); b.value = '#ff00ff'; b.dispatchEvent(new Event('input')); }""")
     pag.select_option("#s-textura", "rayado")
     pag.fill("#s-opacidad", "30")

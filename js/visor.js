@@ -507,7 +507,8 @@
       var p = f.properties, b = el('button', 'item');
       b.type = 'button';
       b.dataset.id = p.id;
-      b.style.setProperty('--color', simb(dep(p)).borde);
+      // La lista está sobre fondo claro: usa siempre el estilo «Mapa claro» del departamento.
+      b.style.setProperty('--color', simb(dep(p), 'claro').borde);
       if (p.id === estado.seleccion) b.setAttribute('aria-current', 'true');
       var meta = el('span', 'item-meta');
       meta.append(el('span', 'fecha', fechaCorta(p.fecha)), document.createTextNode(p.localidad ? ' · ' + p.localidad : ''));
@@ -582,7 +583,7 @@
 
   function pintarFicha(p) {
     var d = dep(p), m = el('span', 'muestra');
-    pintarMuestra(m, simb(d));
+    pintarMuestra(m, simb(d, 'claro'));
     $('ficha-dep').replaceChildren(m, document.createTextNode(d));
     $('ficha-nombre').textContent = p.nombre;
     $('ficha-fecha').textContent = fechaCorta(p.fecha);
@@ -615,6 +616,10 @@
     var drive = $('ficha-drive');
     drive.hidden = !esUrlSegura(p.imagen_url);
     if (!drive.hidden) drive.href = p.imagen_url;
+
+    var pix4d = $('ficha-pix4d');
+    pix4d.hidden = !(esUrlSegura(p.pix4d_url) && /^https:\/\/cloud\.pix4d\.com\//.test(p.pix4d_url));
+    if (pix4d.hidden) pix4d.removeAttribute('href'); else pix4d.href = p.pix4d_url;
 
     var contacto = (estado.datos.metadata || {}).contacto, sol = $('ficha-solicitar');
     sol.hidden = !contacto;
