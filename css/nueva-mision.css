@@ -1,0 +1,66 @@
+/* Geoportal RPAS AMAYA · Asistente «Nueva misión» (usa las variables de visor.css). */
+body.pagina-asistente { grid-template-rows: var(--alto-cabecera) 1fr; }
+.boton-cabecera { margin-left: auto; white-space: nowrap; }
+
+.cuerpo-asistente { display: grid; grid-template-columns: 400px 1fr; min-height: 0; }
+.asistente { overflow-y: auto; min-height: 0; padding: 16px; display: grid; gap: 18px; align-content: start; border-right: 1px solid var(--regla); }
+.pagina-asistente #mapa.mapa-asistente { position: relative; inset: auto; min-height: 0; }
+.mapa-asistente.modo-dibujo { cursor: crosshair; }
+
+.paso { display: grid; gap: 10px; }
+.paso h2 { font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.paso .num {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--tinta); color: #fff; font: 700 13px var(--mono);
+}
+.ayuda { font-size: 13px; color: var(--tinta-2); }
+.botones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.metodos { display: grid; gap: 6px; }
+.metodo { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--regla); border-radius: 3px; background: var(--blanco); cursor: pointer; }
+.metodo:has(input:checked) { border-color: var(--tinta); box-shadow: inset 4px 0 0 #ffd60a, 0 0 0 1px var(--tinta); }
+.metodo input { flex: none; width: 18px; height: 18px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: var(--tinta); }
+.metodo strong { display: block; font-size: 14px; }
+.metodo small { display: block; font-size: 12.5px; color: var(--tinta-2); }
+.panel-metodo { display: grid; gap: 10px; }
+.panel-metodo[hidden] { display: none; }
+
+.campo { display: grid; gap: 4px; }
+.campo label { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--tinta-2); }
+.campo input[type=number], .campo select { min-height: 38px; padding: 6px 8px; border: 1px solid var(--tinta-2); border-radius: 3px; background: var(--blanco); font: inherit; }
+.campo input[type=file] { font-size: 13.5px; }
+.campo[hidden] { display: none; }
+
+.foto-previa { margin: 0; }
+.foto-previa[hidden] { display: none; }
+.foto-previa img { display: block; max-width: 100%; max-height: 160px; border: 1px solid var(--regla); }
+.foto-previa figcaption { font: 12px var(--mono); color: var(--tinta-2); margin-top: 4px; overflow-wrap: anywhere; }
+
+.mensaje-error { color: #a1261b; font-size: 13.5px; }
+.mensaje-error:empty { display: none; }
+
+.resultado { display: grid; grid-template-columns: max-content 1fr; column-gap: 14px; margin: 0; border-top: 1px solid var(--regla); }
+.resultado dt, .resultado dd { padding: 6px 0; border-bottom: 1px solid var(--papel-2); margin: 0; }
+.resultado dt { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--tinta-2); }
+.resultado dd { font: 13.5px var(--mono); }
+.etiqueta-wkt { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--tinta-2); }
+#r-wkt { width: 100%; font: 12px/1.4 var(--mono); padding: 6px 8px; border: 1px solid var(--regla); border-radius: 3px; background: var(--blanco); resize: vertical; }
+.avisos { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.avisos:empty { display: none; }
+.avisos li { padding: 6px 8px; border-left: 4px solid; background: var(--blanco); }
+.avisos .error { border-color: #a1261b; color: #7a1d14; }
+.avisos .aviso { border-color: #b8860b; }
+
+.boton[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.boton:disabled { opacity: .45; cursor: not-allowed; }
+
+.vertice { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #ffd60a; border: 2px solid #0b0f14; cursor: move; }
+
+@media (max-width: 860px) {
+  body.pagina-asistente { overflow: auto; height: auto; grid-template-rows: auto auto; }
+  .cabecera { flex-wrap: wrap; padding: 8px 12px; height: auto; }
+  .cabecera .logo-idi { display: none; }
+  .cuerpo-asistente { grid-template-columns: 1fr; grid-template-rows: 55vh auto; }
+  .pagina-asistente #mapa.mapa-asistente { order: -1; height: 55vh; }
+  .asistente { border-right: 0; overflow: visible; }
+}

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from versionar import RECURSOS, huella, versionar  # noqa: E402
+from versionar import PAGINAS, RECURSOS, huella, versionar  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
 
@@ -36,3 +36,10 @@ def test_index_del_repo_esta_al_dia():
     html = (RAIZ / "index.html").read_text()
     for rel in RECURSOS:
         assert f"{rel}?v={huella(RAIZ / rel)}" in html, f"ejecuta scripts/versionar.py ({rel})"
+
+
+def test_todas_las_paginas_del_repo_al_dia():
+    for pagina, recursos in PAGINAS.items():
+        html = (RAIZ / pagina).read_text()
+        for rel in recursos:
+            assert f"{rel}?v={huella(RAIZ / rel)}" in html, f"ejecuta scripts/versionar.py ({pagina}: {rel})"
