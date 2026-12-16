@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-15T11:49:25+01:00",
+  "actualizado": "2026-12-16T10:20:59+01:00",
   "n_misiones": 29,
   "crs": "EPSG:4326",
-  "huella": "a0e6cc290de8f85a42e76c45d77624b54822da40aa4688d1bea662b1137ad083"
+  "huella": "ccd370e2f5f6fe19b15148a9ae49c3f7fd30478fd093712280939ee4edb29978"
  },
  "features": [
   {
@@ -76,7 +76,9 @@
     "centroide_origen": "hoja",
     "area_ha": 21.57,
     "imagen_url": "https://drive.google.com/file/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -141,8 +143,10 @@
     ],
     "centroide_origen": "hoja",
     "area_ha": 37.41,
-    "imagen_url": "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE&sz=w480"
+    "imagen_url": null,
+    "miniatura_url": null,
+    "imagen_grande_url": null,
+    "pix4d_url": null
    }
   },
   {
@@ -208,7 +212,9 @@
     "centroide_origen": "hoja",
     "area_ha": 17.36,
     "imagen_url": "https://drive.google.com/file/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -274,7 +280,9 @@
     "centroide_origen": "hoja",
     "area_ha": 10.24,
     "imagen_url": "https://drive.google.com/file/d/1xlrcq6ldfMyjZvOBciposMwVNTbM7ErI/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1xlrcq6ldfMyjZvOBciposMwVNTbM7ErI&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1xlrcq6ldfMyjZvOBciposMwVNTbM7ErI=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1xlrcq6ldfMyjZvOBciposMwVNTbM7ErI=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -336,7 +344,9 @@
     "centroide_origen": "hoja",
     "area_ha": 9.92,
     "imagen_url": "https://drive.google.com/file/d/1J6uT5Rf2JWgTUaAUjaYbym9aLfFGH0nd/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1J6uT5Rf2JWgTUaAUjaYbym9aLfFGH0nd&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1J6uT5Rf2JWgTUaAUjaYbym9aLfFGH0nd=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1J6uT5Rf2JWgTUaAUjaYbym9aLfFGH0nd=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -398,7 +408,9 @@
     "centroide_origen": "hoja",
     "area_ha": 20.13,
     "imagen_url": "https://drive.google.com/file/d/1o6dR9PyeQ65IvWSBL6RYd0G1PPvl6DMv/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1o6dR9PyeQ65IvWSBL6RYd0G1PPvl6DMv&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1o6dR9PyeQ65IvWSBL6RYd0G1PPvl6DMv=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1o6dR9PyeQ65IvWSBL6RYd0G1PPvl6DMv=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -464,7 +476,9 @@
     "centroide_origen": "hoja",
     "area_ha": 16.37,
     "imagen_url": "https://drive.google.com/file/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -534,7 +548,9 @@
     "centroide_origen": "hoja",
     "area_ha": 2714.16,
     "imagen_url": "https://drive.google.com/file/d/1XdPVdM8-0YAhMKsNS6FEr6TeonHYWjvj/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1XdPVdM8-0YAhMKsNS6FEr6TeonHYWjvj&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1XdPVdM8-0YAhMKsNS6FEr6TeonHYWjvj=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1XdPVdM8-0YAhMKsNS6FEr6TeonHYWjvj=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -596,7 +612,9 @@
     "centroide_origen": "hoja",
     "area_ha": 24.94,
     "imagen_url": "https://drive.google.com/file/d/1FUsad7BF3Rfl2OdMKywoR9jHIMHNv1MF/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1FUsad7BF3Rfl2OdMKywoR9jHIMHNv1MF&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1FUsad7BF3Rfl2OdMKywoR9jHIMHNv1MF=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1FUsad7BF3Rfl2OdMKywoR9jHIMHNv1MF=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -662,7 +680,9 @@
     "centroide_origen": "hoja",
     "area_ha": 79.44,
     "imagen_url": "https://drive.google.com/file/d/19wWpNWOFtvILGogp7xwyx5EW_TixB1XI/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=19wWpNWOFtvILGogp7xwyx5EW_TixB1XI&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/19wWpNWOFtvILGogp7xwyx5EW_TixB1XI=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/19wWpNWOFtvILGogp7xwyx5EW_TixB1XI=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -740,7 +760,9 @@
     "centroide_origen": "hoja",
     "area_ha": 22.97,
     "imagen_url": "https://drive.google.com/file/d/18LqLiV8IfGjFg3L1okpRgux-cGHfL-iW/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=18LqLiV8IfGjFg3L1okpRgux-cGHfL-iW&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/18LqLiV8IfGjFg3L1okpRgux-cGHfL-iW=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/18LqLiV8IfGjFg3L1okpRgux-cGHfL-iW=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -805,8 +827,10 @@
     ],
     "centroide_origen": "hoja",
     "area_ha": 290.72,
-    "imagen_url": "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE&sz=w480"
+    "imagen_url": null,
+    "miniatura_url": null,
+    "imagen_grande_url": null,
+    "pix4d_url": null
    }
   },
   {
@@ -871,8 +895,10 @@
     ],
     "centroide_origen": "hoja",
     "area_ha": 151.74,
-    "imagen_url": "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE&sz=w480"
+    "imagen_url": null,
+    "miniatura_url": null,
+    "imagen_grande_url": null,
+    "pix4d_url": null
    }
   },
   {
@@ -933,8 +959,10 @@
     ],
     "centroide_origen": "hoja",
     "area_ha": 55.24,
-    "imagen_url": "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE&sz=w480"
+    "imagen_url": null,
+    "miniatura_url": null,
+    "imagen_grande_url": null,
+    "pix4d_url": null
    }
   },
   {
@@ -995,8 +1023,10 @@
     ],
     "centroide_origen": "hoja",
     "area_ha": 14.11,
-    "imagen_url": "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE&sz=w480"
+    "imagen_url": null,
+    "miniatura_url": null,
+    "imagen_grande_url": null,
+    "pix4d_url": null
    }
   },
   {
@@ -1057,8 +1087,10 @@
     ],
     "centroide_origen": "hoja",
     "area_ha": 32.58,
-    "imagen_url": "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE&sz=w480"
+    "imagen_url": null,
+    "miniatura_url": null,
+    "imagen_grande_url": null,
+    "pix4d_url": "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101"
    }
   },
   {
@@ -1135,8 +1167,10 @@
     ],
     "centroide_origen": "hoja",
     "area_ha": 80.27,
-    "imagen_url": "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE&sz=w480"
+    "imagen_url": null,
+    "miniatura_url": null,
+    "imagen_grande_url": null,
+    "pix4d_url": "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101"
    }
   },
   {
@@ -1197,8 +1231,10 @@
     ],
     "centroide_origen": "hoja",
     "area_ha": 2.42,
-    "imagen_url": "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE&sz=w480"
+    "imagen_url": null,
+    "miniatura_url": null,
+    "imagen_grande_url": null,
+    "pix4d_url": null
    }
   },
   {
@@ -1259,8 +1295,10 @@
     ],
     "centroide_origen": "hoja",
     "area_ha": 3.06,
-    "imagen_url": "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE&sz=w480"
+    "imagen_url": null,
+    "miniatura_url": null,
+    "imagen_grande_url": null,
+    "pix4d_url": null
    }
   },
   {
@@ -1322,7 +1360,9 @@
     "centroide_origen": "hoja",
     "area_ha": 29.46,
     "imagen_url": "https://drive.google.com/file/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -1388,7 +1428,9 @@
     "centroide_origen": "hoja",
     "area_ha": 37.41,
     "imagen_url": null,
-    "miniatura_url": null
+    "miniatura_url": null,
+    "imagen_grande_url": null,
+    "pix4d_url": null
    }
   },
   {
@@ -1474,7 +1516,9 @@
     "centroide_origen": "hoja",
     "area_ha": 126.83,
     "imagen_url": "https://drive.google.com/file/d/1hI5CXetASxf3hKnuH-eBmnHET-iqSjjZ/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1hI5CXetASxf3hKnuH-eBmnHET-iqSjjZ&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1hI5CXetASxf3hKnuH-eBmnHET-iqSjjZ=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1hI5CXetASxf3hKnuH-eBmnHET-iqSjjZ=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -1536,7 +1580,9 @@
     "centroide_origen": "hoja",
     "area_ha": 38.67,
     "imagen_url": "https://drive.google.com/file/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -1602,7 +1648,9 @@
     "centroide_origen": "hoja",
     "area_ha": 15.52,
     "imagen_url": "https://drive.google.com/file/d/1nCBoTJIYqyxXaOutXWtIwNFoPhOjNriR/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1nCBoTJIYqyxXaOutXWtIwNFoPhOjNriR&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1nCBoTJIYqyxXaOutXWtIwNFoPhOjNriR=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1nCBoTJIYqyxXaOutXWtIwNFoPhOjNriR=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -1680,7 +1728,9 @@
     "centroide_origen": "hoja",
     "area_ha": 1786.38,
     "imagen_url": "https://drive.google.com/file/d/1XAJr5VfikuY00_SezTtRlfqN1lr3kVho/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1XAJr5VfikuY00_SezTtRlfqN1lr3kVho&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1XAJr5VfikuY00_SezTtRlfqN1lr3kVho=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1XAJr5VfikuY00_SezTtRlfqN1lr3kVho=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -1746,7 +1796,9 @@
     "centroide_origen": "hoja",
     "area_ha": 13.48,
     "imagen_url": "https://drive.google.com/file/d/1BiOhHXexoCAnFISyj0hVXgtflRkTV8v_/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1BiOhHXexoCAnFISyj0hVXgtflRkTV8v_&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1BiOhHXexoCAnFISyj0hVXgtflRkTV8v_=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1BiOhHXexoCAnFISyj0hVXgtflRkTV8v_=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -1816,7 +1868,9 @@
     "centroide_origen": "hoja",
     "area_ha": 12.41,
     "imagen_url": "https://drive.google.com/file/d/1bejAIHjqHoy-vGin_cCUv2OBe9I67NZi/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=1bejAIHjqHoy-vGin_cCUv2OBe9I67NZi&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1bejAIHjqHoy-vGin_cCUv2OBe9I67NZi=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1bejAIHjqHoy-vGin_cCUv2OBe9I67NZi=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -1898,7 +1952,9 @@
     "centroide_origen": "hoja",
     "area_ha": 342.39,
     "imagen_url": "https://drive.google.com/file/d/19zJ5WZppuFKSZIAJk6mdbtQCM2LdyUgY/view",
-    "miniatura_url": "https://drive.google.com/thumbnail?id=19zJ5WZppuFKSZIAJk6mdbtQCM2LdyUgY&sz=w480"
+    "miniatura_url": "https://lh3.googleusercontent.com/d/19zJ5WZppuFKSZIAJk6mdbtQCM2LdyUgY=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/19zJ5WZppuFKSZIAJk6mdbtQCM2LdyUgY=w1600",
+    "pix4d_url": null
    }
   },
   {
@@ -1980,7 +2036,9 @@
     "centroide_origen": "hoja",
     "area_ha": 174.47,
     "imagen_url": null,
-    "miniatura_url": null
+    "miniatura_url": null,
+    "imagen_grande_url": null,
+    "pix4d_url": null
    }
   }
  ]
