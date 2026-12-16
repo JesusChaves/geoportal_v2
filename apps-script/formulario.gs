@@ -51,6 +51,9 @@ const PREGUNTAS = [
   { titulo: 'PILOTO' },
   { titulo: 'DRONE' },
   { titulo: 'SENSOR' },
+  // Zona recurrente (M3). No es obligatoria: si el piloto no elige ninguna, el geoportal agrupa
+  // por solape de polígonos. «quitar» elimina opciones que ya no deben aparecer.
+  { titulo: 'ZONA', quitar: ['Sin zona (agrupar automáticamente)'] },
 ];
 
 /** Ordena las listas y crea el activador «al enviar». */
@@ -60,7 +63,7 @@ function instalar() {
     const item = pregunta_(form, p);
     if (!item) return;
     const actuales = item.asMultipleChoiceItem().getChoices().map(function (c) { return c.getValue(); });
-    fijarOpciones_(item.asMultipleChoiceItem(), unir_((p.inicial || []).concat(actuales)), p.alFinal);
+    fijarOpciones_(item.asMultipleChoiceItem(), sinQuitadas_(p, unir_((p.inicial || []).concat(actuales))), p.alFinal);
     Logger.log(p.titulo + ': ' + item.asMultipleChoiceItem().getChoices().length + ' opciones');
   });
   ScriptApp.getProjectTriggers()
@@ -170,7 +173,7 @@ function ampliarListas_(e) {
         const mc = item.asMultipleChoiceItem();
         const actuales = mc.getChoices().map(function (c) { return c.getValue(); });
         if (actuales.some(function (v) { return clave_(v) === clave_(valor); })) return;
-        fijarOpciones_(mc, unir_(actuales.concat([valor])), p.alFinal);
+        fijarOpciones_(mc, sinQuitadas_(p, unir_(actuales.concat([valor]))), p.alFinal);
         Logger.log(p.titulo + ': nueva opción «' + valor + '»');
       } catch (err) {
         Logger.log(p.titulo + ': ' + err);
@@ -205,6 +208,12 @@ function ultimaRespuesta_(form, item) {
   if (!respuestas.length) return '';
   const x = respuestas[respuestas.length - 1].getResponseForItem(item);
   return x ? limpiar_(x.getResponse()) : '';
+}
+
+/** Quita de la lista las opciones marcadas en «quitar». */
+function sinQuitadas_(p, lista) {
+  const fuera = (p.quitar || []).map(clave_);
+  return lista.filter(function (v) { return fuera.indexOf(clave_(v)) < 0; });
 }
 
 /** Ordena alfabéticamente, deja «alFinal» (si hay) en último lugar y mantiene «Otro:». */

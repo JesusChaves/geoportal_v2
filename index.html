@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f4ee">
   <link rel="icon" href="images/logo_junta.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
-  <link rel="stylesheet" href="css/visor.css?v=ed7e39cd77">
+  <link rel="stylesheet" href="css/visor.css?v=055d19eccc">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="texturas-defs"></defs></svg>
@@ -53,7 +53,14 @@
           <div class="campo"><label for="f-piloto">4 · Piloto</label><select id="f-piloto" data-campo="piloto"></select></div>
           <div class="campo"><label for="f-localidad">5 · Localidad</label><select id="f-localidad" data-campo="localidad"></select></div>
           <button class="boton-texto" id="limpiar" type="button">Quitar filtros</button>
+          <label class="casilla"><input type="checkbox" id="f-recurrentes"> Solo zonas recurrentes</label>
         </fieldset>
+
+        <section class="zonas" id="zonas" aria-labelledby="zonas-titulo" hidden>
+          <h2 id="zonas-titulo">Zonas recurrentes · <span id="zonas-n"></span></h2>
+          <p class="ayuda-filtros">Sitios volados más de una vez. Pulsa una zona para ver solo sus vuelos.</p>
+          <ul id="zonas-lista"></ul>
+        </section>
 
         <section class="leyenda" aria-labelledby="leyenda-titulo">
           <h2 id="leyenda-titulo">Leyenda · departamento</h2>
@@ -121,6 +128,12 @@
         <figcaption>Captura del ortomosaico · pulsa para ampliar</figcaption>
       </figure>
       <p class="ficha-descripcion" id="ficha-desc"></p>
+      <section class="ficha-zona" id="ficha-zona" aria-labelledby="fz-titulo" hidden>
+        <h3 id="fz-titulo"></h3>
+        <p class="fz-resumen" id="fz-resumen"></p>
+        <ol class="linea-tiempo" id="fz-linea"></ol>
+        <button class="boton-texto" id="fz-filtrar" type="button">Ver solo esta zona en el mapa</button>
+      </section>
       <dl class="ficha-datos" id="ficha-datos"></dl>
       <div class="ficha-acciones">
         <button class="boton" id="ficha-zoom" type="button">Centrar en el mapa</button>
@@ -154,6 +167,6 @@
 </dialog>
   <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
   <script src="data/misiones.js?v=f335b1852b"></script>
-  <script src="js/visor.js?v=a2b4b59ec0"></script>
+  <script src="js/visor.js?v=11ab77865e"></script>
 </body>
 </html>

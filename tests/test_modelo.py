@@ -329,3 +329,10 @@ def test_imagen_de_relleno_no_disponible_equivale_a_sin_imagen():
     p = r["features"][0]["properties"]
     assert r["avisos"] == []
     assert p["imagen_url"] is None and p["miniatura_url"] is None and p["imagen_grande_url"] is None
+
+
+@pytest.mark.parametrize("valor,esperado", [("Isla de la Liebre", "Isla de la Liebre"), ("", None),
+                                             ("Sin zona (agrupar automáticamente)", None)])
+def test_columna_zona(valor, esperado):
+    r = modelo.procesar([CABECERA + ["ZONA"], fila() + [valor]])
+    assert r["features"][0]["properties"]["zona"] == esperado

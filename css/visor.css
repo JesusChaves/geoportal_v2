@@ -255,3 +255,31 @@ input:focus, select:focus { border-color: var(--foco); }
 .vi-estado:empty { display: none; }
 .vi-pie { padding: 8px 14px; font-size: 13px; text-align: right; }
 .vi-pie a { color: var(--acento-2); }
+
+/* Zonas recurrentes */
+.casilla { display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin-top: 4px; cursor: pointer; }
+.casilla[hidden] { display: none; }
+.casilla input { width: 16px; height: 16px; accent-color: var(--tinta); }
+.zonas { border-top: 1px solid var(--regla); padding-top: 12px; display: grid; gap: 6px; }
+.zonas[hidden] { display: none; }
+.zonas h2 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+.zonas h2 span { font-family: var(--mono); }
+.zonas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.zona { width: 100%; text-align: left; display: grid; gap: 1px; padding: 6px 8px; border: 1px solid var(--regla); border-radius: 3px; background: var(--blanco); color: var(--tinta); font: inherit; cursor: pointer; }
+.zona:hover { border-color: var(--tinta); }
+.zona[aria-pressed="true"] { border-color: var(--tinta); box-shadow: inset 4px 0 0 #ffd60a, 0 0 0 1px var(--tinta); }
+.zona-nombre { font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+.zona-meta { font: 12px var(--mono); color: var(--tinta-2); }
+.ficha-zona { margin: 14px 18px 0; padding: 10px 12px; border: 1px solid var(--regla); border-radius: 3px; background: var(--papel); }
+.ficha-zona h3 { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+.fz-resumen { margin: 0 0 8px; font-size: 13.5px; }
+.linea-tiempo { list-style: none; margin: 0 0 6px; padding: 0 0 0 14px; border-left: 2px solid var(--tinta); display: grid; gap: 2px; }
+.linea-tiempo li { position: relative; }
+.linea-tiempo li::before { content: ""; position: absolute; left: -20px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--blanco); border: 2px solid var(--tinta); }
+.linea-tiempo li.actual::before { background: #ffd60a; }
+.hito { width: 100%; text-align: left; display: flex; gap: 10px; align-items: baseline; padding: 4px 6px; border: 0; background: none; font: inherit; color: var(--tinta); cursor: pointer; border-radius: 3px; }
+.hito:hover { background: var(--blanco); }
+.hito[aria-current="true"] { font-weight: 700; }
+.hito-fecha { font: 12.5px var(--mono); }
+.hito-nombre { font-size: 12.5px; color: var(--tinta-2); overflow-wrap: anywhere; }
+.boton-texto[hidden] { display: none; }
