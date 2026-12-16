@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nueva misión · Geoportal RPAs AMAYA</title>
+  <meta name="description" content="Asistente para preparar el polígono y el centroide de una misión con dron antes de rellenar el formulario.">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="icon" href="images/logo_junta.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
+  <link rel="stylesheet" href="css/visor.css?v=79b468ff41">
+  <link rel="stylesheet" href="css/nueva-mision.css?v=cbe41d905c">
+</head>
+<body class="pagina-asistente">
+  <a class="saltar" href="#asistente">Saltar al asistente</a>
+
+  <header class="cabecera">
+    <img class="logo logo-junta" src="images/logo_junta.png" alt="Junta de Andalucía" width="40" height="40">
+    <div class="titulo">
+      <h1>Nueva misión</h1>
+      <p>Prepara el polígono y el centroide antes de rellenar el formulario</p>
+    </div>
+    <a class="boton boton-cabecera" href="index.html">Volver al geoportal</a>
+    <img class="logo logo-idi" src="images/logo_idi_amaya.png" alt="IDi AMAYA" width="45" height="42">
+  </header>
+
+  <div class="cuerpo-asistente">
+    <main class="asistente" id="asistente">
+      <section class="paso" aria-labelledby="paso1">
+        <h2 id="paso1"><span class="num">1</span> Elige cómo indicar la zona volada</h2>
+        <div class="metodos" role="radiogroup" aria-labelledby="paso1">
+          <label class="metodo"><input type="radio" name="metodo" value="dibujar" checked>
+            <span><strong>Dibujar en el mapa</strong><small>Pulsa en el mapa para marcar los vértices.</small></span></label>
+          <label class="metodo"><input type="radio" name="metodo" value="foto">
+            <span><strong>Foto del dron</strong><small>Usa la posición de una foto y un radio.</small></span></label>
+          <label class="metodo"><input type="radio" name="metodo" value="kml">
+            <span><strong>Archivo KML o KMZ</strong><small>Usa el polígono de un archivo.</small></span></label>
+        </div>
+      </section>
+
+      <section class="paso" aria-labelledby="paso2">
+        <h2 id="paso2"><span class="num">2</span> <span id="paso2-titulo">Dibuja el polígono</span></h2>
+
+        <div class="panel-metodo" data-metodo="dibujar">
+          <p class="ayuda">Pulsa en el mapa para añadir vértices. Arrastra un vértice para moverlo. El polígono se cierra solo.</p>
+          <div class="botones">
+            <button class="boton" id="d-deshacer" type="button">Quitar el último vértice</button>
+            <button class="boton" id="d-borrar" type="button">Empezar de nuevo</button>
+          </div>
+          <p class="ayuda" id="d-cuenta" aria-live="polite">0 vértices</p>
+        </div>
+
+        <div class="panel-metodo" data-metodo="foto" hidden>
+          <div class="campo">
+            <label for="f-foto">Foto JPG tomada por el dron</label>
+            <input id="f-foto" type="file" accept="image/jpeg,.jpg,.jpeg">
+          </div>
+          <div class="campo">
+            <label for="f-radio">Radio del área volada (metros)</label>
+            <input id="f-radio" type="number" min="5" max="5000" step="5" value="100" inputmode="numeric">
+          </div>
+          <figure class="foto-previa" id="f-previa" hidden><img id="f-img" alt="Foto elegida"><figcaption id="f-info"></figcaption></figure>
+          <p class="ayuda">La foto no se sube a ningún sitio: se lee en tu navegador. Su posición será el centroide de la misión.</p>
+        </div>
+
+        <div class="panel-metodo" data-metodo="kml" hidden>
+          <div class="campo">
+            <label for="k-archivo">Archivo KML o KMZ</label>
+            <input id="k-archivo" type="file" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz">
+          </div>
+          <div class="campo" id="k-eleccion" hidden>
+            <label for="k-poligono">El archivo tiene varios polígonos. Elige uno</label>
+            <select id="k-poligono"></select>
+          </div>
+          <p class="ayuda">El archivo no se sube a ningún sitio: se lee en tu navegador.</p>
+        </div>
+        <p class="mensaje-error" id="m-error" role="alert"></p>
+      </section>
+
+      <section class="paso" aria-labelledby="paso3">
+        <h2 id="paso3"><span class="num">3</span> Revisa y continúa en el formulario</h2>
+        <dl class="resultado" id="resultado">
+          <dt>Vértices</dt><dd id="r-vertices">—</dd>
+          <dt>Superficie</dt><dd id="r-area">—</dd>
+          <dt>Latitud</dt><dd id="r-lat">—</dd>
+          <dt>Longitud</dt><dd id="r-lon">—</dd>
+        </dl>
+        <label class="etiqueta-wkt" for="r-wkt">Polígono (WKT)</label>
+        <textarea id="r-wkt" rows="4" readonly placeholder="Aquí aparecerá el polígono"></textarea>
+        <ul class="avisos" id="r-avisos" aria-live="polite"></ul>
+        <div class="botones">
+          <a class="boton boton-principal" id="ir-form" aria-disabled="true" target="_blank" rel="noopener noreferrer">Continuar en el formulario <span aria-hidden="true">↗</span><span class="sr-only"> (pestaña nueva)</span></a>
+          <button class="boton" id="copiar" type="button" disabled>Copiar polígono</button>
+        </div>
+        <p class="ayuda">El formulario se abre con el polígono, la latitud y la longitud ya rellenos. Completa el resto de preguntas como siempre.</p>
+      </section>
+    </main>
+
+    <div class="mapa-asistente" id="mapa" role="application" aria-label="Mapa para marcar la zona volada"></div>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
+  <script src="data/misiones.js?v=61c2675699"></script>
+  <script src="js/geo-asistente.js?v=59a1140f16"></script>
+  <script src="js/nueva-mision.js?v=19d28317fb"></script>
+</body>
+</html>

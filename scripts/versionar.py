@@ -11,29 +11,40 @@ import re
 import sys
 from pathlib import Path
 
-RECURSOS = ["vendor/leaflet/leaflet.css", "css/visor.css", "vendor/leaflet/leaflet.js",
-            "data/misiones.js", "js/visor.js"]
+PAGINAS = {
+    "index.html": ["vendor/leaflet/leaflet.css", "css/visor.css", "vendor/leaflet/leaflet.js",
+                   "data/misiones.js", "js/visor.js"],
+    "nueva-mision.html": ["vendor/leaflet/leaflet.css", "css/visor.css", "css/nueva-mision.css",
+                          "vendor/leaflet/leaflet.js", "data/misiones.js", "js/geo-asistente.js",
+                          "js/nueva-mision.js"],
+}
+RECURSOS = PAGINAS["index.html"]
 
 
 def huella(ruta: Path) -> str:
     return hashlib.sha256(ruta.read_bytes()).hexdigest()[:10]
 
 
-def versionar(raiz: Path) -> bool:
-    """Reescribe index.html. Devuelve True si ha cambiado."""
-    indice = raiz / "index.html"
-    html = original = indice.read_text(encoding="utf-8")
-    for rel in RECURSOS:
+def versionar_pagina(raiz: Path, pagina: str, recursos: list[str]) -> bool:
+    ruta = raiz / pagina
+    html = original = ruta.read_text(encoding="utf-8")
+    for rel in recursos:
         patron = re.compile(r'((?:href|src)=")' + re.escape(rel) + r'(?:\?v=[0-9a-f]+)?(")')
         if not patron.search(html):
-            raise SystemExit(f"index.html no referencia {rel}")
+            raise SystemExit(f"{pagina} no referencia {rel}")
         html = patron.sub(lambda m: f"{m.group(1)}{rel}?v={huella(raiz / rel)}{m.group(2)}", html)
     if html != original:
-        indice.write_text(html, encoding="utf-8")
+        ruta.write_text(html, encoding="utf-8")
         return True
     return False
 
 
+def versionar(raiz: Path) -> bool:
+    """Reescribe las páginas que existan. Devuelve True si alguna ha cambiado."""
+    cambios = [versionar_pagina(raiz, p, r) for p, r in PAGINAS.items() if (raiz / p).exists()]
+    return any(cambios)
+
+
 if __name__ == "__main__":
     raiz = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
-    print("index.html actualizado" if versionar(raiz) else "index.html sin cambios")
+    print("páginas actualizadas" if versionar(raiz) else "páginas sin cambios")
