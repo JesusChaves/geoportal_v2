@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f4ee">
   <link rel="icon" href="images/logo_junta.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
-  <link rel="stylesheet" href="css/visor.css?v=79b468ff41">
+  <link rel="stylesheet" href="css/visor.css?v=e48944b4de">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="texturas-defs"></defs></svg>
@@ -21,6 +21,7 @@
       <p>Repositorio de misiones aéreas con dron</p>
     </div>
     <p class="estado" id="estado" aria-live="polite">Cargando misiones…</p>
+    <button class="boton boton-cabecera-ayuda" id="btn-ayuda" type="button" aria-haspopup="dialog">Ayuda</button>
     <a class="boton boton-cabecera-nueva" href="nueva-mision.html">Registrar misión</a>
     <img class="logo logo-idi" src="images/logo_idi_amaya.png" alt="IDi AMAYA" width="45" height="42">
   </header>
@@ -153,6 +154,59 @@
 
   <noscript><p class="aviso-js">Este visor necesita JavaScript.</p></noscript>
 
+<dialog class="ventana-ayuda" id="ayuda" aria-labelledby="ay-titulo">
+  <div class="vi-cabecera">
+    <h2 id="ay-titulo">Ayuda · cómo usar el geoportal</h2>
+    <button class="cerrar" id="ay-cerrar" type="button" aria-label="Cerrar la ayuda">×</button>
+  </div>
+  <div class="ay-cuerpo">
+    <section>
+      <h3>Buscar y filtrar</h3>
+      <ul>
+        <li><strong>Buscar</strong>: nombre, municipio, provincia, taxón, piloto, tipo de vuelo o aeronave.</li>
+        <li><strong>Filtros</strong> en orden: Departamento → Fechas → Tipo de vuelo → Piloto → Localidad. Cada uno ofrece solo lo que queda tras los de arriba.</li>
+        <li>El mapa se ajusta a lo filtrado. Lo filtrado o seleccionado se marca en <strong>amarillo</strong>.</li>
+        <li><strong>Quitar filtros</strong> lo muestra todo otra vez.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Zonas recurrentes</h3>
+      <ul>
+        <li>Sitios volados más de una vez. Pulsa una zona para ver solo sus vuelos.</li>
+        <li>La casilla <strong>Solo zonas recurrentes</strong> deja solo esos sitios.</li>
+        <li>En la ficha, la línea de tiempo muestra cada vuelo y la frecuencia media.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Ficha de una misión</h3>
+      <ul>
+        <li>Pulsa un polígono, un punto o una misión de la lista. Cierra con × o Esc.</li>
+        <li><strong>Ver imagen</strong> amplía la captura. <strong>Ver entregables en Pix4D</strong> abre los entregables, si existen.</li>
+        <li><strong>Solicitar entregables</strong> prepara un correo al responsable.</li>
+        <li>Para compartir una misión, copia la dirección del navegador (termina en <code>#m=…</code>).</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Mapa y simbología</h3>
+      <ul>
+        <li>El botón de capas cambia el fondo: Híbrido, Ortofoto PNOA, Mapa base IGN u OpenStreetMap.</li>
+        <li><strong>Cambiar simbología</strong> (bajo la leyenda) ajusta colores, opacidad, textura y borde de cada departamento. Se guarda solo en tu navegador.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Registrar un vuelo</h3>
+      <p>Los pilotos usan <a href="nueva-mision.html">Registrar misión</a>: marcan la zona (dibujo, foto del dron o KML/KMZ) y el formulario se abre ya relleno.</p>
+    </section>
+    <section class="ay-manuales">
+      <h3>Manuales en PDF</h3>
+      <ul>
+        <li><a href="docs/Manual_consulta_Geoportal_RPAS_AMAYA.pdf" target="_blank" rel="noopener">Manual de consulta</a> · para quien consulta el geoportal</li>
+        <li><a href="docs/Manual_piloto_Geoportal_RPAS_AMAYA.pdf" target="_blank" rel="noopener">Manual del piloto</a> · para registrar vuelos</li>
+        <li><a href="docs/Manual_administrador_Geoportal_RPAS_AMAYA.pdf" target="_blank" rel="noopener">Manual del administrador</a> · mantenimiento</li>
+      </ul>
+    </section>
+  </div>
+</dialog>
 <dialog class="visor-imagen" id="visor-imagen" aria-labelledby="vi-titulo">
   <div class="vi-cabecera">
     <h2 id="vi-titulo"></h2>
@@ -168,6 +222,6 @@
 </dialog>
   <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
   <script src="data/misiones.js?v=61c2675699"></script>
-  <script src="js/visor.js?v=bd12a83de6"></script>
+  <script src="js/visor.js?v=9b5594a12a"></script>
 </body>
 </html>

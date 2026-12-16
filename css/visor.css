@@ -286,3 +286,15 @@ input:focus, select:focus { border-color: var(--foco); }
 
 .boton-cabecera-nueva { white-space: nowrap; min-height: 34px; padding: 5px 10px; font-size: 13.5px; }
 @media (max-width: 860px) { .boton-cabecera-nueva { display: none; } }
+
+/* Ayuda */
+.boton-cabecera-ayuda { white-space: nowrap; min-height: 34px; padding: 5px 10px; font-size: 13.5px; }
+.ventana-ayuda { width: min(860px, 94vw); max-height: 90vh; padding: 0; border: 1px solid var(--tinta); border-radius: 4px; background: var(--blanco); color: var(--tinta); }
+.ventana-ayuda::backdrop { background: rgba(11,15,20,.6); }
+.ventana-ayuda .vi-cabecera { position: sticky; top: 0; background: var(--blanco); z-index: 1; }
+.ay-cuerpo { padding: 6px 18px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; }
+.ay-cuerpo h3 { margin: 12px 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+.ay-cuerpo ul { margin: 0; padding-left: 18px; }
+.ay-cuerpo li { margin-bottom: 3px; }
+.ay-manuales { grid-column: 1 / -1; border-top: 1px solid var(--regla); }
+@media (max-width: 860px) { .ay-cuerpo { grid-template-columns: 1fr; } }

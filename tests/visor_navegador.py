@@ -270,6 +270,17 @@ with sync_playwright() as p:
     comprobar(n_idi_c == 0, "simbología: al volver al híbrido se recupera el estilo «imagen»")
     pag.evaluate("localStorage.clear()")
 
+    # Ayuda
+    pag.click("#btn-ayuda")
+    pag.wait_for_timeout(300)
+    comprobar(pag.evaluate("document.getElementById('ayuda').open"), "el botón Ayuda abre la ventana")
+    enlaces = pag.eval_on_selector_all(".ay-manuales a", "as => as.map(a => a.getAttribute('href'))")
+    comprobar(len(enlaces) == 3 and all((RAIZ / e).exists() for e in enlaces), f"enlaces a los 3 manuales PDF existentes ({enlaces})")
+    pag.screenshot(path=str(SALIDA / "9_ayuda.png"))
+    pag.keyboard.press("Escape")
+    pag.wait_for_timeout(300)
+    comprobar(not pag.evaluate("document.getElementById('ayuda').open"), "Esc cierra la ayuda")
+
     # Privacidad: ningún correo salvo el de contacto en el DOM
     html = pag.content()
     correos = set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", html))

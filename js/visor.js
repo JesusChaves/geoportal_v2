@@ -648,6 +648,17 @@
   dialogo.addEventListener('click', function (ev) { if (ev.target === dialogo) cerrarImagen(); });
   $('vi-cerrar').addEventListener('click', cerrarImagen);
   $('ficha-miniatura').addEventListener('click', abrirImagen);
+
+  // ------------------------------------------------------------------ ayuda
+  var ayuda = $('ayuda'), focoAyuda = null;
+  $('btn-ayuda').addEventListener('click', function () {
+    focoAyuda = document.activeElement;
+    if (ayuda.showModal) ayuda.showModal(); else ayuda.setAttribute('open', '');
+    $('ay-cerrar').focus();
+  });
+  $('ay-cerrar').addEventListener('click', function () { if (ayuda.close) ayuda.close(); else ayuda.removeAttribute('open'); });
+  ayuda.addEventListener('click', function (ev) { if (ev.target === ayuda && ayuda.close) ayuda.close(); });
+  ayuda.addEventListener('close', function () { if (focoAyuda && focoAyuda.focus) focoAyuda.focus(); });
   $('ficha-ver-imagen').addEventListener('click', abrirImagen);
 
   // ------------------------------------------------------------------ lista
@@ -830,7 +841,7 @@
     this.setAttribute('aria-expanded', abierto ? 'true' : 'false');
   });
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && dialogo.open) return;  // el diálogo se cierra solo; la ficha sigue abierta
+    if (ev.key === 'Escape' && (dialogo.open || ayuda.open)) return;  // el diálogo se cierra solo; la ficha sigue abierta
     if (ev.key === 'Escape' && estado.seleccion) cerrarFicha(true);
   });
   window.addEventListener('resize', function () { mapa.invalidateSize(); });
