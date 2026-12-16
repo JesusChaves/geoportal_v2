@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f4ee">
   <link rel="icon" href="images/logo_junta.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
-  <link rel="stylesheet" href="css/visor.css?v=e48944b4de">
+  <link rel="stylesheet" href="css/visor.css?v=2d7cfa4c98">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="texturas-defs"></defs></svg>
@@ -37,8 +37,10 @@
           <input id="buscar" type="search" placeholder="Nombre, municipio, provincia, taxón…" autocomplete="off">
         </div>
 
-        <fieldset class="filtros">
-          <legend>Filtros</legend>
+        <details class="seccion" id="sec-filtros" open>
+          <summary><span>Filtros</span></summary>
+          <fieldset class="filtros">
+            <legend class="sr-only">Filtros</legend>
           <p class="ayuda-filtros">Cada filtro solo ofrece los valores que quedan tras aplicar los de arriba.</p>
           <div class="campo"><label for="f-dep">1 · Departamento</label><select id="f-dep" data-campo="departamento"></select></div>
           <div class="fila-2">
@@ -56,16 +58,11 @@
           <div class="campo"><label for="f-localidad">5 · Localidad</label><select id="f-localidad" data-campo="localidad"></select></div>
           <button class="boton-texto" id="limpiar" type="button">Quitar filtros</button>
           <label class="casilla"><input type="checkbox" id="f-recurrentes"> Solo zonas recurrentes</label>
-        </fieldset>
+          </fieldset>
+        </details>
 
-        <section class="zonas" id="zonas" aria-labelledby="zonas-titulo" hidden>
-          <h2 id="zonas-titulo">Zonas recurrentes · <span id="zonas-n"></span></h2>
-          <p class="ayuda-filtros">Sitios volados más de una vez. Pulsa una zona para ver solo sus vuelos.</p>
-          <ul id="zonas-lista"></ul>
-        </section>
-
-        <section class="leyenda" aria-labelledby="leyenda-titulo">
-          <h2 id="leyenda-titulo">Leyenda · departamento</h2>
+        <details class="seccion leyenda" id="sec-leyenda" open>
+          <summary><span id="leyenda-titulo">Leyenda · departamento</span></summary>
           <ul id="leyenda"></ul>
           <details class="simbologia">
             <summary>Cambiar simbología</summary>
@@ -102,7 +99,13 @@
               <p class="ayuda-filtros">Cada departamento tiene dos estilos: uno para fondo de imagen y otro para mapa claro. Se guardan solo en este navegador.</p>
             </div>
           </details>
-        </section>
+        </details>
+
+        <details class="seccion zonas" id="zonas" open hidden>
+          <summary><span id="zonas-titulo">Zonas recurrentes · <span id="zonas-n"></span></span></summary>
+          <p class="ayuda-filtros">Sitios volados más de una vez. Pulsa una zona para ver solo sus vuelos.</p>
+          <ul id="zonas-lista"></ul>
+        </details>
 
         <section class="resultados" aria-labelledby="lista-titulo">
           <h2 id="lista-titulo"><span id="contador">0</span> misiones</h2>
@@ -140,9 +143,11 @@
       <div class="ficha-acciones">
         <button class="boton" id="ficha-zoom" type="button">Centrar en el mapa</button>
         <button class="boton" id="ficha-ver-imagen" type="button" hidden>Ver imagen</button>
+        <button class="boton" id="ficha-compartir" type="button">Copiar enlace</button>
         <a class="boton" id="ficha-pix4d" target="_blank" rel="noopener noreferrer" hidden>Ver entregables en Pix4D <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
         <a class="boton boton-principal" id="ficha-solicitar">Solicitar entregables</a>
       </div>
+      <p class="ficha-aviso" id="ficha-aviso" role="status" aria-live="polite"></p>
     </aside>
   </div>
 
@@ -164,6 +169,7 @@
       <h3>Buscar y filtrar</h3>
       <ul>
         <li><strong>Buscar</strong>: nombre, municipio, provincia, taxón, piloto, tipo de vuelo o aeronave.</li>
+        <li>Las secciones del panel (Filtros, Leyenda, Zonas recurrentes) se pliegan y despliegan pulsando su título.</li>
         <li><strong>Filtros</strong> en orden: Departamento → Fechas → Tipo de vuelo → Piloto → Localidad. Cada uno ofrece solo lo que queda tras los de arriba.</li>
         <li>El mapa se ajusta a lo filtrado. Lo filtrado o seleccionado se marca en <strong>amarillo</strong>.</li>
         <li><strong>Quitar filtros</strong> lo muestra todo otra vez.</li>
@@ -183,7 +189,7 @@
         <li>Pulsa un polígono, un punto o una misión de la lista. Cierra con × o Esc.</li>
         <li><strong>Ver imagen</strong> amplía la captura. <strong>Ver entregables en Pix4D</strong> abre los entregables, si existen.</li>
         <li><strong>Solicitar entregables</strong> prepara un correo al responsable.</li>
-        <li>Para compartir una misión, copia la dirección del navegador (termina en <code>#m=…</code>).</li>
+        <li><strong>Copiar enlace</strong> guarda en el portapapeles la dirección de la ficha para enviarla por correo o mensaje.</li>
       </ul>
     </section>
     <section>
@@ -202,7 +208,6 @@
       <ul>
         <li><a href="docs/Manual_consulta_Geoportal_RPAS_AMAYA.pdf" target="_blank" rel="noopener">Manual de consulta</a> · para quien consulta el geoportal</li>
         <li><a href="docs/Manual_piloto_Geoportal_RPAS_AMAYA.pdf" target="_blank" rel="noopener">Manual del piloto</a> · para registrar vuelos</li>
-        <li><a href="docs/Manual_administrador_Geoportal_RPAS_AMAYA.pdf" target="_blank" rel="noopener">Manual del administrador</a> · mantenimiento</li>
       </ul>
     </section>
   </div>
@@ -222,6 +227,6 @@
 </dialog>
   <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
   <script src="data/misiones.js?v=61c2675699"></script>
-  <script src="js/visor.js?v=9b5594a12a"></script>
+  <script src="js/visor.js?v=a842ff3f2c"></script>
 </body>
 </html>

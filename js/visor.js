@@ -649,6 +649,53 @@
   $('vi-cerrar').addEventListener('click', cerrarImagen);
   $('ficha-miniatura').addEventListener('click', abrirImagen);
 
+  // ------------------------------------------- secciones plegables del panel
+  // Recuerda en este navegador qué secciones dejó plegadas el usuario.
+  Array.prototype.forEach.call(document.querySelectorAll('details.seccion'), function (d) {
+    var clave = 'geoportal-amaya-seccion-' + d.id;
+    try { if (localStorage.getItem(clave) === 'cerrada') d.open = false; } catch (e) { /* sin almacenamiento */ }
+    d.addEventListener('toggle', function () {
+      try { localStorage.setItem(clave, d.open ? 'abierta' : 'cerrada'); } catch (e) { /* sin almacenamiento */ }
+    });
+  });
+
+  // ------------------------------------------------------- compartir misión
+  function enlaceMision(id) {
+    return location.href.split('#')[0] + '#m=' + encodeURIComponent(id);
+  }
+  function copiarTexto(texto) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
+    return new Promise(function (ok, mal) {
+      var t = document.createElement('textarea');
+      t.value = texto;
+      t.setAttribute('readonly', '');
+      t.style.position = 'absolute';
+      t.style.left = '-9999px';
+      document.body.appendChild(t);
+      t.select();
+      var hecho = false;
+      try { hecho = document.execCommand('copy'); } catch (e) { hecho = false; }
+      t.remove();
+      if (hecho) ok(); else mal(new Error('copiar'));
+    });
+  }
+  var temporizadorAviso = null;
+  function avisoFicha(texto) {
+    $('ficha-aviso').textContent = texto;
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(function () { $('ficha-aviso').textContent = ''; }, 4000);
+  }
+  $('ficha-compartir').addEventListener('click', function () {
+    var e = estado.porId[estado.seleccion];
+    if (!e) return;
+    var url = enlaceMision(e.f.properties.id);
+    copiarTexto(url).then(function () {
+      avisoFicha('Enlace copiado. Pégalo en un correo o mensaje para compartir esta ficha.');
+    }, function () {
+      avisoFicha('No se ha podido copiar. Enlace: ' + url);
+    });
+  });
+
   // ------------------------------------------------------------------ ayuda
   var ayuda = $('ayuda'), focoAyuda = null;
   $('btn-ayuda').addEventListener('click', function () {
@@ -680,8 +727,8 @@
       b.append(el('span', 'item-nombre', p.nombre), meta);
       b.addEventListener('click', function () {
         seleccionar(p.id, { centrar: true, enfocar: true });
-        $('explorador').classList.remove('abierto');
-        $('btn-explorador').setAttribute('aria-expanded', 'false');
+        // Móvil: el mapa está arriba; se sube para ver la misión elegida.
+        if (window.matchMedia && window.matchMedia('(max-width: 860px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       var li = el('li');
       li.append(b);
@@ -747,6 +794,7 @@
   }
 
   function pintarFicha(p) {
+    $('ficha-aviso').textContent = '';
     var d = dep(p), m = el('span', 'muestra');
     pintarMuestra(m, simb(d, 'claro'));
     $('ficha-dep').replaceChildren(m, document.createTextNode(d));
