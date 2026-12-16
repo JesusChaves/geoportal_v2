@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f4ee">
   <link rel="icon" href="images/logo_junta.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
-  <link rel="stylesheet" href="css/visor.css?v=8fc9133a86">
+  <link rel="stylesheet" href="css/visor.css?v=ed7e39cd77">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="texturas-defs"></defs></svg>
@@ -114,14 +114,17 @@
         <button class="cerrar" id="cerrar-ficha" type="button" aria-label="Cerrar ficha">×</button>
       </div>
       <figure class="ficha-imagen" id="ficha-figura" hidden>
-        <img id="ficha-img" alt="" loading="lazy">
-        <figcaption>Captura del ortomosaico</figcaption>
+        <button type="button" class="miniatura" id="ficha-miniatura" aria-label="Ampliar la imagen">
+          <img id="ficha-img" alt="" referrerpolicy="no-referrer">
+          <span class="miniatura-lupa" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption>Captura del ortomosaico · pulsa para ampliar</figcaption>
       </figure>
       <p class="ficha-descripcion" id="ficha-desc"></p>
       <dl class="ficha-datos" id="ficha-datos"></dl>
       <div class="ficha-acciones">
         <button class="boton" id="ficha-zoom" type="button">Centrar en el mapa</button>
-        <a class="boton" id="ficha-drive" target="_blank" rel="noopener noreferrer">Ver imagen en Drive</a>
+        <button class="boton" id="ficha-ver-imagen" type="button" hidden>Ver imagen</button>
         <a class="boton" id="ficha-pix4d" target="_blank" rel="noopener noreferrer" hidden>Ver entregables en Pix4D <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
         <a class="boton boton-principal" id="ficha-solicitar">Solicitar entregables</a>
       </div>
@@ -136,8 +139,21 @@
 
   <noscript><p class="aviso-js">Este visor necesita JavaScript.</p></noscript>
 
+<dialog class="visor-imagen" id="visor-imagen" aria-labelledby="vi-titulo">
+  <div class="vi-cabecera">
+    <h2 id="vi-titulo"></h2>
+    <button class="cerrar" id="vi-cerrar" type="button" aria-label="Cerrar imagen">×</button>
+  </div>
+  <div class="vi-cuerpo">
+    <img id="vi-img" alt="" referrerpolicy="no-referrer">
+    <p class="vi-estado" id="vi-estado" aria-live="polite"></p>
+  </div>
+  <div class="vi-pie">
+    <a id="vi-original" target="_blank" rel="noopener noreferrer">Abrir el original en Drive <span aria-hidden="true">↗</span><span class="sr-only"> (pestaña nueva)</span></a>
+  </div>
+</dialog>
   <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
   <script src="data/misiones.js?v=629984ecfe"></script>
-  <script src="js/visor.js?v=85e947ec34"></script>
+  <script src="js/visor.js?v=a2b4b59ec0"></script>
 </body>
 </html>

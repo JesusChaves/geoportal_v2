@@ -25,7 +25,7 @@ def comprobar(cond, texto):
 
 
 def errores_consola(pagina, lista):
-    externos = re.compile(r"(openstreetmap|ign\.es|drive\.google)")
+    externos = re.compile(r"(openstreetmap|ign\.es|drive\.google|googleusercontent)")
     pagina.on("console", lambda m: lista.append(m.text + " " + str(m.location.get("url")))
               if m.type == "error" and not externos.search(str(m.location.get("url"))) else None)
     pagina.on("pageerror", lambda e: lista.append(str(e)))
@@ -37,7 +37,12 @@ with sync_playwright() as p:
     # --- Escritorio, http
     ctx = nav.new_context(viewport={"width": 1440, "height": 900})
     tesela = Path("/tmp/tesela_orto.png")
-    ctx.route(re.compile(r"(openstreetmap|drive\.google)"), lambda r: r.abort())
+    ctx.route(re.compile(r"openstreetmap"), lambda r: r.abort())
+    imagenes_pedidas = []
+    def imagen_simulada(r):
+        imagenes_pedidas.append(r.request.url)
+        r.fulfill(path=str(tesela)) if tesela.exists() else r.abort()
+    ctx.route(re.compile(r"(googleusercontent\.com/d/|drive\.google\.com/thumbnail)"), imagen_simulada)
     ctx.route(re.compile(r"ign\.es"), lambda r: r.fulfill(path=str(tesela)) if tesela.exists() and "IGNBaseOrto" not in r.request.url else r.abort())
     # Datos de prueba: la primera misión lleva enlace de Pix4D Cloud.
     PIX4D = "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101"
@@ -74,6 +79,28 @@ with sync_playwright() as p:
     pix = pag.locator("#ficha-pix4d")
     comprobar(pix.is_visible() and pix.get_attribute("href") == PIX4D and pix.get_attribute("target") == "_blank",
               "botón Pix4D visible con su enlace en la misión que lo tiene")
+    pag.wait_for_timeout(300)
+    con_imagen = bool(primero.get("imagen_url"))
+    comprobar(pag.locator("#ficha-figura").is_visible() == con_imagen, f"miniatura visible si la misión tiene imagen ({con_imagen})")
+    if con_imagen:
+        pag.click("#ficha-miniatura")
+        pag.wait_for_timeout(400)
+        comprobar(pag.evaluate("document.getElementById('visor-imagen').open"), "la miniatura abre el visor de imagen")
+        src = pag.locator("#vi-img").get_attribute("src") or ""
+        comprobar("=w1600" in src or "sz=w1600" in src, f"el visor carga la imagen grande ({src})")
+        comprobar(pag.locator("#vi-img").is_visible(), "imagen visible en el visor")
+        pag.screenshot(path=str(SALIDA / "2b_visor_imagen.png"))
+        pag.keyboard.press("Escape")
+        pag.wait_for_timeout(300)
+        comprobar(not pag.evaluate("document.getElementById('visor-imagen').open") and not pag.locator("#ficha").is_hidden(),
+                  "Esc cierra el visor y la ficha sigue abierta")
+        pag.click("#ficha-ver-imagen")
+        pag.wait_for_timeout(300)
+        comprobar(pag.evaluate("document.getElementById('visor-imagen').open"), "el botón «Ver imagen» abre el visor")
+        pag.mouse.click(5, 5)
+        pag.wait_for_timeout(300)
+        comprobar(not pag.evaluate("document.getElementById('visor-imagen').open"), "clic fuera cierra el visor")
+    comprobar(pag.locator("#ficha-drive").count() == 0, "ya no hay botón que lleve a Drive")
     pag.screenshot(path=str(SALIDA / "2_ficha.png"))
     pag.locator(".leaflet-control-layers").hover()
     pag.wait_for_timeout(200)
@@ -85,6 +112,12 @@ with sync_playwright() as p:
     pag.locator(f'.item[data-id="{otro["id"]}"]').click()
     pag.wait_for_timeout(400)
     comprobar(pag.locator("#ficha-pix4d").is_hidden(), "sin enlace Pix4D no aparece el botón")
+    sin = next((f["properties"] for f in datos["features"] if not f["properties"].get("imagen_url")), None)
+    if sin:
+        pag.locator(f'.item[data-id="{sin["id"]}"]').click()
+        pag.wait_for_timeout(400)
+        comprobar(pag.locator("#ficha-figura").is_hidden() and pag.locator("#ficha-ver-imagen").is_hidden(),
+                  "sin imagen no hay miniatura ni botón «Ver imagen»")
     pag.keyboard.press("Escape")
     pag.wait_for_timeout(300)
     comprobar(pag.locator("#ficha").is_hidden(), "Esc cierra la ficha")
@@ -209,7 +242,7 @@ with sync_playwright() as p:
 
     # --- Móvil
     ctx = nav.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
-    ctx.route(re.compile(r"(openstreetmap|ign\.es|drive\.google)"), lambda r: r.abort())
+    ctx.route(re.compile(r"(openstreetmap|ign\.es|drive\.google|googleusercontent)"), lambda r: r.abort())
     pag = ctx.new_page()
     errs = []
     errores_consola(pag, errs)
@@ -231,7 +264,7 @@ with sync_playwright() as p:
 
     # --- file://
     ctx = nav.new_context(viewport={"width": 1280, "height": 800})
-    ctx.route(re.compile(r"(openstreetmap|ign\.es|drive\.google)"), lambda r: r.abort())
+    ctx.route(re.compile(r"(openstreetmap|ign\.es|drive\.google|googleusercontent)"), lambda r: r.abort())
     pag = ctx.new_page()
     errs = []
     errores_consola(pag, errs)

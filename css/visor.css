@@ -161,6 +161,9 @@ input:focus, select:focus { border-color: var(--foco); }
 .cerrar:hover { background: var(--papel); }
 .ficha-imagen { margin: 14px 18px 0; }
 .ficha-imagen img { display: block; width: 100%; height: auto; max-height: 260px; object-fit: cover; border: 1px solid var(--regla); background: var(--papel); }
+.miniatura { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.miniatura:focus-visible { outline: 3px solid var(--acento-2); outline-offset: 2px; }
+.miniatura-lupa { position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; font-size: 12px; background: rgba(11,15,20,.78); color: #fff; border-radius: 3px; }
 .ficha-imagen figcaption { font-size: 12px; color: var(--tinta-2); margin-top: 4px; }
 .ficha-descripcion { margin: 14px 18px 0; font-size: 14.5px; }
 .ficha-descripcion:empty { display: none; }
@@ -239,3 +242,16 @@ input:focus, select:focus { border-color: var(--foco); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .boton > [aria-hidden="true"] { margin-left: .35em; }
+
+/* Visor de imagen (ventana modal) */
+.visor-imagen { width: min(1100px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--tinta); border-radius: 4px; background: var(--blanco); color: var(--tinta); }
+.visor-imagen::backdrop { background: rgba(11,15,20,.72); }
+.vi-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--regla); }
+.vi-cabecera h2 { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.vi-cabecera .cerrar { position: static; }
+.vi-cuerpo { display: grid; place-items: center; min-height: 200px; background: #0b0f14; }
+.vi-cuerpo img { display: block; max-width: 100%; max-height: calc(92vh - 110px); object-fit: contain; }
+.vi-estado { margin: 0; padding: 24px; color: #fff; font-size: 14px; text-align: center; }
+.vi-estado:empty { display: none; }
+.vi-pie { padding: 8px 14px; font-size: 13px; text-align: right; }
+.vi-pie a { color: var(--acento-2); }

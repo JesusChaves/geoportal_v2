@@ -496,6 +496,66 @@
     if (estado.seleccion) pintarFicha(estado.porId[estado.seleccion].f.properties);
   }
 
+  // ------------------------------------------------------- imagen de la misión
+  /** Id de Drive de la imagen de la misión, o null. */
+  function idDrive(p) {
+    var m = /^https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)\/view$/.exec(p.imagen_url || '');
+    return m ? m[1] : null;
+  }
+  /** Direcciones para mostrar la imagen, de la preferida a la de reserva. */
+  function fuentesImagen(p, ancho) {
+    var id = idDrive(p), lista = [];
+    if (!id) return lista;
+    if (ancho > 480 && esUrlSegura(p.imagen_grande_url)) lista.push(p.imagen_grande_url);
+    if (ancho <= 480 && esUrlSegura(p.miniatura_url)) lista.push(p.miniatura_url);
+    lista.push('https://lh3.googleusercontent.com/d/' + id + '=w' + ancho);
+    lista.push('https://drive.google.com/thumbnail?id=' + id + '&sz=w' + ancho);
+    return lista.filter(function (u, i) { return lista.indexOf(u) === i; });
+  }
+  /** Prueba las fuentes en orden hasta que una carga. */
+  function cargarImagen(img, fuentes, alCargar, alFallar) {
+    var i = 0, turno = {};
+    img._turno = turno;
+    function siguiente() {
+      if (img._turno !== turno) return;
+      if (i >= fuentes.length) { img.removeAttribute('src'); if (alFallar) alFallar(); return; }
+      img.src = fuentes[i++];
+    }
+    img.onload = function () { if (img._turno === turno && alCargar) alCargar(); };
+    img.onerror = siguiente;
+    siguiente();
+  }
+
+  var dialogo = $('visor-imagen'), origenFoco = null;
+  function abrirImagen() {
+    var e = estado.porId[estado.seleccion];
+    if (!e) return;
+    var p = e.f.properties, img = $('vi-img'), est = $('vi-estado');
+    origenFoco = document.activeElement;
+    $('vi-titulo').textContent = p.nombre + ' · ' + fechaCorta(p.fecha);
+    img.alt = 'Captura del ortomosaico de ' + p.nombre;
+    img.hidden = true;
+    est.textContent = 'Cargando imagen…';
+    $('vi-original').href = p.imagen_url;
+    cargarImagen(img, fuentesImagen(p, 1600).concat(fuentesImagen(p, 480)),
+      function () { img.hidden = false; est.textContent = ''; },
+      function () { est.textContent = 'No se ha podido cargar la imagen. Comprueba que está compartida como «Cualquier persona con el enlace».'; });
+    if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute('open', '');
+    $('vi-cerrar').focus();
+  }
+  function cerrarImagen() {
+    if (!dialogo.open) return;
+    if (dialogo.close) dialogo.close(); else dialogo.removeAttribute('open');
+  }
+  dialogo.addEventListener('close', function () {
+    $('vi-img')._turno = null;
+    if (origenFoco && origenFoco.focus) origenFoco.focus();
+  });
+  dialogo.addEventListener('click', function (ev) { if (ev.target === dialogo) cerrarImagen(); });
+  $('vi-cerrar').addEventListener('click', cerrarImagen);
+  $('ficha-miniatura').addEventListener('click', abrirImagen);
+  $('ficha-ver-imagen').addEventListener('click', abrirImagen);
+
   // ------------------------------------------------------------------ lista
   function pintarLista() {
     var lista = $('lista');
@@ -591,10 +651,8 @@
 
     var fig = $('ficha-figura'), img = $('ficha-img');
     fig.hidden = true;
-    img.onload = function () { fig.hidden = false; };
-    img.onerror = function () { fig.hidden = true; };
     img.alt = 'Captura del ortomosaico de ' + p.nombre;
-    if (esUrlSegura(p.miniatura_url)) img.src = p.miniatura_url; else img.removeAttribute('src');
+    cargarImagen(img, fuentesImagen(p, 480), function () { fig.hidden = false; }, function () { fig.hidden = true; });
 
     var dl = $('ficha-datos');
     dl.replaceChildren();
@@ -613,9 +671,7 @@
     filaDato(dl, 'Centroide', numero(p.centroide[1], 6) + ', ' + numero(p.centroide[0], 6), true);
     filaDato(dl, 'Registrado', fechaHora(p.registrado), true);
 
-    var drive = $('ficha-drive');
-    drive.hidden = !esUrlSegura(p.imagen_url);
-    if (!drive.hidden) drive.href = p.imagen_url;
+    $('ficha-ver-imagen').hidden = !fuentesImagen(p, 480).length;
 
     var pix4d = $('ficha-pix4d');
     pix4d.hidden = !(esUrlSegura(p.pix4d_url) && /^https:\/\/cloud\.pix4d\.com\//.test(p.pix4d_url));
@@ -672,6 +728,7 @@
     this.setAttribute('aria-expanded', abierto ? 'true' : 'false');
   });
   document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && dialogo.open) return;  // el diálogo se cierra solo; la ficha sigue abierta
     if (ev.key === 'Escape' && estado.seleccion) cerrarFicha(true);
   });
   window.addEventListener('resize', function () { mapa.invalidateSize(); });

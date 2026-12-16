@@ -84,7 +84,7 @@ PROPIEDADES_PUBLICAS = (
     "operador", "departamento", "tipo_vuelo", "piloto", "dron", "sensor",
     "altura_m", "altura_min_m", "altura_max_m", "altura_nota", "gsd_cm_px",
     "n_imagenes", "centroide", "centroide_origen", "area_ha",
-    "imagen_url", "miniatura_url", "pix4d_url",
+    "imagen_url", "miniatura_url", "imagen_grande_url", "pix4d_url",
 )
 
 # Enlace público de Pix4D Cloud (sin login). Solo se acepta este dominio.
@@ -202,11 +202,24 @@ REGEX_FORM_WKT = (
     r"(\s*,\s*-[1-7](\.\d+)?\s+3[5-8](\.\d+)?){3,}\s*\)\)\s*$"
 )
 
-def miniatura_drive(url: str | None) -> str | None:
-    """Enlace de imagen pequeña que un <img> puede mostrar (el archivo debe estar
-    compartido como "Cualquier persona con el enlace")."""
+# Imágenes de relleno («IMG_no_disponible.png»): equivalen a no tener imagen.
+IMAGENES_NO_DISPONIBLES = frozenset({"1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE"})
+
+
+def id_drive(url: str | None) -> str | None:
     m = re.match(r"https://drive\.google\.com/file/d/([A-Za-z0-9_-]+)/view$", url or "")
-    return f"https://drive.google.com/thumbnail?id={m.group(1)}&sz=w480" if m else None
+    return m.group(1) if m else None
+
+
+def imagen_drive(url: str | None, ancho: int) -> str | None:
+    """Enlace directo a la imagen, del ancho pedido, que un <img> puede mostrar
+    (el archivo debe estar compartido como "Cualquier persona con el enlace")."""
+    i = id_drive(url)
+    return f"https://lh3.googleusercontent.com/d/{i}=w{ancho}" if i else None
+
+
+def miniatura_drive(url: str | None) -> str | None:
+    return imagen_drive(url, 480)
 
 
 def url_pix4d(valor) -> str | None:
@@ -446,6 +459,8 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
     url = url_drive(fila.get("ortomosaico"))
     if not es_vacio(fila.get("ortomosaico")) and url is None:
         avisos.append("IMAGEN ORTOMOSAICO no es un enlace: se deja vacía")
+    if id_drive(url) in IMAGENES_NO_DISPONIBLES:
+        url = None
 
     pix4d = url_pix4d(fila.get("pix4d"))
     if not es_vacio(fila.get("pix4d")) and pix4d is None:
@@ -474,6 +489,7 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
         "area_ha": area_ha,
         "imagen_url": url,
         "miniatura_url": miniatura_drive(url),
+        "imagen_grande_url": imagen_drive(url, 1600),
         "pix4d_url": pix4d,
     }
     props = {k: props[k] for k in PROPIEDADES_PUBLICAS}
