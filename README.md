@@ -77,11 +77,11 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 
 ## Cómo añadir una misión
 
-1. Rellena el Google Form de misiones (pide el enlace a la persona de contacto).
-2. Nombre de la misión: `AAAAMMDD_Lugar_Objetivo`. La fecha del nombre debe coincidir con la fecha del vuelo.
-3. Polígono en WKT, EPSG:4326, orden *longitud latitud*: `POLYGON ((-6.2 36.4, -6.1 36.4, -6.1 36.5, -6.2 36.4))`.
-4. LONGITUD y LATITUD: el punto donde se abrirá la ficha en el visor.
-5. Si un taxón, tipo de vuelo, departamento, piloto, dron o sensor no está en la lista, escríbelo en «Otro»: quedará como opción para la próxima vez.
+1. Abre el asistente **Nueva misión** (`nueva-mision.html`, botón «Registrar misión» del visor). Marca la zona volada de una de estas tres formas: dibujándola en el mapa, con una foto del dron y un radio, o con un archivo KML/KMZ. La foto y el archivo se leen en el navegador: no se suben a ningún sitio.
+2. Pulsa «Continuar en el formulario»: el Google Form se abre con el polígono (WKT), la LATITUD y la LONGITUD ya rellenos.
+3. Nombre de la misión: `AAAAMMDD_Lugar_Objetivo`. La fecha del nombre debe coincidir con la fecha del vuelo.
+4. Si un taxón, tipo de vuelo, departamento, piloto, aeronave, sensor o zona no está en la lista, escríbelo en «Otro»: quedará como opción para la próxima vez.
+5. Si rellenas el Form a mano, el polígono va en WKT, EPSG:4326, orden *longitud latitud*: `POLYGON ((-6.2 36.4, -6.1 36.4, -6.1 36.5, -6.2 36.4))`.
 
 > Cualquier respuesta válida se publica. Si haces una prueba, borra después su fila de la Sheet.
 
