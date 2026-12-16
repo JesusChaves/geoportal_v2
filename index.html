@@ -8,22 +8,26 @@
   <meta name="theme-color" content="#f6f4ee">
   <link rel="icon" href="images/logo_junta.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
-  <link rel="stylesheet" href="css/visor.css?v=2d7cfa4c98">
+  <link rel="stylesheet" href="css/visor.css?v=cd4e404d43">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="texturas-defs"></defs></svg>
   <a class="saltar" href="#lista">Saltar a la lista de misiones</a>
 
   <header class="cabecera">
-    <img class="logo logo-junta" src="images/logo_junta.png" alt="Junta de Andalucía" width="40" height="40">
+    <div class="cab-izq">
+      <img class="logo logo-junta" src="images/logo_junta.png" alt="Junta de Andalucía" width="40" height="40">
+      <p class="estado" id="estado" aria-live="polite">Cargando misiones…</p>
+    </div>
     <div class="titulo">
-      <h1>Geoportal RPAs AMAYA</h1>
+      <h1><a href="index.html" id="ir-inicio" title="Volver al inicio: toda Andalucía, sin filtros">Geoportal RPAs AMAYA</a></h1>
       <p>Repositorio de misiones aéreas con dron</p>
     </div>
-    <p class="estado" id="estado" aria-live="polite">Cargando misiones…</p>
-    <button class="boton boton-cabecera-ayuda" id="btn-ayuda" type="button" aria-haspopup="dialog">Ayuda</button>
-    <a class="boton boton-cabecera-nueva" href="nueva-mision.html">Registrar misión</a>
-    <img class="logo logo-idi" src="images/logo_idi_amaya.png" alt="IDi AMAYA" width="45" height="42">
+    <div class="cab-der">
+      <button class="boton boton-cabecera-ayuda" id="btn-ayuda" type="button" aria-haspopup="dialog">Ayuda</button>
+      <a class="boton boton-cabecera-nueva" href="nueva-mision.html">Registrar misión</a>
+      <img class="logo logo-idi" src="images/logo_idi_amaya.png" alt="IDi AMAYA" width="45" height="42">
+    </div>
   </header>
 
   <div class="cuerpo">
@@ -227,6 +231,6 @@
 </dialog>
   <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
   <script src="data/misiones.js?v=61c2675699"></script>
-  <script src="js/visor.js?v=a842ff3f2c"></script>
+  <script src="js/visor.js?v=a87e3079a5"></script>
 </body>
 </html>

@@ -856,6 +856,27 @@
     var e = estado.porId[estado.seleccion];
     if (e && e.f.properties.zona_id) elegirZona(e.f.properties.zona_id, true);
   });
+  // Título de la cabecera: vuelve al inicio (toda Andalucía, sin filtros ni selección).
+  function irAInicio() {
+    estado.zona = null;
+    $('f-recurrentes').checked = false;
+    $('buscar').value = '';
+    ['f-desde', 'f-hasta'].concat(SELECTS).forEach(function (id) { $(id).value = ''; });
+    if (dialogo.open && dialogo.close) dialogo.close();
+    if (ayuda.open && ayuda.close) ayuda.close();
+    if (estado.seleccion) cerrarFicha(false);
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    aplicarFiltros(false);
+    window.scrollTo(0, 0);
+    // Tras cerrar la ficha el mapa cambia de ancho: se encuadra cuando ya tiene su tamaño final.
+    setTimeout(function () { mapa.invalidateSize(); mapa.fitBounds(ANDALUCIA); }, 0);
+  }
+  $('ir-inicio').addEventListener('click', function (ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button === 1) return;  // abrir en pestaña nueva: comportamiento normal
+    ev.preventDefault();
+    irAInicio();
+  });
+
   $('limpiar').addEventListener('click', function () {
     estado.zona = null;
     $('f-recurrentes').checked = false;

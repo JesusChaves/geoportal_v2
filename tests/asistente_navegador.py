@@ -51,6 +51,7 @@ with sync_playwright() as p:
     pag.goto(URL)
     pag.wait_for_timeout(500)
     comprobar(pag.locator("#ir-form").get_attribute("aria-disabled") == "true", "sin polígono, el botón del Form está desactivado")
+    comprobar(pag.get_attribute(".titulo h1 a", "href") == "index.html", "el título del asistente enlaza al inicio del geoportal")
 
     # Dibujar
     caja = pag.locator("#mapa").bounding_box()
