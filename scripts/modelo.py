@@ -63,6 +63,10 @@ COLUMNAS = {
     "EPSG DATUM": "epsg",
     "IMAGEN ORTOMOSAICO": "ortomosaico",
     "IMAGEN ORTOMOSAICO (ENLACE DRIVE)": "ortomosaico",
+    "ENLACE PIX4D": "pix4d",
+    "ENLACE PIX4D CLOUD": "pix4d",
+    "PIX4D": "pix4d",
+    "PIX4D CLOUD": "pix4d",
     "ALTURA MINIMA (M)": "altura_min",
     "ALTURA MAXIMA (M)": "altura_max",
     # Columnas privadas: se leen para no perderlas de vista, nunca se publican.
@@ -80,8 +84,11 @@ PROPIEDADES_PUBLICAS = (
     "operador", "departamento", "tipo_vuelo", "piloto", "dron", "sensor",
     "altura_m", "altura_min_m", "altura_max_m", "altura_nota", "gsd_cm_px",
     "n_imagenes", "centroide", "centroide_origen", "area_ha",
-    "imagen_url", "miniatura_url",
+    "imagen_url", "miniatura_url", "pix4d_url",
 )
+
+# Enlace público de Pix4D Cloud (sin login). Solo se acepta este dominio.
+REGEX_PIX4D = re.compile(r"^https://cloud\.pix4d\.com/[^\s\"'<>]+$")
 
 
 class ErrorFila(ValueError):
@@ -200,6 +207,16 @@ def miniatura_drive(url: str | None) -> str | None:
     compartido como "Cualquier persona con el enlace")."""
     m = re.match(r"https://drive\.google\.com/file/d/([A-Za-z0-9_-]+)/view$", url or "")
     return f"https://drive.google.com/thumbnail?id={m.group(1)}&sz=w480" if m else None
+
+
+def url_pix4d(valor) -> str | None:
+    """Devuelve el enlace de Pix4D Cloud limpio, o None si está vacío o no es de cloud.pix4d.com."""
+    if es_vacio(valor):
+        return None
+    s = str(valor).strip()
+    if s.lower().startswith("http://"):
+        s = "https://" + s[7:]
+    return s if REGEX_PIX4D.match(s) else None
 
 
 def url_drive(valor) -> str | None:
@@ -430,6 +447,10 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
     if not es_vacio(fila.get("ortomosaico")) and url is None:
         avisos.append("IMAGEN ORTOMOSAICO no es un enlace: se deja vacía")
 
+    pix4d = url_pix4d(fila.get("pix4d"))
+    if not es_vacio(fila.get("pix4d")) and pix4d is None:
+        avisos.append("ENLACE PIX4D no es un enlace de https://cloud.pix4d.com: se deja vacío")
+
     marca = marca_iso(fila.get("marca_temporal"))
     props = {
         "id": generar_id(marca, nombre, fecha),
@@ -453,6 +474,7 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
         "area_ha": area_ha,
         "imagen_url": url,
         "miniatura_url": miniatura_drive(url),
+        "pix4d_url": pix4d,
     }
     props = {k: props[k] for k in PROPIEDADES_PUBLICAS}
     return {"type": "Feature", "id": props["id"], "geometry": geom, "properties": props}, avisos

@@ -617,6 +617,10 @@
     drive.hidden = !esUrlSegura(p.imagen_url);
     if (!drive.hidden) drive.href = p.imagen_url;
 
+    var pix4d = $('ficha-pix4d');
+    pix4d.hidden = !(esUrlSegura(p.pix4d_url) && /^https:\/\/cloud\.pix4d\.com\//.test(p.pix4d_url));
+    if (pix4d.hidden) pix4d.removeAttribute('href'); else pix4d.href = p.pix4d_url;
+
     var contacto = (estado.datos.metadata || {}).contacto, sol = $('ficha-solicitar');
     sol.hidden = !contacto;
     if (contacto) {
