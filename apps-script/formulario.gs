@@ -29,6 +29,7 @@
 const REPOSITORIO = 'JesusChaves/geoportal_v2';
 const EVENTO = 'nueva-mision';
 const NO_APLICA = 'No aplica';
+const SIN_ZONA = 'Sin zona (agrupar automáticamente)';
 
 /** Preguntas cuya lista de opciones crece con «Otro». */
 const PREGUNTAS = [
@@ -51,6 +52,8 @@ const PREGUNTAS = [
   { titulo: 'PILOTO' },
   { titulo: 'DRONE' },
   { titulo: 'SENSOR' },
+  // Zona recurrente (M3). Si el piloto no elige ninguna, el geoportal agrupa por solape de polígonos.
+  { titulo: 'ZONA', alFinal: SIN_ZONA },
 ];
 
 /** Ordena las listas y crea el activador «al enviar». */

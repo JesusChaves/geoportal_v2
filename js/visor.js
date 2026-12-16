@@ -16,7 +16,7 @@
   var SIN_DEP = 'Sin departamento';
 
   var $ = function (id) { return document.getElementById(id); };
-  var estado = { datos: null, filtradas: [], seleccion: null, porId: {} };
+  var estado = { datos: null, filtradas: [], seleccion: null, porId: {}, zonas: {}, zona: null };
 
   // ------------------------------------------------------------------ mapa
   var mapa = L.map('mapa', { zoomControl: true, preferCanvas: false }).fitBounds(ANDALUCIA);
@@ -135,6 +135,8 @@
       p._busqueda = normalizar([p.nombre, p.localidad, p.municipio, p.provincia, p.descripcion, p.taxon, p.piloto, p.tipo_vuelo, p.dron].join(' '));
       estado.porId[p.id] = { f: f };
     });
+    indexarZonas();
+    if (estado.zona && !estado.zonas[estado.zona]) estado.zona = null;
     pintarLeyenda();
     rellenarPanelSimb();
     pintarEstado(origen);
@@ -181,8 +183,14 @@
     return !sel.value || valorCampo(p, sel.dataset.campo) === sel.value;
   }
 
+  function pasaZona(p) {
+    if (estado.zona) return p.zona_id === estado.zona;
+    return !$('f-recurrentes').checked || !!p.zona_id;
+  }
+
   function hayFiltros() {
     return !!($('buscar').value.trim() || $('f-desde').value || $('f-hasta').value ||
+      estado.zona || $('f-recurrentes').checked ||
       SELECTS.some(function (id) { return $(id).value; }));
   }
 
@@ -191,7 +199,7 @@
     var limite = hasta == null ? NIVELES.length : NIVELES.indexOf(hasta);
     return estado.datos.features.filter(function (f) {
       var p = f.properties;
-      if (!pasaBusqueda(p)) return false;
+      if (!pasaBusqueda(p) || !pasaZona(p)) return false;
       for (var i = 0; i < limite; i++) if (!pasaNivel(p, NIVELES[i])) return false;
       return true;
     });
@@ -237,6 +245,7 @@
         : (a.properties.fecha < b.properties.fecha ? 1 : -1);
     });
     estado.filtradas = fs;
+    pintarZonas();
     pintarCapas();
     pintarLista();
     $('contador').textContent = fs.length;
@@ -496,6 +505,91 @@
     if (estado.seleccion) pintarFicha(estado.porId[estado.seleccion].f.properties);
   }
 
+  // ------------------------------------------------------ zonas recurrentes
+  // Las zonas las calcula scripts/zonas.py (solape de polígonos o columna ZONA).
+  function indexarZonas() {
+    estado.zonas = {};
+    estado.datos.features.forEach(function (f) {
+      var p = f.properties;
+      if (!p.zona_id) return;
+      var z = estado.zonas[p.zona_id] || (estado.zonas[p.zona_id] = { id: p.zona_id, nombre: p.zona_nombre || 'Zona', vuelos: [] });
+      z.vuelos.push(p);
+    });
+    Object.keys(estado.zonas).forEach(function (k) {
+      estado.zonas[k].vuelos.sort(function (a, b) {
+        return a.fecha === b.fecha ? a.nombre.localeCompare(b.nombre, 'es') : (a.fecha < b.fecha ? -1 : 1);
+      });
+    });
+  }
+
+  function diasEntre(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+
+  /** «un vuelo cada 3,4 meses de media», a partir de las fechas distintas de la zona. */
+  function textoFrecuencia(vuelos) {
+    var fechas = vuelos.map(function (p) { return p.fecha; }).filter(function (f, i, a) { return a.indexOf(f) === i; });
+    if (fechas.length < 2) return 'todos los vuelos el mismo día';
+    var media = diasEntre(fechas[0], fechas[fechas.length - 1]) / (fechas.length - 1);
+    if (media < 60) return 'un vuelo cada ' + numero(media, 0) + ' días de media';
+    if (media < 730) return 'un vuelo cada ' + numero(media / 30.44, 1) + ' meses de media';
+    return 'un vuelo cada ' + numero(media / 365.25, 1) + ' años de media';
+  }
+
+  function mesAnio(iso) { return iso.slice(5, 7) + '/' + iso.slice(0, 4); }
+
+  function zonasOrdenadas() {
+    return Object.keys(estado.zonas).map(function (k) { return estado.zonas[k]; }).sort(function (a, b) {
+      return b.vuelos.length - a.vuelos.length || a.nombre.localeCompare(b.nombre, 'es');
+    });
+  }
+
+  function pintarZonas() {
+    var zs = zonasOrdenadas();
+    $('zonas').hidden = !zs.length;
+    $('f-recurrentes').closest('label').hidden = !zs.length;
+    $('zonas-n').textContent = zs.length;
+    $('zonas-lista').replaceChildren.apply($('zonas-lista'), zs.map(function (z) {
+      var li = el('li'), b = el('button', 'zona');
+      var v = z.vuelos, primera = v[0].fecha, ultima = v[v.length - 1].fecha;
+      b.type = 'button';
+      b.dataset.zona = z.id;
+      b.setAttribute('aria-pressed', String(estado.zona === z.id));
+      b.append(el('span', 'zona-nombre', z.nombre),
+        el('span', 'zona-meta', v.length + ' vuelos · ' + (primera === ultima ? mesAnio(primera) : mesAnio(primera) + ' – ' + mesAnio(ultima))));
+      b.addEventListener('click', function () { elegirZona(estado.zona === z.id ? null : z.id, true); });
+      li.appendChild(b);
+      return li;
+    }));
+  }
+
+  function elegirZona(id, encuadrar) {
+    estado.zona = id;
+    aplicarFiltros(encuadrar);
+  }
+
+  function pintarFichaZona(p) {
+    var z = p.zona_id && estado.zonas[p.zona_id], caja = $('ficha-zona');
+    caja.hidden = !z;
+    if (!z) return;
+    var v = z.vuelos;
+    $('fz-titulo').textContent = 'Zona recurrente · ' + v.length + ' vuelos';
+    $('fz-resumen').textContent = z.nombre + '. Del ' + fechaCorta(v[0].fecha) + ' al ' +
+      fechaCorta(v[v.length - 1].fecha) + ': ' + textoFrecuencia(v) + '.';
+    $('fz-linea').replaceChildren.apply($('fz-linea'), v.map(function (q) {
+      var li = el('li'), b = el('button', 'hito');
+      b.type = 'button';
+      b.title = q.nombre;
+      b.append(el('span', 'hito-fecha', fechaCorta(q.fecha)), el('span', 'hito-nombre', q.nombre));
+      if (q.id === p.id) { b.setAttribute('aria-current', 'true'); li.classList.add('actual'); }
+      b.addEventListener('click', function () {
+        if (!estado.filtradas.some(function (f) { return f.properties.id === q.id; })) elegirZona(z.id, false);
+        seleccionar(q.id, { centrar: true });
+      });
+      li.appendChild(b);
+      return li;
+    }));
+    $('fz-filtrar').hidden = estado.zona === z.id;
+  }
+
   // ------------------------------------------------------- imagen de la misión
   /** Id de Drive de la imagen de la misión, o null. */
   function idDrive(p) {
@@ -648,6 +742,7 @@
     $('ficha-nombre').textContent = p.nombre;
     $('ficha-fecha').textContent = fechaCorta(p.fecha);
     $('ficha-desc').textContent = p.descripcion || '';
+    pintarFichaZona(p);
 
     var fig = $('ficha-figura'), img = $('ficha-img');
     fig.hidden = true;
@@ -697,7 +792,14 @@
   ['f-desde', 'f-hasta'].concat(SELECTS).forEach(function (id) {
     $(id).addEventListener('change', function () { aplicarFiltros(true); });
   });
+  $('f-recurrentes').addEventListener('change', function () { aplicarFiltros(true); });
+  $('fz-filtrar').addEventListener('click', function () {
+    var e = estado.porId[estado.seleccion];
+    if (e && e.f.properties.zona_id) elegirZona(e.f.properties.zona_id, true);
+  });
   $('limpiar').addEventListener('click', function () {
+    estado.zona = null;
+    $('f-recurrentes').checked = false;
     $('buscar').value = '';
     ['f-desde', 'f-hasta'].concat(SELECTS).forEach(function (id) { $(id).value = ''; });
     aplicarFiltros(true);

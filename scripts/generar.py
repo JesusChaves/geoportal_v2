@@ -22,7 +22,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import modelo  # noqa: E402
-import territorio  # noqa: E402
+import territorio
+import zonas  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
 CARPETA = RAIZ / "data"
@@ -117,6 +118,7 @@ def actualizar(valores: list[list], carpeta: Path = CARPETA, forzar: bool = Fals
     """Devuelve {"cambiado": bool, "geojson", "informe"}. Lanza Bloqueo si no debe publicarse."""
     resultado = modelo.procesar(valores)
     anadir_territorio(resultado["features"])
+    zonas.agrupar(resultado["features"])
     publicado = leer_publicado(carpeta)
     comprobar(resultado, publicado, forzar)
     ahora = ahora or datetime.now(modelo.ZONA).replace(microsecond=0).isoformat()

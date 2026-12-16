@@ -63,6 +63,7 @@ COLUMNAS = {
     "EPSG DATUM": "epsg",
     "IMAGEN ORTOMOSAICO": "ortomosaico",
     "IMAGEN ORTOMOSAICO (ENLACE DRIVE)": "ortomosaico",
+    "ZONA": "zona",
     "ENLACE PIX4D": "pix4d",
     "ENLACE PIX4D CLOUD": "pix4d",
     "PIX4D": "pix4d",
@@ -85,6 +86,8 @@ PROPIEDADES_PUBLICAS = (
     "altura_m", "altura_min_m", "altura_max_m", "altura_nota", "gsd_cm_px",
     "n_imagenes", "centroide", "centroide_origen", "area_ha",
     "imagen_url", "miniatura_url", "imagen_grande_url", "pix4d_url",
+    # «zona» es la columna manual ZONA: scripts/zonas.py la sustituye por zona_id, zona_nombre y zona_n.
+    "zona",
 )
 
 # Enlace público de Pix4D Cloud (sin login). Solo se acepta este dominio.
@@ -491,6 +494,7 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
         "miniatura_url": miniatura_drive(url),
         "imagen_grande_url": imagen_drive(url, 1600),
         "pix4d_url": pix4d,
+        "zona": None if normalizar_cabecera(texto(fila.get("zona")) or "").startswith("SIN ZONA") else texto(fila.get("zona")),
     }
     props = {k: props[k] for k in PROPIEDADES_PUBLICAS}
     return {"type": "Feature", "id": props["id"], "geometry": geom, "properties": props}, avisos

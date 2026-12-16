@@ -46,7 +46,11 @@ with sync_playwright() as p:
     ctx.route(re.compile(r"ign\.es"), lambda r: r.fulfill(path=str(tesela)) if tesela.exists() and "IGNBaseOrto" not in r.request.url else r.abort())
     # Datos de prueba: la primera misión lleva enlace de Pix4D Cloud.
     PIX4D = "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101"
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    import zonas as _zonas
     datos_prueba = json.loads(json.dumps(datos))
+    if not any(f["properties"].get("zona_id") for f in datos_prueba["features"]):
+        _zonas.agrupar(datos_prueba["features"])
     datos_prueba["features"][0]["properties"]["pix4d_url"] = PIX4D
     datos_prueba["metadata"]["huella"] = "prueba-pix4d"  # distinta de misiones.js: el visor usa la versión remota
     ctx.route(re.compile(r"data/misiones\.geojson"), lambda r: r.fulfill(status=200, content_type="application/geo+json",
@@ -166,9 +170,48 @@ with sync_playwright() as p:
     comprobar(pag.locator("#leyenda li").count() >= 2, "leyenda con los departamentos")
     pag.click("#limpiar")
     pag.fill("#buscar", "zzzz-nada")
-    pag.wait_for_timeout(300)
+    pag.wait_for_timeout(700)
     comprobar("Ninguna misión" in pag.locator("#lista").inner_text(), "mensaje sin resultados")
     pag.click("#limpiar")
+
+    # Zonas recurrentes
+    zp = {}
+    for f in datos_prueba["features"]:
+        q = f["properties"]
+        if q.get("zona_id"):
+            zp.setdefault(q["zona_id"], []).append(q)
+    comprobar(pag.locator("#zonas-lista .zona").count() == len(zp) > 0, f"sección de zonas recurrentes ({len(zp)})")
+    mayor = max(zp.values(), key=len)
+    pag.locator(f'#zonas-lista .zona[data-zona="{mayor[0]["zona_id"]}"]').click()
+    pag.wait_for_timeout(500)
+    comprobar(pag.locator(".item").count() == len(mayor), f"al pulsar una zona se ven solo sus {len(mayor)} vuelos")
+    comprobar(pag.locator(f'#zonas-lista .zona[data-zona="{mayor[0]["zona_id"]}"]').get_attribute("aria-pressed") == "true", "zona activa marcada")
+    pag.locator(".item").first.click()
+    pag.wait_for_timeout(400)
+    comprobar(pag.locator("#ficha-zona").is_visible() and pag.locator("#fz-linea li").count() == len(mayor),
+              "la ficha muestra la línea de tiempo de la zona")
+    comprobar("de media" in pag.locator("#fz-resumen").inner_text() or "mismo día" in pag.locator("#fz-resumen").inner_text(),
+              "la ficha muestra la frecuencia: " + pag.locator("#fz-resumen").inner_text())
+    pag.screenshot(path=str(SALIDA / "8_zona.png"))
+    otro_vuelo = [q for q in sorted(mayor, key=lambda q: q["fecha"]) if q["id"] != pag.evaluate("location.hash").replace("#m=", "")][0]
+    pag.locator("#fz-linea .hito", has_text=otro_vuelo["fecha"][8:10] + "/" + otro_vuelo["fecha"][5:7]).first.click()
+    pag.wait_for_timeout(400)
+    comprobar(pag.locator("#fz-linea .hito[aria-current=true]").count() == 1, "un hito de la línea de tiempo abre otro vuelo de la zona")
+    pag.keyboard.press("Escape")
+    pag.click("#limpiar")
+    pag.wait_for_timeout(300)
+    pag.check("#f-recurrentes")
+    pag.wait_for_timeout(300)
+    n_rec = sum(len(v) for v in zp.values())
+    comprobar(pag.locator(".item").count() == n_rec, f"filtro «Solo zonas recurrentes»: {n_rec}")
+    sin_zona = next(f["properties"] for f in datos_prueba["features"] if not f["properties"].get("zona_id"))
+    pag.click("#limpiar")
+    pag.wait_for_timeout(300)
+    comprobar(not pag.is_checked("#f-recurrentes") and pag.locator(".item").count() == N, "Quitar filtros desactiva zona y casilla")
+    pag.locator(f'.item[data-id="{sin_zona["id"]}"]').click()
+    pag.wait_for_timeout(300)
+    comprobar(pag.locator("#ficha-zona").is_hidden(), "una misión sin zona no muestra el bloque de zona")
+    pag.keyboard.press("Escape")
 
     # Simbología por departamento
     pag.locator(".simbologia summary").click()
