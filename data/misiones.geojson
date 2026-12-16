@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-16T10:20:59+01:00",
+  "actualizado": "2026-12-16T11:13:26+01:00",
   "n_misiones": 29,
   "crs": "EPSG:4326",
-  "huella": "ccd370e2f5f6fe19b15148a9ae49c3f7fd30478fd093712280939ee4edb29978"
+  "huella": "40b684e2295c6fbcd2ae02b6b074de9514b6bd71fdf48c9c6862bfca967c61df"
  },
  "features": [
   {
@@ -78,7 +78,10 @@
     "imagen_url": "https://drive.google.com/file/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-embalse-cordobilla-garcera-y-cormoranes",
+    "zona_nombre": "Embalse Cordobilla (Garcera y Cormoranes)",
+    "zona_n": 2
    }
   },
   {
@@ -146,7 +149,10 @@
     "imagen_url": null,
     "miniatura_url": null,
     "imagen_grande_url": null,
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-salina-de-industria-espatulas-bdc",
+    "zona_nombre": "Salina de Industria (Espátulas) BdC",
+    "zona_n": 2
    }
   },
   {
@@ -214,7 +220,10 @@
     "imagen_url": "https://drive.google.com/file/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-salina-del-vicario-espatulas-bdc",
+    "zona_nombre": "Salina del Vicario (Espátulas) BdC",
+    "zona_n": 2
    }
   },
   {
@@ -282,7 +291,10 @@
     "imagen_url": "https://drive.google.com/file/d/1xlrcq6ldfMyjZvOBciposMwVNTbM7ErI/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1xlrcq6ldfMyjZvOBciposMwVNTbM7ErI=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1xlrcq6ldfMyjZvOBciposMwVNTbM7ErI=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
+    "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
+    "zona_n": 4
    }
   },
   {
@@ -346,7 +358,10 @@
     "imagen_url": "https://drive.google.com/file/d/1J6uT5Rf2JWgTUaAUjaYbym9aLfFGH0nd/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1J6uT5Rf2JWgTUaAUjaYbym9aLfFGH0nd=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1J6uT5Rf2JWgTUaAUjaYbym9aLfFGH0nd=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
+    "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
+    "zona_n": 4
    }
   },
   {
@@ -410,7 +425,10 @@
     "imagen_url": "https://drive.google.com/file/d/1o6dR9PyeQ65IvWSBL6RYd0G1PPvl6DMv/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1o6dR9PyeQ65IvWSBL6RYd0G1PPvl6DMv=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1o6dR9PyeQ65IvWSBL6RYd0G1PPvl6DMv=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -478,7 +496,10 @@
     "imagen_url": "https://drive.google.com/file/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-isla-senra-flamencos-fdp",
+    "zona_nombre": "Isla Senra (Flamencos) FdP",
+    "zona_n": 2
    }
   },
   {
@@ -550,7 +571,10 @@
     "imagen_url": "https://drive.google.com/file/d/1XdPVdM8-0YAhMKsNS6FEr6TeonHYWjvj/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1XdPVdM8-0YAhMKsNS6FEr6TeonHYWjvj=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1XdPVdM8-0YAhMKsNS6FEr6TeonHYWjvj=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -614,7 +638,10 @@
     "imagen_url": "https://drive.google.com/file/d/1FUsad7BF3Rfl2OdMKywoR9jHIMHNv1MF/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1FUsad7BF3Rfl2OdMKywoR9jHIMHNv1MF=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1FUsad7BF3Rfl2OdMKywoR9jHIMHNv1MF=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
+    "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
+    "zona_n": 4
    }
   },
   {
@@ -682,7 +709,10 @@
     "imagen_url": "https://drive.google.com/file/d/19wWpNWOFtvILGogp7xwyx5EW_TixB1XI/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/19wWpNWOFtvILGogp7xwyx5EW_TixB1XI=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/19wWpNWOFtvILGogp7xwyx5EW_TixB1XI=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-isla-de-la-liebre-espatulas-mdo",
+    "zona_nombre": "Isla de la Liebre (Espátulas) MDO",
+    "zona_n": 2
    }
   },
   {
@@ -762,7 +792,10 @@
     "imagen_url": "https://drive.google.com/file/d/18LqLiV8IfGjFg3L1okpRgux-cGHfL-iW/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/18LqLiV8IfGjFg3L1okpRgux-cGHfL-iW=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/18LqLiV8IfGjFg3L1okpRgux-cGHfL-iW=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-embalse-cordobilla-garcera-y-cormoranes",
+    "zona_nombre": "Embalse Cordobilla (Garcera y Cormoranes)",
+    "zona_n": 2
    }
   },
   {
@@ -830,7 +863,10 @@
     "imagen_url": null,
     "miniatura_url": null,
     "imagen_grande_url": null,
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -898,7 +934,10 @@
     "imagen_url": null,
     "miniatura_url": null,
     "imagen_grande_url": null,
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -962,7 +1001,10 @@
     "imagen_url": null,
     "miniatura_url": null,
     "imagen_grande_url": null,
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -1026,7 +1068,10 @@
     "imagen_url": null,
     "miniatura_url": null,
     "imagen_grande_url": null,
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -1090,7 +1135,10 @@
     "imagen_url": null,
     "miniatura_url": null,
     "imagen_grande_url": null,
-    "pix4d_url": "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101"
+    "pix4d_url": "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101",
+    "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
+    "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
+    "zona_n": 4
    }
   },
   {
@@ -1170,7 +1218,10 @@
     "imagen_url": null,
     "miniatura_url": null,
     "imagen_grande_url": null,
-    "pix4d_url": "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101"
+    "pix4d_url": "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101",
+    "zona_id": "z-isla-de-la-liebre-espatulas-mdo",
+    "zona_nombre": "Isla de la Liebre (Espátulas) MDO",
+    "zona_n": 2
    }
   },
   {
@@ -1234,7 +1285,10 @@
     "imagen_url": null,
     "miniatura_url": null,
     "imagen_grande_url": null,
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-don-melendo-garcera",
+    "zona_nombre": "Don Melendo (Garcera)",
+    "zona_n": 2
    }
   },
   {
@@ -1298,7 +1352,10 @@
     "imagen_url": null,
     "miniatura_url": null,
     "imagen_grande_url": null,
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-don-melendo-garcera",
+    "zona_nombre": "Don Melendo (Garcera)",
+    "zona_n": 2
    }
   },
   {
@@ -1362,7 +1419,10 @@
     "imagen_url": "https://drive.google.com/file/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-isla-senra-flamencos-fdp",
+    "zona_nombre": "Isla Senra (Flamencos) FdP",
+    "zona_n": 2
    }
   },
   {
@@ -1430,7 +1490,10 @@
     "imagen_url": null,
     "miniatura_url": null,
     "imagen_grande_url": null,
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-salina-de-industria-espatulas-bdc",
+    "zona_nombre": "Salina de Industria (Espátulas) BdC",
+    "zona_n": 2
    }
   },
   {
@@ -1518,7 +1581,10 @@
     "imagen_url": "https://drive.google.com/file/d/1hI5CXetASxf3hKnuH-eBmnHET-iqSjjZ/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1hI5CXetASxf3hKnuH-eBmnHET-iqSjjZ=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1hI5CXetASxf3hKnuH-eBmnHET-iqSjjZ=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -1582,7 +1648,10 @@
     "imagen_url": "https://drive.google.com/file/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/19qG2slGYJPiT2aUXG_DuWRCy4J1eOoto=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": "z-salina-del-vicario-espatulas-bdc",
+    "zona_nombre": "Salina del Vicario (Espátulas) BdC",
+    "zona_n": 2
    }
   },
   {
@@ -1650,7 +1719,10 @@
     "imagen_url": "https://drive.google.com/file/d/1nCBoTJIYqyxXaOutXWtIwNFoPhOjNriR/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1nCBoTJIYqyxXaOutXWtIwNFoPhOjNriR=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1nCBoTJIYqyxXaOutXWtIwNFoPhOjNriR=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -1730,7 +1802,10 @@
     "imagen_url": "https://drive.google.com/file/d/1XAJr5VfikuY00_SezTtRlfqN1lr3kVho/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1XAJr5VfikuY00_SezTtRlfqN1lr3kVho=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1XAJr5VfikuY00_SezTtRlfqN1lr3kVho=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -1769,7 +1844,7 @@
    },
    "properties": {
     "id": "m20250610T115037",
-    "nombre": "20250526_Jardin_Dinas_Odiel",
+    "nombre": "20250526_Jardin_Dunas_Odiel",
     "fecha": "2025-05-26",
     "registrado": "2025-06-10T11:50:37+02:00",
     "localidad": "Jardin botánico Dunas del Odiel",
@@ -1798,7 +1873,10 @@
     "imagen_url": "https://drive.google.com/file/d/1BiOhHXexoCAnFISyj0hVXgtflRkTV8v_/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1BiOhHXexoCAnFISyj0hVXgtflRkTV8v_=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1BiOhHXexoCAnFISyj0hVXgtflRkTV8v_=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -1870,7 +1948,10 @@
     "imagen_url": "https://drive.google.com/file/d/1bejAIHjqHoy-vGin_cCUv2OBe9I67NZi/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1bejAIHjqHoy-vGin_cCUv2OBe9I67NZi=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1bejAIHjqHoy-vGin_cCUv2OBe9I67NZi=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -1954,7 +2035,10 @@
     "imagen_url": "https://drive.google.com/file/d/19zJ5WZppuFKSZIAJk6mdbtQCM2LdyUgY/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/19zJ5WZppuFKSZIAJk6mdbtQCM2LdyUgY=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/19zJ5WZppuFKSZIAJk6mdbtQCM2LdyUgY=w1600",
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -2038,7 +2122,10 @@
     "imagen_url": null,
     "miniatura_url": null,
     "imagen_grande_url": null,
-    "pix4d_url": null
+    "pix4d_url": null,
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   }
  ]

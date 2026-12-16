@@ -8,7 +8,7 @@ Repositorio de misiones aéreas con dron del operador **AMAYA** (departamento ID
 
 | Misiones | Superficie volada (suma) | Periodo | Última actualización |
 |---:|---:|---|---|
-| **29** | 6.181,7 ha | 01/02/2024 – 20/10/2026 | 16/12/2026 10:20 |
+| **29** | 6.181,7 ha | 01/02/2024 – 20/10/2026 | 16/12/2026 11:13 |
 
 ## Cómo funciona
 
@@ -36,7 +36,7 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 | 20/10/2026 | [20261020_IR_Navas_B05](https://jesuschaves.github.io/geoportal_v2/#m=m20261215T103926) | Las Navas Berrocal |
 | 02/06/2025 | [20250602_Laguna_Ruiz_Sanchez_PHOROS](https://jesuschaves.github.io/geoportal_v2/#m=m20250610T112347) | Laguna de Ruiz Sánchez (TM Ecija) |
 | 27/05/2025 | [20250527_Montes_Dunas_Odiel_Garcera](https://jesuschaves.github.io/geoportal_v2/#m=m20250610T113329) | Montes Dunas del Odiel (TM Palos de la Frontera. Huelva) |
-| 26/05/2025 | [20250526_Jardin_Dinas_Odiel](https://jesuschaves.github.io/geoportal_v2/#m=m20250610T115037) | Jardin botánico Dunas del Odiel |
+| 26/05/2025 | [20250526_Jardin_Dunas_Odiel](https://jesuschaves.github.io/geoportal_v2/#m=m20250610T115037) | Jardin botánico Dunas del Odiel |
 | 26/05/2025 | [20250526_HU_Tomamuestras](https://jesuschaves.github.io/geoportal_v2/#m=m20250529T095332) | Huelva |
 
 ### Por departamento
