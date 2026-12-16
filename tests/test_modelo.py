@@ -65,7 +65,8 @@ def test_fila_correcta_produce_feature_limpia():
     assert p["dron"] == "DJI Mavic 3 Enterprise"
     assert p["altura_m"] == 80 and p["gsd_cm_px"] == 2.15 and p["n_imagenes"] == 88
     assert p["imagen_url"] == "https://drive.google.com/file/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum/view"
-    assert p["miniatura_url"] == "https://drive.google.com/thumbnail?id=13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum&sz=w480"
+    assert p["miniatura_url"] == "https://lh3.googleusercontent.com/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum=w480"
+    assert p["imagen_grande_url"] == "https://lh3.googleusercontent.com/d/13Uwxi_C39DQwQ4psdlZ4vqn9Ob3GDEum=w1600"
     assert f["geometry"]["type"] == "Polygon"
     assert p["centroide"] == [-4.718731, 37.357742] and p["centroide_origen"] == "hoja"
     assert list(p) == list(modelo.PROPIEDADES_PUBLICAS)
@@ -233,7 +234,7 @@ def test_falta_columna_obligatoria():
 
 
 def test_misma_miniatura_en_varias_misiones_es_valido():
-    url = "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view?usp=drive_link"
+    url = "https://drive.google.com/file/d/1k8KD1uBii_-JQxu0EQWIEiTsNOd9LKo5/view?usp=drive_link"
     filas = [fila(**{"Marca temporal": f"1/1/2025 0:00:0{i}", "IMAGEN ORTOMOSAICO": url,
                      "NOMBRE DE LA MISION": f"20240201_M{i}"}) for i in range(3)]
     r = procesar(*filas)
@@ -320,3 +321,11 @@ def test_enlace_pix4d_no_valido_avisa_y_no_publica(valor):
 
 def test_sin_columna_pix4d_sigue_funcionando():
     assert procesar(fila())["features"][0]["properties"]["pix4d_url"] is None
+
+
+def test_imagen_de_relleno_no_disponible_equivale_a_sin_imagen():
+    url = "https://drive.google.com/file/d/1Q-f6rUz2pnWMWo9gvt3uVDWaahokIfEE/view?usp=drive_link"
+    r = procesar(fila(**{"IMAGEN ORTOMOSAICO": url}))
+    p = r["features"][0]["properties"]
+    assert r["avisos"] == []
+    assert p["imagen_url"] is None and p["miniatura_url"] is None and p["imagen_grande_url"] is None
