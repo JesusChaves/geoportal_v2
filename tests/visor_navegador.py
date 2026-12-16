@@ -295,6 +295,31 @@ with sync_playwright() as p:
     comprobar("Enlace copiado" in pag.inner_text("#ficha-aviso"), "aviso de enlace copiado")
     pag.keyboard.press("Escape")
 
+    # Título = inicio
+    pag.select_option("#f-dep", "IDi")
+    pag.fill("#buscar", "huelva")
+    pag.wait_for_timeout(600)
+    pag.locator(".item").first.click()
+    pag.wait_for_timeout(700)
+    zoom_mision = pag.evaluate("getComputedStyle(document.querySelector('.leaflet-proxy')).transform")
+    pag.click("#ir-inicio")
+    pag.wait_for_timeout(900)
+    comprobar(pag.locator(".item").count() == N and pag.input_value("#f-dep") == "" and pag.input_value("#buscar") == "",
+              "el título vuelve al inicio: sin filtros ni búsqueda")
+    comprobar(pag.locator("#ficha").is_hidden() and pag.evaluate("location.hash") == "", "el título cierra la ficha y limpia el enlace")
+    zoom_inicio = pag.evaluate("getComputedStyle(document.querySelector('.leaflet-proxy')).transform")
+    pag.click("#ir-inicio")
+    pag.wait_for_timeout(900)
+    def matriz(m):
+        return [float(x) for x in re.findall(r"-?[\d.e+]+", m)]
+    m1, m2 = matriz(zoom_inicio), matriz(pag.evaluate("getComputedStyle(document.querySelector('.leaflet-proxy')).transform"))
+    comprobar(zoom_inicio != zoom_mision and m1[0] == m2[0] and all(abs(a - b) < 2 for a, b in zip(m1, m2)),
+              "el título recentra el mapa en Andalucía (siempre la misma vista)")
+    caja_t = pag.locator(".titulo h1").bounding_box()
+    centro = caja_t["x"] + caja_t["width"] / 2
+    comprobar(abs(centro - 720) < 30 and caja_t["height"] >= 26, f"título centrado y más grande (centro {centro:.0f}px)")
+    pag.screenshot(path=str(SALIDA / "10_cabecera.png"), clip={"x": 0, "y": 0, "width": 1440, "height": 80})
+
     # Ayuda
     pag.click("#btn-ayuda")
     pag.wait_for_timeout(300)

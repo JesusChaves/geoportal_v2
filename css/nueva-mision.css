@@ -1,6 +1,6 @@
 /* Geoportal RPAS AMAYA · Asistente «Nueva misión» (usa las variables de visor.css). */
 body.pagina-asistente { grid-template-rows: var(--alto-cabecera) 1fr; }
-.boton-cabecera { margin-left: auto; white-space: nowrap; }
+.boton-cabecera { white-space: nowrap; }
 
 .cuerpo-asistente { display: grid; grid-template-columns: 400px 1fr; min-height: 0; }
 .asistente { overflow-y: auto; min-height: 0; padding: 16px; display: grid; gap: 18px; align-content: start; border-right: 1px solid var(--regla); }
