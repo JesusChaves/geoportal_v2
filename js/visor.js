@@ -757,7 +757,7 @@
     filaDato(dl, 'Tipo de vuelo', p.tipo_vuelo);
     filaDato(dl, 'Piloto', p.piloto);
     filaDato(dl, 'Operador', p.operador);
-    filaDato(dl, 'Dron', p.dron);
+    filaDato(dl, 'Aeronave', p.dron);
     filaDato(dl, 'Sensor', p.sensor);
     filaDato(dl, 'Altura de vuelo', textoAltura(p));
     filaDato(dl, 'GSD', p.gsd_cm_px != null ? numero(p.gsd_cm_px) + ' cm/px' : null, true);
