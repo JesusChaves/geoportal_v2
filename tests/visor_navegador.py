@@ -270,6 +270,44 @@ with sync_playwright() as p:
     comprobar(n_idi_c == 0, "simbología: al volver al híbrido se recupera el estilo «imagen»")
     pag.evaluate("localStorage.clear()")
 
+    # Secciones plegables y orden
+    orden = pag.eval_on_selector_all("#explorador-contenido > details.seccion", "ds => ds.map(d => d.id)")
+    comprobar(orden == ["sec-filtros", "sec-leyenda", "zonas"], f"orden de secciones: Filtros → Leyenda → Zonas ({orden})")
+    pag.click("#sec-filtros > summary")
+    pag.wait_for_timeout(200)
+    comprobar(not pag.locator("#f-dep").is_visible(), "la sección Filtros se pliega")
+    pag.reload()
+    pag.wait_for_function("document.querySelectorAll('.item').length > 0")
+    comprobar(not pag.evaluate("document.getElementById('sec-filtros').open"), "el panel recuerda la sección plegada")
+    pag.click("#sec-filtros > summary")
+    pag.wait_for_timeout(200)
+    comprobar(pag.locator("#f-dep").is_visible() and pag.locator("#buscar").is_visible(), "se despliega otra vez; Buscar siempre visible")
+
+    # Compartir
+    ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin="http://127.0.0.1:8765")
+    pag.locator(".item").first.click()
+    pag.wait_for_timeout(400)
+    pag.click("#ficha-compartir")
+    pag.wait_for_timeout(300)
+    copiado = pag.evaluate("navigator.clipboard.readText()")
+    idsel = pag.evaluate("location.hash").replace("#m=", "")
+    comprobar(copiado.endswith("#m=" + idsel) and copiado.startswith("http"), f"«Copiar enlace» copia la URL de la ficha ({copiado})")
+    comprobar("Enlace copiado" in pag.inner_text("#ficha-aviso"), "aviso de enlace copiado")
+    pag.keyboard.press("Escape")
+
+    # Ayuda
+    pag.click("#btn-ayuda")
+    pag.wait_for_timeout(300)
+    comprobar(pag.evaluate("document.getElementById('ayuda').open"), "el botón Ayuda abre la ventana")
+    enlaces = pag.eval_on_selector_all(".ay-manuales a", "as => as.map(a => a.getAttribute('href'))")
+    comprobar(len(enlaces) == 2 and all((RAIZ / e).exists() for e in enlaces), f"enlaces a los 2 manuales públicos ({enlaces})")
+    comprobar(not (RAIZ / "docs/Manual_administrador_Geoportal_RPAS_AMAYA.pdf").exists() and "administrador" not in pag.content().lower(),
+              "el manual del administrador no se publica")
+    pag.screenshot(path=str(SALIDA / "9_ayuda.png"))
+    pag.keyboard.press("Escape")
+    pag.wait_for_timeout(300)
+    comprobar(not pag.evaluate("document.getElementById('ayuda').open"), "Esc cierra la ayuda")
+
     # Privacidad: ningún correo salvo el de contacto en el DOM
     html = pag.content()
     correos = set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", html))
@@ -293,9 +331,13 @@ with sync_playwright() as p:
     pag.wait_for_function("document.querySelectorAll('.item').length > 0")
     pag.wait_for_timeout(400)
     pag.screenshot(path=str(SALIDA / "3_movil.png"))
-    pag.click("#btn-explorador")
-    pag.wait_for_timeout(200)
-    pag.screenshot(path=str(SALIDA / "4_movil_filtros.png"))
+    comprobar(pag.locator("a.boton-cabecera-nueva").is_visible() and pag.locator("#btn-ayuda").is_visible(),
+              "móvil: botones «Registrar misión» y «Ayuda» visibles")
+    alto_mapa = pag.locator(".mapa-zona").bounding_box()["height"]
+    comprobar(alto_mapa <= 0.5 * 844, f"móvil: el mapa no ocupa más de media pantalla ({alto_mapa:.0f}px)")
+    comprobar(pag.locator("#buscar").is_visible() or pag.evaluate("document.documentElement.scrollHeight > innerHeight"),
+              "móvil: el panel queda debajo del mapa y se llega desplazando")
+    pag.screenshot(path=str(SALIDA / "4_movil_filtros.png"), full_page=True)
     pag.locator(".item").nth(2).click()
     pag.wait_for_timeout(600)
     comprobar(not pag.locator("#ficha").is_hidden(), "móvil: ficha abierta")
