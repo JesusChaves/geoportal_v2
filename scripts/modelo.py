@@ -78,6 +78,9 @@ COLUMNAS = {
 
 OBLIGATORIAS = ("nombre", "fecha", "wkt")
 
+# El operador UAS es siempre AMAYA: la pregunta se quitó del Form (decisión de Jesús, 16-dic-2026).
+OPERADOR_POR_DEFECTO = "AMAYA"
+
 # Dirección única para solicitar los entregables de cualquier vuelo (decisión de Jesús, 15-dic-2026).
 CONTACTO_ENTREGABLES = "jesus.chaves.posadillo@juntadeandalucia.es"
 
@@ -479,7 +482,7 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
         "localidad": texto(fila.get("localidad")),
         "descripcion": texto(fila.get("descripcion")),
         "taxon": texto(fila.get("taxon")),
-        "operador": texto(fila.get("operador")),
+        "operador": texto(fila.get("operador")) or OPERADOR_POR_DEFECTO,
         "departamento": texto(fila.get("departamento")),
         "tipo_vuelo": texto(fila.get("tipo_vuelo")),
         "piloto": texto(fila.get("piloto")),

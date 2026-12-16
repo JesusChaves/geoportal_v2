@@ -343,3 +343,15 @@ def test_columna_aeronave_o_drone(cabecera):
     cab = [cabecera if c == "DRONE" else c for c in CABECERA]
     r = modelo.procesar([cab, fila()])
     assert r["features"][0]["properties"]["dron"] == "DJI Mavic 3 Enterprise"
+
+
+@pytest.mark.parametrize("valor", ["", "-", None])
+def test_operador_vacio_es_amaya(valor):
+    r = procesar(fila(**{"OPERADOR UAS": valor}))
+    assert r["features"][0]["properties"]["operador"] == "AMAYA"
+
+
+def test_sin_columna_operador_es_amaya():
+    cab = [c for c in CABECERA if c != "OPERADOR UAS"]
+    f = [v for c, v in zip(CABECERA, fila()) if c != "OPERADOR UAS"]
+    assert modelo.procesar([cab, f])["features"][0]["properties"]["operador"] == "AMAYA"
