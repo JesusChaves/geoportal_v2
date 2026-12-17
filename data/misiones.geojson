@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-17T09:35:45+01:00",
-  "n_misiones": 35,
+  "actualizado": "2026-12-17T09:40:57+01:00",
+  "n_misiones": 36,
   "crs": "EPSG:4326",
-  "huella": "f0765b2ac5bfdd6a7e98684629fce5e7ff393f532bd780d1ee6420a4b1b2b6f5"
+  "huella": "4d7c36be6f81763b9a63b246044463bec81a2ee4e24daa435f4439e027e43559"
  },
  "features": [
   {
@@ -160,7 +160,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1608020/files/outputs?shareToken=b65c6e2c-6499-406b-b4b7-1ba11680cf39",
     "zona_id": "z-isla-de-saltes-zostera-noltii",
     "zona_nombre": "Isla de Saltés (Zostera noltii)",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -227,7 +227,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1608021/files/outputs?shareToken=33ca35d1-1c2d-48f3-9850-53cf7b0ed649",
     "zona_id": "z-isla-de-saltes-zostera-noltii",
     "zona_nombre": "Isla de Saltés (Zostera noltii)",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -298,7 +298,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1608023/files/outputs?shareToken=a7b78309-16c8-4946-a113-b162744e1735",
     "zona_id": "z-isla-de-saltes-zostera-noltii",
     "zona_nombre": "Isla de Saltés (Zostera noltii)",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -377,7 +377,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1608018/map?shareToken=a77230db-ec38-4443-bb54-8303475c8d91",
     "zona_id": "z-isla-de-saltes-zostera-noltii",
     "zona_nombre": "Isla de Saltés (Zostera noltii)",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -464,7 +464,78 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1620484/files/outputs?shareToken=aa81480e-1e13-4411-87e4-fc942292f25c",
     "zona_id": "z-isla-de-saltes-zostera-noltii",
     "zona_nombre": "Isla de Saltés (Zostera noltii)",
-    "zona_n": 5
+    "zona_n": 6
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261217T094036",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.965676,
+       37.215683
+      ],
+      [
+       -6.966599,
+       37.21394
+      ],
+      [
+       -6.971747,
+       37.216383
+      ],
+      [
+       -6.970631,
+       37.218177
+      ],
+      [
+       -6.967285,
+       37.217257
+      ],
+      [
+       -6.965676,
+       37.215683
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261217T094036",
+    "nombre": "Zostera_Saltes_NW_20230830",
+    "fecha": "2023-08-30",
+    "registrado": "2026-12-17T09:40:36+01:00",
+    "localidad": "Isla Saltes. Marismas del Odiel (Huelva)",
+    "municipio": "Huelva",
+    "provincia": "Huelva",
+    "descripcion": "Vuelo fotogramétrico para obtener la distribución del alga Zostera noltii en la zona intermareal. Los vuelos se hacen en bajamar y a primera hora para evitar los reflejos en los limos. Se trata de unos vuelos de apoyo al equipo de Medio Marino de AMAYA. Esta misión corresponde a la zona Saltés Noroeste (NW)",
+    "taxon": "Zostera noltii (Alga intermareal)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Miguel Angel Navarro",
+    "dron": "DJI Phantom 4 RTK",
+    "sensor": "RGB",
+    "altura_m": 40.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 1.59,
+    "n_imagenes": 135,
+    "centroide": [
+     -6.968575,
+     37.216195
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 13.08,
+    "imagen_url": "https://drive.google.com/file/d/1n-juRjNJanzvhow_rtIQHN1HHXdXJidx/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1n-juRjNJanzvhow_rtIQHN1HHXdXJidx=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1n-juRjNJanzvhow_rtIQHN1HHXdXJidx=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1620486/map?shareToken=7e7ad54e-1152-4646-9722-fbc4481ef77c",
+    "zona_id": "z-isla-de-saltes-zostera-noltii",
+    "zona_nombre": "Isla de Saltés (Zostera noltii)",
+    "zona_n": 6
    }
   },
   {
