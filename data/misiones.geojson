@@ -3,12 +3,91 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-16T11:13:26+01:00",
-  "n_misiones": 29,
+  "actualizado": "2026-12-17T08:23:34+01:00",
+  "n_misiones": 30,
   "crs": "EPSG:4326",
-  "huella": "40b684e2295c6fbcd2ae02b6b074de9514b6bd71fdf48c9c6862bfca967c61df"
+  "huella": "296d01dd20c24ca6dfba8ca164c953cbc53499ca1d2a0e9664f4cf718736a319"
  },
  "features": [
+  {
+   "type": "Feature",
+   "id": "m20261217T082254",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.895144,
+       37.177261
+      ],
+      [
+       -6.899564,
+       37.173312
+      ],
+      [
+       -6.893449,
+       37.169773
+      ],
+      [
+       -6.890359,
+       37.16967
+      ],
+      [
+       -6.887569,
+       37.171824
+      ],
+      [
+       -6.886754,
+       37.173432
+      ],
+      [
+       -6.89184,
+       37.174509
+      ],
+      [
+       -6.895144,
+       37.177261
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261217T082254",
+    "nombre": "20220927_Laguna_Primera_Palos",
+    "fecha": "2022-09-27",
+    "registrado": "2026-12-17T08:22:54+01:00",
+    "localidad": "Laguna Primera de Palos (Huelva)",
+    "municipio": "Palos de la Frontera",
+    "provincia": "Huelva",
+    "descripcion": "Vuelo de la laguna tras su vaciado para su dragado. El vuelo permite obtener una batimetría del vaso lagunar.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 2 Enterprise dual",
+    "sensor": "RGB",
+    "altura_m": 80.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.67,
+    "n_imagenes": 285,
+    "centroide": [
+     -6.893243,
+     37.172956
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 49.24,
+    "imagen_url": "https://drive.google.com/file/d/1eHUaax4XsfnnLD2Xkx5g1aNd2Hc4wctw/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1eHUaax4XsfnnLD2Xkx5g1aNd2Hc4wctw=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1eHUaax4XsfnnLD2Xkx5g1aNd2Hc4wctw=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1296635/files/outputs?shareToken=ca3833f8-07db-4f90-87e4-6df26104294a",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
   {
    "type": "Feature",
    "id": "m20250319T200632",
