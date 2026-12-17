@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-17T08:23:34+01:00",
-  "n_misiones": 30,
+  "actualizado": "2026-12-17T08:34:31+01:00",
+  "n_misiones": 31,
   "crs": "EPSG:4326",
-  "huella": "296d01dd20c24ca6dfba8ca164c953cbc53499ca1d2a0e9664f4cf718736a319"
+  "huella": "572a6b742f97373f96df4773939ba0acabc8c30eb610fe2f7c9e29f694a91061"
  },
  "features": [
   {
@@ -83,6 +83,85 @@
     "miniatura_url": "https://lh3.googleusercontent.com/d/1eHUaax4XsfnnLD2Xkx5g1aNd2Hc4wctw=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1eHUaax4XsfnnLD2Xkx5g1aNd2Hc4wctw=w1600",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1296635/files/outputs?shareToken=ca3833f8-07db-4f90-87e4-6df26104294a",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261217T083358",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.948466,
+       37.20844
+      ],
+      [
+       -6.950419,
+       37.206919
+      ],
+      [
+       -6.94557,
+       37.202458
+      ],
+      [
+       -6.942565,
+       37.193536
+      ],
+      [
+       -6.940377,
+       37.194066
+      ],
+      [
+       -6.942437,
+       37.201689
+      ],
+      [
+       -6.945055,
+       37.205141
+      ],
+      [
+       -6.948466,
+       37.20844
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261217T083358",
+    "nombre": "Zostera_SaltesNE_20230718",
+    "fecha": "2023-07-18",
+    "registrado": "2026-12-17T08:33:58+01:00",
+    "localidad": "Isla Saltes. Marismas del Odiel (Huelva)",
+    "municipio": "Huelva",
+    "provincia": "Huelva",
+    "descripcion": "Vuelo fotogramétrico para obtener la distribución del alga Zostera noltii en la zona intermareal. Los vuelos se hacen en bajamar y a primera hora para evitar los reflejos en los limos. Se trata de unos vuelos de apoyo al equipo de Medio Marino de AMAYA. Esta misión corresponde a la zona Saltés NE",
+    "taxon": "Zostera noltii (Alga intermareal)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 2 Enterprise dual",
+    "sensor": "RGB",
+    "altura_m": 40.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 1.53,
+    "n_imagenes": 1217,
+    "centroide": [
+     -6.944557,
+     37.201232
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 38.8,
+    "imagen_url": "https://drive.google.com/file/d/1GYslEzWDwds7YkYTXRH0ZM_OWRfZfcwI/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1GYslEzWDwds7YkYTXRH0ZM_OWRfZfcwI=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1GYslEzWDwds7YkYTXRH0ZM_OWRfZfcwI=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1608018/map?shareToken=a77230db-ec38-4443-bb54-8303475c8d91",
     "zona_id": null,
     "zona_nombre": null,
     "zona_n": null
