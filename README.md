@@ -8,7 +8,7 @@ Repositorio de misiones aéreas con dron del operador **AMAYA** (departamento ID
 
 | Misiones | Superficie volada (suma) | Periodo | Última actualización |
 |---:|---:|---|---|
-| **32** | 6.294,7 ha | 27/09/2022 – 20/10/2026 | 17/12/2026 08:39 |
+| **33** | 6.314,8 ha | 27/09/2022 – 20/10/2026 | 17/12/2026 08:45 |
 
 ## Cómo funciona
 
@@ -43,7 +43,7 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 
 | Departamento | Misiones |
 |---|---:|
-| IDi | 31 |
+| IDi | 32 |
 | UGC | 1 |
 
 ### Por tipo de vuelo
@@ -51,8 +51,8 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 | Tipo de vuelo | Misiones |
 |---|---:|
 | Fotogrametria e inspeccion | 17 |
+| Fotogrametria | 6 |
 | Inspeccion | 6 |
-| Fotogrametria | 5 |
 | Audiovisual | 1 |
 | Demostrativo | 1 |
 | Fotogrametria y audiovisual | 1 |
@@ -65,7 +65,7 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 | 2026 | 1 |
 | 2025 | 21 |
 | 2024 | 7 |
-| 2023 | 2 |
+| 2023 | 3 |
 | 2022 | 1 |
 
 ## El visor
