@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-17T09:49:23+01:00",
-  "n_misiones": 37,
+  "actualizado": "2026-12-17T09:53:24+01:00",
+  "n_misiones": 38,
   "crs": "EPSG:4326",
-  "huella": "1485e5575a908d095dfe284b3e36eae6b2716ed75415a59ef40e72bd6d12490a"
+  "huella": "40265049ad89f6d1d678e19bc572beb7d25433340b2ee591d6fb0feeb60a0791"
  },
  "features": [
   {
@@ -382,6 +382,77 @@
   },
   {
    "type": "Feature",
+   "id": "m20261217T095305",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.959285,
+       37.223626
+      ],
+      [
+       -6.962503,
+       37.223421
+      ],
+      [
+       -6.965205,
+       37.244121
+      ],
+      [
+       -6.962074,
+       37.245146
+      ],
+      [
+       -6.960143,
+       37.234011
+      ],
+      [
+       -6.959285,
+       37.223626
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261217T095305",
+    "nombre": "Zostera_Bacuta_N_20230830",
+    "fecha": "2023-08-30",
+    "registrado": "2026-12-17T09:53:05+01:00",
+    "localidad": "Isla de Bacuta (Marismas del Odiel)",
+    "municipio": "Huelva",
+    "provincia": "Huelva",
+    "descripcion": "Vuelo fotogramétrico para obtener la distribución del alga Zostera noltii en la zona intermareal. Los vuelos se hacen en bajamar y a primera hora para evitar los reflejos en los limos. Se trata de unos vuelos de apoyo al equipo de Medio Marino de AMAYA. Esta misión corresponde a la zona de Isla de Bacuta Norte",
+    "taxon": "Zostera noltii (Alga intermareal)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 2 Enterprise dual",
+    "sensor": "RGB",
+    "altura_m": 40.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 1.66,
+    "n_imagenes": 864,
+    "centroide": [
+     -6.962133,
+     37.234104
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 72.48,
+    "imagen_url": "https://drive.google.com/file/d/1_tT0n3GRUemOBTfFXJ8FHkrQBiAEa_nV/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1_tT0n3GRUemOBTfFXJ8FHkrQBiAEa_nV=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1_tT0n3GRUemOBTfFXJ8FHkrQBiAEa_nV=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1620489/files/outputs?shareToken=ae0611d3-afcb-4211-9b2c-3c1208d3adc4",
+    "zona_id": "z-isla-de-bacuta-zostera-noltii",
+    "zona_nombre": "Isla de Bacuta (Zostera noltii)",
+    "zona_n": 2
+   }
+  },
+  {
+   "type": "Feature",
    "id": "m20261217T094842",
    "geometry": {
     "type": "Polygon",
@@ -482,9 +553,9 @@
     "miniatura_url": "https://lh3.googleusercontent.com/d/1r0Ynwbn1dOe-upYiPEUYHPHp_nCr6vCd=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1r0Ynwbn1dOe-upYiPEUYHPHp_nCr6vCd=w1600",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1620487/files/outputs?shareToken=64aed401-d7b3-4f13-b6b5-a2085c1b588e",
-    "zona_id": null,
-    "zona_nombre": null,
-    "zona_n": null
+    "zona_id": "z-isla-de-bacuta-zostera-noltii",
+    "zona_nombre": "Isla de Bacuta (Zostera noltii)",
+    "zona_n": 2
    }
   },
   {
