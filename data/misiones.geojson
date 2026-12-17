@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-17T08:45:29+01:00",
-  "n_misiones": 33,
+  "actualizado": "2026-12-17T09:31:40+01:00",
+  "n_misiones": 34,
   "crs": "EPSG:4326",
-  "huella": "cdfddb359548005a1548a3299357dd76231dea69c820789afca9575979f5e391"
+  "huella": "d974f08b835d8d5c1ab2c647ad41bce88ef322dd0e5548c0abe3a8307a4fc53a"
  },
  "features": [
   {
@@ -160,7 +160,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1608020/files/outputs?shareToken=b65c6e2c-6499-406b-b4b7-1ba11680cf39",
     "zona_id": "z-isla-de-saltes-zostera-noltii",
     "zona_nombre": "Isla de Saltés (Zostera noltii)",
-    "zona_n": 3
+    "zona_n": 4
    }
   },
   {
@@ -227,7 +227,78 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1608021/files/outputs?shareToken=33ca35d1-1c2d-48f3-9850-53cf7b0ed649",
     "zona_id": "z-isla-de-saltes-zostera-noltii",
     "zona_nombre": "Isla de Saltés (Zostera noltii)",
-    "zona_n": 3
+    "zona_n": 4
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261217T093109",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.965164,
+       37.216282
+      ],
+      [
+       -6.966665,
+       37.213891
+      ],
+      [
+       -6.950336,
+       37.207465
+      ],
+      [
+       -6.949242,
+       37.208713
+      ],
+      [
+       -6.953189,
+       37.212916
+      ],
+      [
+       -6.965164,
+       37.216282
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261217T093109",
+    "nombre": "Zostera_SaltesNCentro_20230718",
+    "fecha": "2023-07-18",
+    "registrado": "2026-12-17T09:31:09+01:00",
+    "localidad": "Isla Saltes. Marismas del Odiel (Huelva)",
+    "municipio": "Huelva",
+    "provincia": "Huelva",
+    "descripcion": "Vuelo fotogramétrico para obtener la distribución del alga Zostera noltii en la zona intermareal. Los vuelos se hacen en bajamar y a primera hora para evitar los reflejos en los limos. Se trata de unos vuelos de apoyo al equipo de Medio Marino de AMAYA. Esta misión corresponde a la zona Saltés N Centro",
+    "taxon": "Zostera noltii (Alga intermareal)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 2 Enterprise dual",
+    "sensor": "RGB",
+    "altura_m": 40.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 1.58,
+    "n_imagenes": 532,
+    "centroide": [
+     -6.957707,
+     37.212149
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 55.82,
+    "imagen_url": "https://drive.google.com/file/d/1K3sGQ1ImB9wWWw4LekJOZ7wwgBZVqayG/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1K3sGQ1ImB9wWWw4LekJOZ7wwgBZVqayG=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1K3sGQ1ImB9wWWw4LekJOZ7wwgBZVqayG=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1608023/files/outputs?shareToken=a7b78309-16c8-4946-a113-b162744e1735",
+    "zona_id": "z-isla-de-saltes-zostera-noltii",
+    "zona_nombre": "Isla de Saltés (Zostera noltii)",
+    "zona_n": 4
    }
   },
   {
@@ -306,7 +377,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1608018/map?shareToken=a77230db-ec38-4443-bb54-8303475c8d91",
     "zona_id": "z-isla-de-saltes-zostera-noltii",
     "zona_nombre": "Isla de Saltés (Zostera noltii)",
-    "zona_n": 3
+    "zona_n": 4
    }
   },
   {
