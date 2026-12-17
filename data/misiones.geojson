@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-17T09:40:57+01:00",
-  "n_misiones": 36,
+  "actualizado": "2026-12-17T09:49:23+01:00",
+  "n_misiones": 37,
   "crs": "EPSG:4326",
-  "huella": "4d7c36be6f81763b9a63b246044463bec81a2ee4e24daa435f4439e027e43559"
+  "huella": "1485e5575a908d095dfe284b3e36eae6b2716ed75415a59ef40e72bd6d12490a"
  },
  "features": [
   {
@@ -378,6 +378,113 @@
     "zona_id": "z-isla-de-saltes-zostera-noltii",
     "zona_nombre": "Isla de Saltés (Zostera noltii)",
     "zona_n": 6
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261217T094842",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.959367,
+       37.22616
+      ],
+      [
+       -6.962821,
+       37.225985
+      ],
+      [
+       -6.962885,
+       37.221544
+      ],
+      [
+       -6.960525,
+       37.217017
+      ],
+      [
+       -6.960847,
+       37.216555
+      ],
+      [
+       -6.963443,
+       37.217239
+      ],
+      [
+       -6.963957,
+       37.219015
+      ],
+      [
+       -6.966145,
+       37.216846
+      ],
+      [
+       -6.961791,
+       37.214898
+      ],
+      [
+       -6.957394,
+       37.214061
+      ],
+      [
+       -6.955334,
+       37.21442
+      ],
+      [
+       -6.955055,
+       37.216009
+      ],
+      [
+       -6.957222,
+       37.218435
+      ],
+      [
+       -6.958487,
+       37.221939
+      ],
+      [
+       -6.959367,
+       37.22616
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261217T094842",
+    "nombre": "Zostera_Bacuta_S_Punta_Burro_20230830",
+    "fecha": "2023-08-30",
+    "registrado": "2026-12-17T09:48:42+01:00",
+    "localidad": "Isla de Bacuta (Marismas del Odiel)",
+    "municipio": "Huelva",
+    "provincia": "Huelva",
+    "descripcion": "Vuelo fotogramétrico para obtener la distribución del alga Zostera noltii en la zona intermareal. Los vuelos se hacen en bajamar y a primera hora para evitar los reflejos en los limos. Se trata de unos vuelos de apoyo al equipo de Medio Marino de AMAYA. Esta misión corresponde a la zona de Isla de Bacuta Sur en la punta del Burro.",
+    "taxon": "Zostera noltii (Alga intermareal)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Miguel Angel Navarro",
+    "dron": "DJI Phantom 4 RTK",
+    "sensor": "RGB",
+    "altura_m": 40.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 1.64,
+    "n_imagenes": 763,
+    "centroide": [
+     -6.960123,
+     37.219301
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 60.34,
+    "imagen_url": "https://drive.google.com/file/d/1r0Ynwbn1dOe-upYiPEUYHPHp_nCr6vCd/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1r0Ynwbn1dOe-upYiPEUYHPHp_nCr6vCd=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1r0Ynwbn1dOe-upYiPEUYHPHp_nCr6vCd=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1620487/files/outputs?shareToken=64aed401-d7b3-4f13-b6b5-a2085c1b588e",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
