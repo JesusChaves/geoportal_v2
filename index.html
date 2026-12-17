@@ -41,7 +41,7 @@
           <input id="buscar" type="search" placeholder="Nombre, municipio, provincia, taxón…" autocomplete="off">
         </div>
 
-        <details class="seccion" id="sec-filtros" open>
+        <details class="seccion" id="sec-filtros">
           <summary><span>Filtros</span></summary>
           <fieldset class="filtros">
             <legend class="sr-only">Filtros</legend>
@@ -65,8 +65,8 @@
           </fieldset>
         </details>
 
-        <details class="seccion leyenda" id="sec-leyenda" open>
-          <summary><span id="leyenda-titulo">Leyenda · departamento</span></summary>
+        <details class="seccion leyenda" id="sec-leyenda">
+          <summary><span id="leyenda-titulo">Leyenda</span></summary>
           <ul id="leyenda"></ul>
           <details class="simbologia">
             <summary>Cambiar simbología</summary>
@@ -105,7 +105,7 @@
           </details>
         </details>
 
-        <details class="seccion zonas" id="zonas" open hidden>
+        <details class="seccion zonas" id="zonas" hidden>
           <summary><span id="zonas-titulo">Zonas recurrentes · <span id="zonas-n"></span></span></summary>
           <p class="ayuda-filtros">Sitios volados más de una vez. Pulsa una zona para ver solo sus vuelos.</p>
           <ul id="zonas-lista"></ul>
@@ -173,7 +173,7 @@
       <h3>Buscar y filtrar</h3>
       <ul>
         <li><strong>Buscar</strong>: nombre, municipio, provincia, taxón, piloto, tipo de vuelo o aeronave.</li>
-        <li>Las secciones del panel (Filtros, Leyenda, Zonas recurrentes) se pliegan y despliegan pulsando su título.</li>
+        <li>Filtros, Leyenda y Zonas recurrentes empiezan plegadas: pulsa su título para desplegarlas.</li>
         <li><strong>Filtros</strong> en orden: Departamento → Fechas → Tipo de vuelo → Piloto → Localidad. Cada uno ofrece solo lo que queda tras los de arriba.</li>
         <li>El mapa se ajusta a lo filtrado. Lo filtrado o seleccionado se marca en <strong>amarillo</strong>.</li>
         <li><strong>Quitar filtros</strong> lo muestra todo otra vez.</li>
@@ -231,6 +231,6 @@
 </dialog>
   <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
   <script src="data/misiones.js?v=d5876f3d04"></script>
-  <script src="js/visor.js?v=a87e3079a5"></script>
+  <script src="js/visor.js?v=90dd6f66cc"></script>
 </body>
 </html>

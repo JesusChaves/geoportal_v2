@@ -649,15 +649,7 @@
   $('vi-cerrar').addEventListener('click', cerrarImagen);
   $('ficha-miniatura').addEventListener('click', abrirImagen);
 
-  // ------------------------------------------- secciones plegables del panel
-  // Recuerda en este navegador qué secciones dejó plegadas el usuario.
-  Array.prototype.forEach.call(document.querySelectorAll('details.seccion'), function (d) {
-    var clave = 'geoportal-amaya-seccion-' + d.id;
-    try { if (localStorage.getItem(clave) === 'cerrada') d.open = false; } catch (e) { /* sin almacenamiento */ }
-    d.addEventListener('toggle', function () {
-      try { localStorage.setItem(clave, d.open ? 'abierta' : 'cerrada'); } catch (e) { /* sin almacenamiento */ }
-    });
-  });
+  // Filtros, Leyenda y Zonas recurrentes empiezan siempre plegadas (index.html, sin «open»).
 
   // ------------------------------------------------------- compartir misión
   function enlaceMision(id) {
