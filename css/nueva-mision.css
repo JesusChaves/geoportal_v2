@@ -8,6 +8,17 @@ body.pagina-asistente { grid-template-rows: var(--alto-cabecera) 1fr; }
 .mapa-asistente.modo-dibujo { cursor: crosshair; }
 
 .paso { display: grid; gap: 10px; }
+.lugar-form { display: grid; gap: 4px; position: relative; }
+.lugar-lista { position: absolute; z-index: 1200; top: 64px; left: 0; right: 0; max-height: 300px; overflow-y: auto; margin: 0; padding: 4px 0; list-style: none; background: var(--blanco); border: 1px solid var(--tinta-2); border-radius: 3px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.lugar-lista li { padding: 6px 10px; cursor: pointer; display: grid; }
+.lugar-lista li strong { font-weight: 600; }
+.lugar-lista li span { font-size: 12.5px; color: var(--tinta-2); }
+.lugar-lista li[aria-selected=true], .lugar-lista li[role=option]:hover { background: #eef2f6; }
+.lugar-lista li.lugar-aviso { cursor: default; font-size: 12.5px; color: var(--tinta-2); font-style: italic; }
+.lugar-form label { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--tinta-2); }
+.lugar-fila { display: flex; gap: 6px; }
+.lugar-fila input { flex: 1; min-width: 0; min-height: 38px; padding: 6px 8px; border: 1px solid var(--tinta-2); border-radius: 3px; background: var(--blanco); font: inherit; }
+.lugar-fila input:focus { outline: 3px solid var(--foco, #0b5cad); outline-offset: 1px; }
 .paso h2 { font-size: 15px; display: flex; align-items: center; gap: 8px; }
 .paso .num {
   display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;

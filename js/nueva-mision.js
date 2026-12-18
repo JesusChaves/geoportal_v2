@@ -236,6 +236,183 @@
     r.addEventListener('change', function () { if (r.checked) cambiarMetodo(r.value); });
   });
 
+  // ------------------------------------------------------------ ir a un lugar
+  // Local: municipios (data/referencia/municipios.js, IGN) y misiones registradas. Instantáneo y sin internet.
+  // Online: topónimos, parajes y poblaciones del geocodificador CartoCiudad (IGN), por JSONP (sirve también en file://).
+  var GEOCODER = 'https://www.cartociudad.es/geocoder/api/geocoder/candidatesJsonp';
+  var PROVINCIAS = ['almeria', 'cadiz', 'cordoba', 'granada', 'huelva', 'jaen', 'malaga', 'sevilla'];
+  var TIPOS = { ngbe: 'Topónimo', toponimo: 'Lugar', poblacion: 'Población', municipio: 'Municipio' };
+
+  function normal(t) {
+    return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  var locales = [];
+  (window.MUNICIPIOS || []).forEach(function (m) {
+    locales.push({ nombre: m[0], detalle: 'Municipio · ' + m[1], clave: normal(m[0]), extra: normal(m[1]), caja: m[2], anillos: m[3] });
+  });
+  if (window.MISIONES && window.MISIONES.features) {
+    window.MISIONES.features.forEach(function (f) {
+      var p = f.properties, b = L.geoJSON(f).getBounds();
+      locales.push({ nombre: p.nombre, detalle: 'Misión · ' + (p.localidad || ''), clave: normal(p.nombre), extra: normal(p.localidad),
+        caja: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], anillos: null });
+    });
+  }
+
+  /** Coincidencias locales ordenadas: exacta, empieza por, contiene (también en provincia o localidad). */
+  function buscarLocal(texto) {
+    var q = normal(texto);
+    if (!q) return [];
+    function rango(l) {
+      if (l.clave === q) return 0;
+      if (l.clave.indexOf(q) === 0) return 1;
+      if (l.clave.indexOf(' ' + q) >= 0) return 2;
+      if (l.clave.indexOf(q) >= 0) return 3;
+      if (l.extra.indexOf(q) >= 0) return 4;
+      return 9;
+    }
+    return locales.map(function (l) { return { l: l, r: rango(l) }; })
+      .filter(function (x) { return x.r < 9; })
+      .sort(function (a, b) { return a.r - b.r || a.l.clave.length - b.l.clave.length; })
+      .map(function (x) { return x.l; });
+  }
+
+  /** Candidatos CartoCiudad (solo Andalucía, sin calles, portales ni carreteras). Llama a fin(lista) o fin(null) si falla. */
+  var peticion = 0;
+  function buscarIGN(texto, fin) {
+    var id = ++peticion, nombre = 'cartociudad_' + id, script = document.createElement('script'), hecho = false;
+    function cerrar(datos) {
+      if (hecho) return;
+      hecho = true;
+      clearTimeout(reloj);
+      try { delete window[nombre]; } catch (e) { window[nombre] = undefined; }
+      script.remove();
+      if (id !== peticion) return;  // llegó tarde: hay una búsqueda más nueva
+      if (!Array.isArray(datos)) return fin(datos === undefined ? null : []);
+      var vistos = {};
+      fin(datos.filter(function (c) {
+        var prov = normal(c.province), ok = PROVINCIAS.indexOf(prov) >= 0 || normal(c.comunidadAutonoma).indexOf('andaluc') >= 0;
+        var lat = parseFloat(c.lat), lng = parseFloat(c.lng), k = normal(c.address) + '|' + normal(c.muni);
+        if (!ok || !isFinite(lat) || !isFinite(lng) || vistos[k]) return false;
+        if (c.type === 'municipio' && buscarLocal(c.address).some(function (l) { return l.clave === normal(c.address); })) return false;
+        vistos[k] = true;
+        return true;
+      }).slice(0, 8).map(function (c) {
+        var lat = parseFloat(c.lat), lng = parseFloat(c.lng);
+        return { nombre: c.address, detalle: (TIPOS[c.type] || 'Lugar') + ' · ' + [c.muni, c.province].filter(Boolean).join(', '),
+          punto: [lat, lng], ign: true };
+      }));
+    }
+    window[nombre] = cerrar;
+    window.callback = cerrar;  // por si el servicio ignora el parámetro callback y usa su nombre por defecto
+    var reloj = setTimeout(function () { cerrar(undefined); }, 6000);
+    script.onerror = function () { cerrar(undefined); };
+    script.src = GEOCODER + '?q=' + encodeURIComponent(texto) + '&limit=25&no_process=' +
+      encodeURIComponent('callejero,carretera,portal,expendeduria,punto_recarga_electrica') + '&callback=' + nombre;
+    document.head.appendChild(script);
+  }
+
+  var capaLugar = L.layerGroup().addTo(mapa);
+  var lista = $('lugar-lista'), entrada = $('lugar'), opciones = [], activa = -1, espera = null;
+
+  function irALugar(l) {
+    capaLugar.clearLayers();
+    if (l.punto) {
+      L.circleMarker(l.punto, { radius: 9, color: '#0b0f14', weight: 2, dashArray: '3 5', fill: false, interactive: false }).addTo(capaLugar);
+      mapa.setView(l.punto, 15);
+    } else {
+      (l.anillos || []).forEach(function (a) {
+        L.polygon(a.map(function (p) { return [p[1], p[0]]; }), {
+          color: '#0b0f14', weight: 2, dashArray: '6 6', fill: false, interactive: false
+        }).addTo(capaLugar);
+      });
+      mapa.fitBounds(L.latLngBounds([l.caja[1], l.caja[0]], [l.caja[3], l.caja[2]]), { padding: [30, 30], maxZoom: 17 });
+    }
+    entrada.value = l.nombre;
+    cerrarLista();
+    $('lugar-msg').textContent = l.nombre + ' (' + l.detalle + ')' +
+      (l.anillos ? ': término municipal marcado en discontinuo.' : l.punto ? ': punto marcado con un círculo.' : '.');
+  }
+
+  function cerrarLista() {
+    lista.hidden = true;
+    entrada.setAttribute('aria-expanded', 'false');
+    entrada.removeAttribute('aria-activedescendant');
+    activa = -1;
+  }
+
+  function pintarLista(items, aviso) {
+    opciones = items;
+    activa = -1;
+    lista.replaceChildren();
+    items.forEach(function (l, n) {
+      var li = document.createElement('li'), b = document.createElement('strong'), s = document.createElement('span');
+      li.id = 'lugar-op-' + n;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+      b.textContent = l.nombre;
+      s.textContent = l.detalle;
+      li.append(b, s);
+      li.addEventListener('mousedown', function (ev) { ev.preventDefault(); irALugar(l); });
+      lista.appendChild(li);
+    });
+    if (aviso) {
+      var li = document.createElement('li');
+      li.className = 'lugar-aviso';
+      li.setAttribute('aria-disabled', 'true');
+      li.textContent = aviso;
+      lista.appendChild(li);
+    }
+    var hay = items.length > 0 || !!aviso;
+    lista.hidden = !hay;
+    entrada.setAttribute('aria-expanded', hay ? 'true' : 'false');
+  }
+
+  function marcar(n) {
+    var lis = lista.querySelectorAll('[role=option]');
+    if (!lis.length) return;
+    activa = (n + lis.length) % lis.length;
+    lis.forEach(function (li, k) { li.setAttribute('aria-selected', k === activa ? 'true' : 'false'); });
+    entrada.setAttribute('aria-activedescendant', lis[activa].id);
+    lis[activa].scrollIntoView({ block: 'nearest' });
+  }
+
+  /** Muestra lo local al momento y añade lo del IGN cuando llega. */
+  function actualizar(alTerminar) {
+    var texto = entrada.value.trim(), propios = buscarLocal(texto).slice(0, 5);
+    clearTimeout(espera);
+    if (normal(texto).length < 2) { peticion++; cerrarLista(); return; }
+    pintarLista(propios, 'Buscando topónimos en el IGN…');
+    espera = setTimeout(function () {
+      buscarIGN(texto, function (ign) {
+        var todos = propios.concat(ign || []);
+        pintarLista(todos, ign === null ? 'No se puede consultar el IGN ahora. Solo se muestran municipios y misiones.'
+          : todos.length ? '' : 'Sin resultados en Andalucía.');
+        if (alTerminar) alTerminar(todos);
+      });
+    }, alTerminar ? 0 : 300);
+  }
+
+  entrada.addEventListener('input', function () { actualizar(); });
+  entrada.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); if (lista.hidden) actualizar(); else marcar(activa + 1); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); marcar(activa - 1); }
+    else if (ev.key === 'Escape') { cerrarLista(); }
+  });
+  entrada.addEventListener('blur', function () { setTimeout(cerrarLista, 150); });
+
+  $('lugar-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (activa >= 0 && opciones[activa]) return irALugar(opciones[activa]);
+    var texto = entrada.value.trim(), propios = buscarLocal(texto);
+    if (!texto) return;
+    if (propios.length && propios[0].clave === normal(texto)) return irALugar(propios[0]);
+    $('lugar-msg').textContent = 'Buscando «' + texto + '»…';
+    actualizar(function (todos) {
+      if (todos.length) irALugar(todos[0]);
+      else $('lugar-msg').textContent = 'No encuentro «' + texto + '» en Andalucía. Prueba con otro nombre o con el municipio.';
+    });
+  });
+
   // ------------------------------------------------------------------ botones
   $('ir-form').addEventListener('click', function (e) {
     if (!estado.resultado) e.preventDefault();

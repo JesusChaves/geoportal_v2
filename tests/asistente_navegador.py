@@ -1,4 +1,5 @@
 """Prueba E2E del asistente «Nueva misión». Uso: python tests/asistente_navegador.py <raiz> <salida>"""
+import json
 import re
 import sys
 import tempfile
@@ -52,6 +53,79 @@ with sync_playwright() as p:
     pag.wait_for_timeout(500)
     comprobar(pag.locator("#ir-form").get_attribute("aria-disabled") == "true", "sin polígono, el botón del Form está desactivado")
     comprobar(pag.get_attribute(".titulo h1 a", "href") == "index.html", "el título del asistente enlaza al inicio del geoportal")
+
+    # Ir a un lugar. El geocodificador del IGN se simula: el entorno de pruebas no sale a internet.
+    from urllib.parse import urlparse, parse_qs
+    ign_peticiones = []
+    def ign_simulado(ruta):
+        qs = parse_qs(urlparse(ruta.request.url).query)
+        q, cb = qs.get("q", [""])[0], qs.get("callback", ["callback"])[0]
+        ign_peticiones.append(qs)
+        if q == "caida":
+            return ruta.abort()
+        datos = []
+        if "palos" in q.lower():
+            datos = [
+                {"id": "1", "type": "ngbe", "address": "Laguna Primera de Palos", "muni": "Palos de la Frontera",
+                 "province": "Huelva", "comunidadAutonoma": "Andalucía", "lat": 37.2051, "lng": -6.8812},
+                {"id": "2", "type": "ngbe", "address": "Palos", "muni": "Madrid", "province": "Madrid",
+                 "comunidadAutonoma": "Comunidad de Madrid", "lat": 40.4, "lng": -3.7},
+            ]
+        ruta.fulfill(status=200, content_type="application/javascript", body=cb + "(" + json.dumps(datos) + ");")
+    pag.route("https://www.cartociudad.es/**", ign_simulado)
+
+    transf0 = pag.evaluate("getComputedStyle(document.querySelector('.leaflet-proxy')).transform")
+    pag.fill("#lugar", "antas")
+    pag.wait_for_timeout(200)
+    comprobar(pag.locator("#lugar-lista [role=option]").count() >= 1, "sugerencias al escribir")
+    pag.press("#lugar", "Enter")
+    pag.wait_for_timeout(700)
+    comprobar("Antas (Municipio · Almería)" in pag.inner_text("#lugar-msg"), "«antas» lleva a Antas (Almería): " + pag.inner_text("#lugar-msg"))
+    comprobar(pag.evaluate("getComputedStyle(document.querySelector('.leaflet-proxy')).transform") != transf0, "el mapa se acerca al municipio")
+    comprobar(pag.locator(".leaflet-overlay-pane path[stroke-dasharray='6 6']").count() >= 1, "término municipal marcado en discontinuo")
+    pag.fill("#lugar", "FUENTE DE PIEDRA")
+    pag.press("#lugar", "Enter")
+    pag.wait_for_timeout(500)
+    comprobar("Fuente de Piedra (Municipio · Málaga)" in pag.inner_text("#lugar-msg"), "mayúsculas y tildes no importan")
+    nombre_m = next(f["properties"]["nombre"] for f in json.load(open(RAIZ / "data/misiones.geojson"))["features"])
+    pag.fill("#lugar", nombre_m)
+    pag.press("#lugar", "Enter")
+    pag.wait_for_timeout(500)
+    comprobar(pag.inner_text("#lugar-msg").startswith(nombre_m + " (Misión"), "también busca misiones registradas")
+
+    # Topónimo del IGN: sugerencia, filtro Andalucía, teclado
+    pag.fill("#lugar", "lagunas de palos")
+    pag.wait_for_timeout(900)
+    textos = pag.locator("#lugar-lista [role=option]").all_inner_texts()
+    comprobar(any("Laguna Primera de Palos" in x and "Topónimo" in x for x in textos), "topónimo del IGN sugerido: " + str(textos))
+    comprobar(not any("Madrid" in x for x in textos), "resultados fuera de Andalucía descartados")
+    comprobar(pag.get_attribute("#lugar", "aria-expanded") == "true", "combobox accesible: lista expandida")
+    pag.keyboard.press("ArrowDown")
+    comprobar(pag.get_attribute("#lugar", "aria-activedescendant") == "lugar-op-0", "flechas recorren la lista")
+    pag.keyboard.press("Enter")
+    pag.wait_for_timeout(700)
+    comprobar("Laguna Primera de Palos" in pag.inner_text("#lugar-msg"), "Intro va al topónimo: " + pag.inner_text("#lugar-msg"))
+    comprobar(pag.locator(".leaflet-overlay-pane path[stroke-dasharray='3 5']").count() == 1, "punto del topónimo marcado")
+    q_ign = ign_peticiones[-1]
+    comprobar("callejero" in q_ign.get("no_process", [""])[0], "no pide calles ni portales al IGN")
+
+    # Sin resultados y IGN caído
+    pag.fill("#lugar", "xyzzy")
+    pag.press("#lugar", "Enter")
+    pag.wait_for_timeout(600)
+    comprobar("No encuentro" in pag.inner_text("#lugar-msg"), "lugar inexistente: mensaje claro")
+    n_errs = len(errs)
+    pag.fill("#lugar", "caida")
+    pag.wait_for_timeout(900)
+    del errs[n_errs:]  # el fallo de red es el simulado a propósito
+    comprobar("No se puede consultar el IGN" in pag.inner_text("#lugar-lista"), "IGN caído: aviso y sigue con lo local")
+    pag.keyboard.press("Escape")
+    comprobar(pag.locator("#lugar-lista").is_hidden(), "Escape cierra la lista")
+
+    pag.fill("#lugar", "lagunas de palos")
+    pag.wait_for_timeout(900)
+    pag.screenshot(path=str(SALIDA / "a0_lugar.png"))
+    pag.keyboard.press("Escape")
 
     # Dibujar
     caja = pag.locator("#mapa").bounding_box()

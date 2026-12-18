@@ -9,7 +9,7 @@
   <link rel="icon" href="images/logo_junta.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
   <link rel="stylesheet" href="css/visor.css?v=cd4e404d43">
-  <link rel="stylesheet" href="css/nueva-mision.css?v=206fce2e65">
+  <link rel="stylesheet" href="css/nueva-mision.css?v=46fd4bd151">
 </head>
 <body class="pagina-asistente">
   <a class="saltar" href="#asistente">Saltar al asistente</a>
@@ -30,6 +30,20 @@
 
   <div class="cuerpo-asistente">
     <main class="asistente" id="asistente">
+      <section class="lugar" aria-labelledby="lugar-titulo">
+        <h2 id="lugar-titulo" class="sr-only">Ir a un lugar</h2>
+        <form class="lugar-form" id="lugar-form" role="search" autocomplete="off">
+          <label for="lugar">Ir a un lugar</label>
+          <div class="lugar-fila">
+            <input id="lugar" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lugar-lista"
+                   placeholder="Municipio, paraje o misión, p. ej. Antas" aria-describedby="lugar-msg">
+            <button class="boton" type="submit">Ir</button>
+          </div>
+          <ul class="lugar-lista" id="lugar-lista" role="listbox" aria-label="Lugares encontrados" hidden></ul>
+          <p class="ayuda" id="lugar-msg" aria-live="polite">Busca un municipio, un paraje o topónimo de Andalucía, o una misión ya registrada.</p>
+        </form>
+      </section>
+
       <section class="paso" aria-labelledby="paso1">
         <h2 id="paso1"><span class="num">1</span> Elige cómo indicar la zona volada</h2>
         <div class="metodos" role="radiogroup" aria-labelledby="paso1">
@@ -104,8 +118,9 @@
   </div>
 
   <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
+  <script src="data/referencia/municipios.js?v=eac2785b65"></script>
   <script src="data/misiones.js?v=d4d0c01c20"></script>
   <script src="js/geo-asistente.js?v=59a1140f16"></script>
-  <script src="js/nueva-mision.js?v=19d28317fb"></script>
+  <script src="js/nueva-mision.js?v=02fbf3e125"></script>
 </body>
 </html>

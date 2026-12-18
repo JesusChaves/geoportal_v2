@@ -15,7 +15,8 @@ PAGINAS = {
     "index.html": ["vendor/leaflet/leaflet.css", "css/visor.css", "vendor/leaflet/leaflet.js",
                    "data/misiones.js", "js/visor.js"],
     "nueva-mision.html": ["vendor/leaflet/leaflet.css", "css/visor.css", "css/nueva-mision.css",
-                          "vendor/leaflet/leaflet.js", "data/misiones.js", "js/geo-asistente.js",
+                          "vendor/leaflet/leaflet.js", "data/referencia/municipios.js", "data/misiones.js",
+                          "js/geo-asistente.js",
                           "js/nueva-mision.js"],
 }
 RECURSOS = PAGINAS["index.html"]
