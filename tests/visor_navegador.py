@@ -104,6 +104,11 @@ with sync_playwright() as p:
         comprobar("=w1600" in src or "sz=w1600" in src, f"el visor carga la imagen grande ({src})")
         comprobar(pag.locator("#vi-img").is_visible(), "imagen visible en el visor")
         pag.screenshot(path=str(SALIDA / "2b_visor_imagen.png"))
+        comprobar("baja resolución" in pag.inner_text("#vi-nota"), "el visor avisa de que es una previsualización")
+        sol = pag.get_attribute("#vi-solicitar", "href") or ""
+        comprobar(sol.startswith("mailto:jesus.chaves.posadillo@juntadeandalucia.es?subject=Solicitud%20de%20imagen%20en%20m%C3%A1xima%20calidad"),
+                  "enlace para solicitar la imagen en máxima calidad: " + sol[:80])
+        comprobar("baja resolución" in pag.inner_text("#ficha-figura"), "la ficha indica que la miniatura es una previsualización")
         # Zoom del visor
         escala = lambda: pag.evaluate("(() => { const t = getComputedStyle(document.getElementById('vi-img')).transform; return t === 'none' ? 1 : new DOMMatrix(t).a; })()")
         pedidas = []

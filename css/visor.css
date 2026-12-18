@@ -270,6 +270,8 @@ input:focus, select:focus { border-color: var(--foco); }
 .vi-cuerpo.arrastrando img { cursor: grabbing; }
 .vi-estado { margin: 0; padding: 24px; color: #fff; font-size: 14px; text-align: center; }
 .vi-estado:empty { display: none; }
+.vi-nota { margin: 0; padding: 8px 14px 0; font-size: 13px; color: var(--tinta-2); }
+.vi-nota a { color: var(--acento-2); font-weight: 600; }
 .vi-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 8px 14px; font-size: 13px; }
 .vi-zoom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .vi-zoom .boton { min-width: 36px; min-height: 32px; padding: 2px 10px; font-size: 15px; }

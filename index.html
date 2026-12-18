@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f4ee">
   <link rel="icon" href="images/logo_junta.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
-  <link rel="stylesheet" href="css/visor.css?v=7a194d789f">
+  <link rel="stylesheet" href="css/visor.css?v=36529eba59">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="texturas-defs"></defs></svg>
@@ -134,7 +134,7 @@
           <img id="ficha-img" alt="" referrerpolicy="no-referrer">
           <span class="miniatura-lupa" aria-hidden="true">Ampliar</span>
         </button>
-        <figcaption>Captura del ortomosaico · pulsa para ampliar</figcaption>
+        <figcaption>Previsualización en baja resolución · pulsa para ampliar</figcaption>
       </figure>
       <p class="ficha-descripcion" id="ficha-desc"></p>
       <section class="ficha-zona" id="ficha-zona" aria-labelledby="fz-titulo" hidden>
@@ -225,6 +225,7 @@
     <img id="vi-img" alt="" referrerpolicy="no-referrer">
     <p class="vi-estado" id="vi-estado" aria-live="polite"></p>
   </div>
+  <p class="vi-nota" id="vi-nota">Previsualización en baja resolución: al ampliar se verá borrosa. <span id="vi-nota-solicitar">La imagen en máxima calidad se solicita por correo: <a id="vi-solicitar">solicitar imagen</a>.</span></p>
   <div class="vi-pie">
     <div class="vi-zoom" role="group" aria-label="Zoom de la imagen">
       <button class="boton" id="vi-menos" type="button" aria-label="Alejar">−</button>
@@ -238,6 +239,6 @@
 </dialog>
   <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
   <script src="data/misiones.js?v=458b2a26a8"></script>
-  <script src="js/visor.js?v=873bda4f29"></script>
+  <script src="js/visor.js?v=a4537f7da6"></script>
 </body>
 </html>

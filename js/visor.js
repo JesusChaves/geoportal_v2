@@ -757,6 +757,14 @@
     zoomReiniciar();
     est.textContent = 'Cargando imagen…';
     $('vi-original').href = p.imagen_url;
+    var contacto = (estado.datos.metadata || {}).contacto;
+    $('vi-nota-solicitar').hidden = !contacto;
+    if (contacto) {
+      $('vi-solicitar').href = 'mailto:' + contacto +
+        '?subject=' + encodeURIComponent('Solicitud de imagen en máxima calidad: ' + p.nombre) +
+        '&body=' + encodeURIComponent('Hola,\n\nSolicito la imagen en máxima calidad (ortomosaico) de la misión ' + p.nombre +
+          ' (' + fechaCorta(p.fecha) + (p.localidad ? ', ' + p.localidad : '') + ').\n\nGracias.');
+    }
     cargarImagen(img, fuentesImagen(p, 1600).concat(fuentesImagen(p, 480)),
       function () { img.hidden = false; est.textContent = ''; zoomFijarTamano(); zoomReiniciar(); },
       function () { est.textContent = 'No se ha podido cargar la imagen. Comprueba que está compartida como «Cualquier persona con el enlace».'; });
