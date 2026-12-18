@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-18T13:25:12+01:00",
-  "n_misiones": 56,
+  "actualizado": "2026-12-18T13:33:15+01:00",
+  "n_misiones": 57,
   "crs": "EPSG:4326",
-  "huella": "8a0a82cb35d996ece390791adc0cd2f1f7b9b84e890967fc2500190e7d0192ff"
+  "huella": "0f684cff3516d7606e7da66326fceca45786c352baa036a58f13d410da437f62"
  },
  "features": [
   {
@@ -109,7 +109,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1294243/files/outputs?shareToken=3faec8ea-11bd-45a8-9057-12908e932bdb",
     "zona_id": "z-if-guajares",
     "zona_nombre": "IF Guajares",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -1290,7 +1290,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1294269/files/outputs?shareToken=42ebf09e-26b7-4ce7-9192-bb735dbf6b05",
     "zona_id": "z-if-guajares",
     "zona_nombre": "IF Guajares",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -1389,7 +1389,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1294290/files/outputs?shareToken=ff2cbae3-0596-4d4e-a1e1-8f839e520f85",
     "zona_id": "z-if-guajares",
     "zona_nombre": "IF Guajares",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -1480,7 +1480,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1294437/files/outputs?shareToken=4318577b-0c3e-4c97-a01b-5bd99d5723d5",
     "zona_id": "z-if-guajares",
     "zona_nombre": "IF Guajares",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -1575,7 +1575,98 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1294439/files/outputs?shareToken=bac1a45a-1a1f-4cdc-86da-ea24957f8723",
     "zona_id": "z-if-guajares",
     "zona_nombre": "IF Guajares",
-    "zona_n": 5
+    "zona_n": 6
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261218T133246",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.64943,
+       36.898093
+      ],
+      [
+       -3.650675,
+       36.898642
+      ],
+      [
+       -3.652112,
+       36.898676
+      ],
+      [
+       -3.653098,
+       36.89763
+      ],
+      [
+       -3.65342,
+       36.895829
+      ],
+      [
+       -3.653512,
+       36.893488
+      ],
+      [
+       -3.65061,
+       36.892689
+      ],
+      [
+       -3.649237,
+       36.893633
+      ],
+      [
+       -3.648444,
+       36.895039
+      ],
+      [
+       -3.648873,
+       36.896669
+      ],
+      [
+       -3.64943,
+       36.898093
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261218T133246",
+    "nombre": "06_Guajares_20220926",
+    "fecha": "2022-09-26",
+    "registrado": "2026-12-18T13:32:46+01:00",
+    "localidad": "Incendio Forestal Guajares 06",
+    "municipio": "Los Guájares",
+    "provincia": "Granada",
+    "descripcion": "Parcelas de validación del grado de afección en el incendio forestal de la sierra de Guajares (Sep 2022). Las parcelas, solicitadas por la Oficina de redacción de proyectos, permite validar las estimaciones realizadas con fotos satelitales, y con ello, redactar el proyecto de emergencia tras el incendio. Esta misión cubre la parcela 06",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.72,
+    "n_imagenes": 110,
+    "centroide": [
+     -3.651115,
+     36.895686
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 23.01,
+    "imagen_url": "https://drive.google.com/file/d/1_YeYbBVMRWcXseBsjliPKfPYEJj_VRaE/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1_YeYbBVMRWcXseBsjliPKfPYEJj_VRaE=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1_YeYbBVMRWcXseBsjliPKfPYEJj_VRaE=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1294440/files/outputs?shareToken=8dfc8abb-48b1-4127-a7eb-4a81f422d194",
+    "zona_id": "z-if-guajares",
+    "zona_nombre": "IF Guajares",
+    "zona_n": 6
    }
   },
   {
