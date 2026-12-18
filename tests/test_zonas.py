@@ -62,15 +62,15 @@ def test_lista_vacia():
     zonas.agrupar([])
 
 
-def test_datos_publicados_dan_6_zonas_con_14_vuelos():
+def test_datos_publicados_dan_zonas_recurrentes():
+    # No depende de cuántas misiones haya (la Sheet crece): solo exige un mínimo y los casos conocidos.
     datos = json.loads((RAIZ / "data/misiones.geojson").read_text(encoding="utf-8"))
     fs = copy.deepcopy(datos["features"])
     for f in fs:
         f["properties"].pop("zona_id", None)
     zonas.agrupar(fs)
     recurrentes = [f for f in fs if f["properties"]["zona_id"]]
-    assert len({f["properties"]["zona_id"] for f in recurrentes}) == 6
-    assert len(recurrentes) == 14
+    assert len({f["properties"]["zona_id"] for f in recurrentes}) >= 6
     liebre = {f["properties"]["nombre"]: f["properties"]["zona_id"] for f in fs}
     assert liebre["20250409_ColoniaPLALEU-Liebre"] == liebre["20250505_Colonia_PLALEU_MDO"]
     assert liebre["20250409_ColoniaPLALEU-Liebre"] != liebre["20250409_Colonia-PHOROS"]

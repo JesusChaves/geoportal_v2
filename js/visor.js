@@ -620,7 +620,130 @@
     siguiente();
   }
 
+  // Zoom del visor: rueda, pellizco, doble clic, botones y teclado (+, −, 0, flechas).
+  // Al ampliar se carga la imagen de Drive a más resolución sin mover la vista.
+  var ZOOM_MAX = 8;
+  var zoom = { s: 1, x: 0, y: 0, punteros: {}, pellizco: null, arrastre: null, alta: null };
+  var cuerpo = $('vi-cuerpo');
+  function zoomAplicar() {
+    var img = $('vi-img'), r = cuerpo.getBoundingClientRect();
+    var mx = Math.max(0, (img.offsetWidth * zoom.s - r.width) / 2), my = Math.max(0, (img.offsetHeight * zoom.s - r.height) / 2);
+    zoom.x = Math.min(mx, Math.max(-mx, zoom.x));
+    zoom.y = Math.min(my, Math.max(-my, zoom.y));
+    img.style.transform = zoom.s === 1 ? '' : 'translate(' + zoom.x + 'px,' + zoom.y + 'px) scale(' + zoom.s + ')';
+    cuerpo.classList.toggle('ampliada', zoom.s > 1);
+    $('vi-nivel').textContent = Math.round(zoom.s * 100) + ' %';
+    ['vi-menos', 'vi-mas'].forEach(function (id) {
+      var b = $(id), off = id === 'vi-menos' ? zoom.s <= 1 : zoom.s >= ZOOM_MAX;
+      if (off && document.activeElement === b) cuerpo.focus();  // un botón desactivado pierde el foco
+      b.disabled = off;
+    });
+    if (zoom.s >= 1.5) zoomAltaResolucion();
+  }
+  /** Multiplica la escala por f manteniendo fijo el punto de pantalla (cx, cy); sin punto, el centro. */
+  function zoomEn(f, cx, cy) {
+    var r = cuerpo.getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+    var px = (cx == null ? ox : cx) - ox, py = (cy == null ? oy : cy) - oy;
+    var s2 = Math.min(ZOOM_MAX, Math.max(1, zoom.s * f)), k = s2 / zoom.s;
+    zoom.x = px - (px - zoom.x) * k;
+    zoom.y = py - (py - zoom.y) * k;
+    zoom.s = s2;
+    zoomAplicar();
+  }
+  function zoomReiniciar() {
+    zoom.s = 1; zoom.x = 0; zoom.y = 0; zoom.punteros = {}; zoom.pellizco = null; zoom.arrastre = null;
+    cuerpo.classList.remove('arrastrando');
+    zoomAplicar();
+  }
+  /** Fija el tamaño en pantalla de la imagen para que cambiar a alta resolución no la mueva. */
+  function zoomFijarTamano() {
+    var img = $('vi-img');
+    img.style.width = ''; img.style.height = '';
+    if (img.hidden || !img.naturalWidth) return;
+    img.style.width = img.offsetWidth + 'px';
+    img.style.height = img.offsetHeight + 'px';
+  }
+  function zoomAltaResolucion() {
+    var e = estado.porId[estado.seleccion], img = $('vi-img');
+    if (!e || zoom.alta !== null) return;
+    var id = idDrive(e.f.properties);
+    if (!id) return;
+    var url = 'https://lh3.googleusercontent.com/d/' + id + '=w4000', turno = img._turno, previa = new Image();
+    zoom.alta = url;
+    previa.referrerPolicy = 'no-referrer';
+    previa.onload = function () {
+      if (img._turno === turno && dialogo.open && previa.naturalWidth > img.naturalWidth) { img.onload = null; img.onerror = null; img.src = url; }
+    };
+    previa.src = url;
+  }
+  cuerpo.addEventListener('wheel', function (ev) {
+    if ($('vi-img').hidden) return;
+    ev.preventDefault();
+    var d = ev.deltaMode === 1 ? ev.deltaY * 33 : ev.deltaY;
+    zoomEn(Math.exp(-d * 0.0018), ev.clientX, ev.clientY);
+  }, { passive: false });
+  cuerpo.addEventListener('dblclick', function (ev) {
+    if ($('vi-img').hidden) return;
+    if (zoom.s > 1) zoomReiniciar(); else zoomEn(2.5, ev.clientX, ev.clientY);
+  });
+  cuerpo.addEventListener('pointerdown', function (ev) {
+    if ($('vi-img').hidden || ev.button > 0) return;
+    zoom.punteros[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    try { cuerpo.setPointerCapture(ev.pointerId); } catch (e) { /* puntero ya liberado */ }
+    var ids = Object.keys(zoom.punteros);
+    if (ids.length === 2) {
+      var a = zoom.punteros[ids[0]], b = zoom.punteros[ids[1]];
+      zoom.pellizco = Math.hypot(a.x - b.x, a.y - b.y);
+      zoom.arrastre = null;
+    } else if (ids.length === 1) {
+      zoom.arrastre = { x: ev.clientX, y: ev.clientY };
+    }
+  });
+  cuerpo.addEventListener('pointermove', function (ev) {
+    var p = zoom.punteros[ev.pointerId];
+    if (!p) return;
+    p.x = ev.clientX; p.y = ev.clientY;
+    var ids = Object.keys(zoom.punteros);
+    if (ids.length === 2 && zoom.pellizco) {
+      var a = zoom.punteros[ids[0]], b = zoom.punteros[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d > 0) zoomEn(d / zoom.pellizco, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      zoom.pellizco = d;
+    } else if (zoom.arrastre && zoom.s > 1) {
+      zoom.x += ev.clientX - zoom.arrastre.x;
+      zoom.y += ev.clientY - zoom.arrastre.y;
+      zoom.arrastre = { x: ev.clientX, y: ev.clientY };
+      cuerpo.classList.add('arrastrando');
+      zoomAplicar();
+    }
+  });
+  function soltarPuntero(ev) {
+    delete zoom.punteros[ev.pointerId];
+    var ids = Object.keys(zoom.punteros);
+    zoom.pellizco = null;
+    zoom.arrastre = ids.length === 1 ? { x: zoom.punteros[ids[0]].x, y: zoom.punteros[ids[0]].y } : null;
+    cuerpo.classList.remove('arrastrando');
+  }
+  cuerpo.addEventListener('pointerup', soltarPuntero);
+  cuerpo.addEventListener('pointercancel', soltarPuntero);
+  $('vi-mas').addEventListener('click', function () { zoomEn(1.5); });
+  $('vi-menos').addEventListener('click', function () { zoomEn(1 / 1.5); });
+  $('vi-ajustar').addEventListener('click', zoomReiniciar);
+  window.addEventListener('resize', function () { if (dialogo.open) { zoomFijarTamano(); zoomReiniciar(); } });
+
   var dialogo = $('visor-imagen'), origenFoco = null;
+  document.addEventListener('keydown', function (ev) {
+    if (!dialogo.open || $('vi-img').hidden || (ev.target.closest && ev.target.closest('a'))) return;
+    var paso = 60;
+    if (ev.key === '+' || ev.key === '=') zoomEn(1.5);
+    else if (ev.key === '-' || ev.key === '_') zoomEn(1 / 1.5);
+    else if (ev.key === '0') zoomReiniciar();
+    else if (zoom.s > 1 && ev.key === 'ArrowLeft') { zoom.x += paso; zoomAplicar(); }
+    else if (zoom.s > 1 && ev.key === 'ArrowRight') { zoom.x -= paso; zoomAplicar(); }
+    else if (zoom.s > 1 && ev.key === 'ArrowUp') { zoom.y += paso; zoomAplicar(); }
+    else if (zoom.s > 1 && ev.key === 'ArrowDown') { zoom.y -= paso; zoomAplicar(); }
+    else return;
+    ev.preventDefault();
+  });
   function abrirImagen() {
     var e = estado.porId[estado.seleccion];
     if (!e) return;
@@ -629,10 +752,13 @@
     $('vi-titulo').textContent = p.nombre + ' · ' + fechaCorta(p.fecha);
     img.alt = 'Captura del ortomosaico de ' + p.nombre;
     img.hidden = true;
+    img.style.width = ''; img.style.height = '';
+    zoom.alta = null;
+    zoomReiniciar();
     est.textContent = 'Cargando imagen…';
     $('vi-original').href = p.imagen_url;
     cargarImagen(img, fuentesImagen(p, 1600).concat(fuentesImagen(p, 480)),
-      function () { img.hidden = false; est.textContent = ''; },
+      function () { img.hidden = false; est.textContent = ''; zoomFijarTamano(); zoomReiniciar(); },
       function () { est.textContent = 'No se ha podido cargar la imagen. Comprueba que está compartida como «Cualquier persona con el enlace».'; });
     if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute('open', '');
     $('vi-cerrar').focus();
