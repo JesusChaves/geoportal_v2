@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-18T13:43:51+01:00",
-  "n_misiones": 59,
+  "actualizado": "2026-12-18T13:49:54+01:00",
+  "n_misiones": 60,
   "crs": "EPSG:4326",
-  "huella": "b7aaf2a7990a630dd945695b93b7094b8af1b87c89b28dca526991a4df9c402f"
+  "huella": "430b052506f9c23174c6953da3abf64595957b94ee2e5877fe99448adf092300"
  },
  "features": [
   {
@@ -1858,6 +1858,105 @@
     "miniatura_url": "https://lh3.googleusercontent.com/d/1eHUaax4XsfnnLD2Xkx5g1aNd2Hc4wctw=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1eHUaax4XsfnnLD2Xkx5g1aNd2Hc4wctw=w1600",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1296635/files/outputs?shareToken=ca3833f8-07db-4f90-87e4-6df26104294a",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261218T134917",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -4.574867,
+       37.305192
+      ],
+      [
+       -4.574224,
+       37.305926
+      ],
+      [
+       -4.574867,
+       37.308059
+      ],
+      [
+       -4.575661,
+       37.308622
+      ],
+      [
+       -4.576884,
+       37.308708
+      ],
+      [
+       -4.580487,
+       37.30753
+      ],
+      [
+       -4.581324,
+       37.306267
+      ],
+      [
+       -4.581496,
+       37.304493
+      ],
+      [
+       -4.580123,
+       37.303162
+      ],
+      [
+       -4.579029,
+       37.303213
+      ],
+      [
+       -4.576669,
+       37.303844
+      ],
+      [
+       -4.575532,
+       37.304322
+      ],
+      [
+       -4.574867,
+       37.305192
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261218T134917",
+    "nombre": "CO_Lag_Jarales",
+    "fecha": "2022-09-29",
+    "registrado": "2026-12-18T13:49:17+01:00",
+    "localidad": "Laguna Los Jarales",
+    "municipio": "Lucena",
+    "provincia": "Córdoba",
+    "descripcion": "Vuelo de la laguna de Los Jarales cuando se encontraba seca para con ello obtener una batimetría actualizada del vaso lagunar.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.86,
+    "n_imagenes": 117,
+    "centroide": [
+     -4.577932,
+     37.305935
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 28.61,
+    "imagen_url": "https://drive.google.com/file/d/16xC1e4aD0yw9KtOUTavokGlirBxyFtxd/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/16xC1e4aD0yw9KtOUTavokGlirBxyFtxd=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/16xC1e4aD0yw9KtOUTavokGlirBxyFtxd=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1298724/map?shareToken=c38884bf-cddf-42f5-9b5e-d4677c4e9672",
     "zona_id": null,
     "zona_nombre": null,
     "zona_n": null
