@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-18T11:31:51+01:00",
-  "n_misiones": 45,
+  "actualizado": "2026-12-18T12:03:42+01:00",
+  "n_misiones": 48,
   "crs": "EPSG:4326",
-  "huella": "f1310b78e258b9f2bad9632d4e55a08ebda6996f21471910cff870fcf627cfc6"
+  "huella": "db387bde7a53ea20d38659c5cb9fcd6858769e424b2b88df91f36675b649b101"
  },
  "features": [
   {
@@ -133,7 +133,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1283506/files/outputs?shareToken=b8960428-35e6-4321-8303-d8b375b132b4",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 4
+    "zona_n": 7
    }
   },
   {
@@ -256,7 +256,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1283507/files/outputs?shareToken=e6e7d56f-89c0-44c9-add7-99f504f32a55",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 4
+    "zona_n": 7
    }
   },
   {
@@ -379,7 +379,189 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1284396/map?shareToken=d28c5c1c-8441-42d7-93cb-4ca5d97a606c",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 4
+    "zona_n": 7
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261218T113552",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.886301,
+       37.223391
+      ],
+      [
+       -1.888862,
+       37.218827
+      ],
+      [
+       -1.883328,
+       37.21647
+      ],
+      [
+       -1.879595,
+       37.215547
+      ],
+      [
+       -1.875734,
+       37.211447
+      ],
+      [
+       -1.871358,
+       37.208918
+      ],
+      [
+       -1.867283,
+       37.208303
+      ],
+      [
+       -1.867154,
+       37.210866
+      ],
+      [
+       -1.869986,
+       37.213839
+      ],
+      [
+       -1.875906,
+       37.219271
+      ],
+      [
+       -1.886301,
+       37.223391
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261218T113552",
+    "nombre": "05_Antas_340_Este_20220917",
+    "fecha": "2022-09-17",
+    "registrado": "2026-12-18T11:35:52+01:00",
+    "localidad": "Cauce del río Antas Zona 05 A-340 Este",
+    "municipio": "Vera",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de obra de limpieza de cauce realizado por la UGC. Este vuelo corresponde a la zona 05",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.57,
+    "n_imagenes": 473,
+    "centroide": [
+     -1.8776,
+     37.216049
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 116.03,
+    "imagen_url": "https://drive.google.com/file/d/1AS1dohdQMn6mmFqCF8SsCwSwwYO47pOa/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1AS1dohdQMn6mmFqCF8SsCwSwwYO47pOa=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1AS1dohdQMn6mmFqCF8SsCwSwwYO47pOa=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1284417/files/outputs?shareToken=3deed038-4938-4d36-a88e-b872fe9bac5a",
+    "zona_id": "z-antas-vuelo-no-inicio",
+    "zona_nombre": "Antas (Vuelo No Inicio)",
+    "zona_n": 7
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261218T120312",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.869238,
+       37.201579
+      ],
+      [
+       -1.870997,
+       37.201716
+      ],
+      [
+       -1.871126,
+       37.199187
+      ],
+      [
+       -1.867801,
+       37.198537
+      ],
+      [
+       -1.86482,
+       37.198178
+      ],
+      [
+       -1.86143,
+       37.198777
+      ],
+      [
+       -1.857848,
+       37.200195
+      ],
+      [
+       -1.856818,
+       37.2028
+      ],
+      [
+       -1.858535,
+       37.203219
+      ],
+      [
+       -1.864562,
+       37.201852
+      ],
+      [
+       -1.869238,
+       37.201579
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261218T120312",
+    "nombre": "07_Antas_Naranjos_20220917",
+    "fecha": "2022-09-17",
+    "registrado": "2026-12-18T12:03:12+01:00",
+    "localidad": "Cauce del río Antas Zona 07 Naranjos",
+    "municipio": "Vera",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de obra de limpieza de cauce realizado por la UGC. Este vuelo corresponde a la zona 07",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.56,
+    "n_imagenes": 198,
+    "centroide": [
+     -1.863955,
+     37.200538
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 44.68,
+    "imagen_url": "https://drive.google.com/file/d/1X-3D2-fvJCLVx9cjNfOeHpPpxwMmwiTD/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1X-3D2-fvJCLVx9cjNfOeHpPpxwMmwiTD=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1X-3D2-fvJCLVx9cjNfOeHpPpxwMmwiTD=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1284419/files/outputs?shareToken=bcc3b61f-e466-473b-a2ef-8bde20450632",
+    "zona_id": "z-antas-vuelo-no-inicio",
+    "zona_nombre": "Antas (Vuelo No Inicio)",
+    "zona_n": 7
    }
   },
   {
@@ -506,7 +688,122 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1284866/files/outputs?shareToken=100de284-96dc-4294-99d1-9da6d2b49a6a",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 4
+    "zona_n": 7
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261218T114105",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.873804,
+       37.21565
+      ],
+      [
+       -1.877794,
+       37.213224
+      ],
+      [
+       -1.872174,
+       37.209773
+      ],
+      [
+       -1.878223,
+       37.204442
+      ],
+      [
+       -1.886803,
+       37.201093
+      ],
+      [
+       -1.887704,
+       37.199247
+      ],
+      [
+       -1.884786,
+       37.198325
+      ],
+      [
+       -1.880196,
+       37.198666
+      ],
+      [
+       -1.87389,
+       37.199965
+      ],
+      [
+       -1.86428,
+       37.197607
+      ],
+      [
+       -1.860633,
+       37.19935
+      ],
+      [
+       -1.862392,
+       37.202323
+      ],
+      [
+       -1.867583,
+       37.20164
+      ],
+      [
+       -1.868098,
+       37.204681
+      ],
+      [
+       -1.864923,
+       37.209636
+      ],
+      [
+       -1.868784,
+       37.213634
+      ],
+      [
+       -1.873804,
+       37.21565
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261218T114105",
+    "nombre": "06_Antas_Tendidos_20220919",
+    "fecha": "2022-09-19",
+    "registrado": "2026-12-18T11:41:05+01:00",
+    "localidad": "Cauce del río Antas Zona 06 Tendidos",
+    "municipio": "Vera",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de obra de limpieza de cauce realizado por la UGC. Este vuelo corresponde a la zona 06",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.55,
+    "n_imagenes": 771,
+    "centroide": [
+     -1.872856,
+     37.204721
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 197.0,
+    "imagen_url": "https://drive.google.com/file/d/1Kk4Izs0vkPKuDwk6Nlcy7VCmcVCGVFc6/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1Kk4Izs0vkPKuDwk6Nlcy7VCmcVCGVFc6=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1Kk4Izs0vkPKuDwk6Nlcy7VCmcVCGVFc6=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1286745/files/outputs?shareToken=5e19ed5f-539b-42a7-8683-369520e88ed5",
+    "zona_id": "z-antas-vuelo-no-inicio",
+    "zona_nombre": "Antas (Vuelo No Inicio)",
+    "zona_n": 7
    }
   },
   {
