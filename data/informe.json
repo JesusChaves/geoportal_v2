@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-18T10:06:57+01:00",
- "filas": 42,
- "publicadas": 42,
+ "actualizado": "2026-12-18T11:06:44+01:00",
+ "filas": 43,
+ "publicadas": 43,
  "rechazadas": [],
  "avisos": [
   {
@@ -62,6 +62,11 @@
   {
    "fila": 43,
    "nombre": "01_Antas_Aljariz_20220915",
+   "aviso": "NOMBRE no sigue el formato AAAAMMDD_Lugar_Objetivo (¿registro de prueba?)"
+  },
+  {
+   "fila": 44,
+   "nombre": "02_Antas_Pueblo_20220918",
    "aviso": "NOMBRE no sigue el formato AAAAMMDD_Lugar_Objetivo (¿registro de prueba?)"
   }
  ]
