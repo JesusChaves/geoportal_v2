@@ -9,7 +9,7 @@
   <link rel="icon" href="images/logo_junta.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
   <link rel="stylesheet" href="css/visor.css?v=cd4e404d43">
-  <link rel="stylesheet" href="css/nueva-mision.css?v=7eeabeccc1">
+  <link rel="stylesheet" href="css/nueva-mision.css?v=46fd4bd151">
 </head>
 <body class="pagina-asistente">
   <a class="saltar" href="#asistente">Saltar al asistente</a>
@@ -35,11 +35,12 @@
         <form class="lugar-form" id="lugar-form" role="search" autocomplete="off">
           <label for="lugar">Ir a un lugar</label>
           <div class="lugar-fila">
-            <input id="lugar" type="search" list="lugares" placeholder="Municipio o misión, p. ej. Antas" aria-describedby="lugar-msg">
+            <input id="lugar" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lugar-lista"
+                   placeholder="Municipio, paraje o misión, p. ej. Antas" aria-describedby="lugar-msg">
             <button class="boton" type="submit">Ir</button>
           </div>
-          <datalist id="lugares"></datalist>
-          <p class="ayuda" id="lugar-msg" aria-live="polite">Busca un municipio de Andalucía o una misión ya registrada para acercar el mapa.</p>
+          <ul class="lugar-lista" id="lugar-lista" role="listbox" aria-label="Lugares encontrados" hidden></ul>
+          <p class="ayuda" id="lugar-msg" aria-live="polite">Busca un municipio, un paraje o topónimo de Andalucía, o una misión ya registrada.</p>
         </form>
       </section>
 
@@ -120,6 +121,6 @@
   <script src="data/referencia/municipios.js?v=eac2785b65"></script>
   <script src="data/misiones.js?v=e57466e771"></script>
   <script src="js/geo-asistente.js?v=59a1140f16"></script>
-  <script src="js/nueva-mision.js?v=6ab59b9514"></script>
+  <script src="js/nueva-mision.js?v=02fbf3e125"></script>
 </body>
 </html>
