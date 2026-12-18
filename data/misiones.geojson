@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-18T13:54:23+01:00",
-  "n_misiones": 61,
+  "actualizado": "2026-12-18T13:58:11+01:00",
+  "n_misiones": 62,
   "crs": "EPSG:4326",
-  "huella": "2d523001706218a06814ece5c5459900b7804c9eecca65f7617a5f704ed556aa"
+  "huella": "2c9b84eb0ddb92c68290723abfb990ca3cb6dea5bdc8e05b5a4d9aace7d32543"
  },
  "features": [
   {
@@ -2096,6 +2096,113 @@
     "miniatura_url": "https://lh3.googleusercontent.com/d/1i0IsYuxMkma6GQyQYYLd4E-eTGmGde-v=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1i0IsYuxMkma6GQyQYYLd4E-eTGmGde-v=w1600",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1298718/files/outputs?shareToken=c0ad7079-1739-4de1-b644-3665f4922f0a",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261218T135750",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -4.814873,
+       37.434624
+      ],
+      [
+       -4.817103,
+       37.434028
+      ],
+      [
+       -4.818776,
+       37.433415
+      ],
+      [
+       -4.822702,
+       37.431916
+      ],
+      [
+       -4.825769,
+       37.430826
+      ],
+      [
+       -4.826499,
+       37.429821
+      ],
+      [
+       -4.82549,
+       37.428475
+      ],
+      [
+       -4.822616,
+       37.42718
+      ],
+      [
+       -4.820557,
+       37.426976
+      ],
+      [
+       -4.818841,
+       37.427589
+      ],
+      [
+       -4.816803,
+       37.428986
+      ],
+      [
+       -4.815816,
+       37.430076
+      ],
+      [
+       -4.814315,
+       37.432018
+      ],
+      [
+       -4.812856,
+       37.43367
+      ],
+      [
+       -4.814873,
+       37.434624
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261218T135750",
+    "nombre": "CO_Lag_Tiscar",
+    "fecha": "2022-09-29",
+    "registrado": "2026-12-18T13:57:50+01:00",
+    "localidad": "Laguna Tíscar",
+    "municipio": "Puente Genil",
+    "provincia": "Córdoba",
+    "descripcion": "Vuelo de la laguna de Tíscar cuando se encontraba seca para con ello obtener una batimetría actualizada del vaso lagunar.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.84,
+    "n_imagenes": 241,
+    "centroide": [
+     -4.819732,
+     37.430622
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 53.91,
+    "imagen_url": "https://drive.google.com/file/d/1W3nZHYPYqoXvQ8wOfavLRzj_aVpcqzXB/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1W3nZHYPYqoXvQ8wOfavLRzj_aVpcqzXB=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1W3nZHYPYqoXvQ8wOfavLRzj_aVpcqzXB=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1298730/files/outputs?shareToken=7d57f1c1-be69-4e5f-a710-cf8dd7e6a2a0",
     "zona_id": null,
     "zona_nombre": null,
     "zona_n": null
