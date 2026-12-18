@@ -8,6 +8,11 @@ body.pagina-asistente { grid-template-rows: var(--alto-cabecera) 1fr; }
 .mapa-asistente.modo-dibujo { cursor: crosshair; }
 
 .paso { display: grid; gap: 10px; }
+.lugar-form { display: grid; gap: 4px; }
+.lugar-form label { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--tinta-2); }
+.lugar-fila { display: flex; gap: 6px; }
+.lugar-fila input { flex: 1; min-width: 0; min-height: 38px; padding: 6px 8px; border: 1px solid var(--tinta-2); border-radius: 3px; background: var(--blanco); font: inherit; }
+.lugar-fila input:focus { outline: 3px solid var(--foco, #0b5cad); outline-offset: 1px; }
 .paso h2 { font-size: 15px; display: flex; align-items: center; gap: 8px; }
 .paso .num {
   display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;

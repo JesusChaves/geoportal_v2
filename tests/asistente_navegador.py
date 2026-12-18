@@ -1,4 +1,5 @@
 """Prueba E2E del asistente «Nueva misión». Uso: python tests/asistente_navegador.py <raiz> <salida>"""
+import json
 import re
 import sys
 import tempfile
@@ -52,6 +53,33 @@ with sync_playwright() as p:
     pag.wait_for_timeout(500)
     comprobar(pag.locator("#ir-form").get_attribute("aria-disabled") == "true", "sin polígono, el botón del Form está desactivado")
     comprobar(pag.get_attribute(".titulo h1 a", "href") == "index.html", "el título del asistente enlaza al inicio del geoportal")
+
+    # Ir a un lugar
+    comprobar(pag.locator("#lugares option").count() > 785, "buscador con municipios y misiones")
+    transf0 = pag.evaluate("getComputedStyle(document.querySelector('.leaflet-proxy')).transform")
+    pag.fill("#lugar", "antas")
+    pag.press("#lugar", "Enter")
+    pag.wait_for_timeout(700)
+    comprobar("Antas (Almería)" in pag.inner_text("#lugar-msg"), "«antas» lleva a Antas (Almería): " + pag.inner_text("#lugar-msg"))
+    comprobar(pag.evaluate("getComputedStyle(document.querySelector('.leaflet-proxy')).transform") != transf0, "el mapa se acerca al municipio")
+    comprobar(pag.locator(".leaflet-overlay-pane path[stroke-dasharray='6 6']").count() >= 1, "término municipal marcado en discontinuo")
+    pag.fill("#lugar", "FUENTE DE PIEDRA")
+    pag.press("#lugar", "Enter")
+    pag.wait_for_timeout(500)
+    comprobar("Fuente de Piedra (Málaga)" in pag.inner_text("#lugar-msg"), "mayúsculas y tildes no importan")
+    nombre_m = next(f["properties"]["nombre"] for f in json.load(open(RAIZ / "data/misiones.geojson"))["features"])
+    pag.fill("#lugar", nombre_m)
+    pag.press("#lugar", "Enter")
+    pag.wait_for_timeout(500)
+    comprobar("Misión · " + nombre_m in pag.inner_text("#lugar-msg"), "también busca misiones registradas")
+    pag.fill("#lugar", "xyzzy")
+    pag.press("#lugar", "Enter")
+    pag.wait_for_timeout(300)
+    comprobar("No encuentro" in pag.inner_text("#lugar-msg"), "lugar inexistente: mensaje claro")
+    pag.fill("#lugar", "antas")
+    pag.press("#lugar", "Enter")
+    pag.wait_for_timeout(700)
+    pag.screenshot(path=str(SALIDA / "a0_lugar.png"))
 
     # Dibujar
     caja = pag.locator("#mapa").bounding_box()

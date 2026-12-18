@@ -236,6 +236,70 @@
     r.addEventListener('change', function () { if (r.checked) cambiarMetodo(r.value); });
   });
 
+  // ------------------------------------------------------------ ir a un lugar
+  // Municipios (data/referencia/municipios.js, IGN) y misiones ya registradas. Sin servicios externos.
+  function normal(t) {
+    return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  var lugares = [];
+  (window.MUNICIPIOS || []).forEach(function (m) {
+    lugares.push({ etiqueta: m[0] + ' (' + m[1] + ')', clave: normal(m[0]), extra: normal(m[1]), caja: m[2], anillos: m[3] });
+  });
+  if (window.MISIONES && window.MISIONES.features) {
+    window.MISIONES.features.forEach(function (f) {
+      var p = f.properties, b = L.geoJSON(f).getBounds();
+      lugares.push({ etiqueta: 'Misión · ' + p.nombre, clave: normal(p.nombre), extra: normal(p.localidad),
+        caja: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], anillos: null });
+    });
+  }
+  $('lugares').replaceChildren.apply($('lugares'), lugares.map(function (l) {
+    var o = document.createElement('option');
+    o.value = l.etiqueta;
+    return o;
+  }));
+  var capaLugar = L.layerGroup().addTo(mapa);
+
+  /** Mejor coincidencia: etiqueta exacta, nombre exacto, empieza por, contiene (también en provincia o localidad). */
+  function buscarLugar(texto) {
+    var q = normal(texto);
+    if (!q) return null;
+    var exacta = lugares.filter(function (l) { return normal(l.etiqueta) === q || l.clave === q; });
+    if (exacta.length) return exacta[0];
+    var empieza = lugares.filter(function (l) { return l.clave.indexOf(q) === 0; });
+    if (empieza.length) return empieza.sort(function (a, b) { return a.clave.length - b.clave.length; })[0];
+    var contiene = lugares.filter(function (l) { return l.clave.indexOf(q) >= 0 || l.extra.indexOf(q) >= 0; });
+    return contiene.length ? contiene[0] : null;
+  }
+
+  function irALugar(l) {
+    capaLugar.clearLayers();
+    var caja = L.latLngBounds([l.caja[1], l.caja[0]], [l.caja[3], l.caja[2]]);
+    if (l.anillos) {
+      l.anillos.forEach(function (a) {
+        L.polygon(a.map(function (p) { return [p[1], p[0]]; }), {
+          color: '#0b0f14', weight: 2, dashArray: '6 6', fill: false, interactive: false
+        }).addTo(capaLugar);
+      });
+    }
+    mapa.fitBounds(caja, { padding: [30, 30], maxZoom: 17 });
+    $('lugar-msg').textContent = l.etiqueta + (l.anillos ? ': término municipal marcado en discontinuo.' : '.');
+  }
+
+  $('lugar-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var l = buscarLugar($('lugar').value);
+    if (l) irALugar(l);
+    else $('lugar-msg').textContent = 'No encuentro «' + $('lugar').value.trim() + '». Prueba con el nombre de un municipio de Andalucía.';
+  });
+  // Al elegir una sugerencia de la lista, ir directamente.
+  $('lugar').addEventListener('input', function (ev) {
+    if (ev.inputType === 'insertReplacementText' || ev.inputType === undefined) {
+      var v = normal($('lugar').value);
+      var l = lugares.filter(function (x) { return normal(x.etiqueta) === v; })[0];
+      if (l) irALugar(l);
+    }
+  });
+
   // ------------------------------------------------------------------ botones
   $('ir-form').addEventListener('click', function (e) {
     if (!estado.resultado) e.preventDefault();
