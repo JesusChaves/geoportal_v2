@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-18T13:08:34+01:00",
-  "n_misiones": 55,
+  "actualizado": "2026-12-18T13:25:12+01:00",
+  "n_misiones": 56,
   "crs": "EPSG:4326",
-  "huella": "ec49c5db44047aec58339bf912817dc13d0f73820a521e57f57eeb727ebc5222"
+  "huella": "8a0a82cb35d996ece390791adc0cd2f1f7b9b84e890967fc2500190e7d0192ff"
  },
  "features": [
   {
@@ -109,7 +109,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1294243/files/outputs?shareToken=3faec8ea-11bd-45a8-9057-12908e932bdb",
     "zona_id": "z-if-guajares",
     "zona_nombre": "IF Guajares",
-    "zona_n": 4
+    "zona_n": 5
    }
   },
   {
@@ -1290,7 +1290,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1294269/files/outputs?shareToken=42ebf09e-26b7-4ce7-9192-bb735dbf6b05",
     "zona_id": "z-if-guajares",
     "zona_nombre": "IF Guajares",
-    "zona_n": 4
+    "zona_n": 5
    }
   },
   {
@@ -1389,7 +1389,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1294290/files/outputs?shareToken=ff2cbae3-0596-4d4e-a1e1-8f839e520f85",
     "zona_id": "z-if-guajares",
     "zona_nombre": "IF Guajares",
-    "zona_n": 4
+    "zona_n": 5
    }
   },
   {
@@ -1451,7 +1451,7 @@
     "nombre": "04_Guajares_20220926",
     "fecha": "2022-09-26",
     "registrado": "2026-12-18T13:08:06+01:00",
-    "localidad": "Incendio Forestal Guajares 03",
+    "localidad": "Incendio Forestal Guajares 04",
     "municipio": "Los Guájares",
     "provincia": "Granada",
     "descripcion": "Parcelas de validación del grado de afección en el incendio forestal de la sierra de Guajares (Sep 2022). Las parcelas, solicitadas por la Oficina de redacción de proyectos, permite validar las estimaciones realizadas con fotos satelitales, y con ello, redactar el proyecto de emergencia tras el incendio. Esta misión cubre la parcela 04",
@@ -1480,7 +1480,102 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1294437/files/outputs?shareToken=4318577b-0c3e-4c97-a01b-5bd99d5723d5",
     "zona_id": "z-if-guajares",
     "zona_nombre": "IF Guajares",
-    "zona_n": 4
+    "zona_n": 5
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261218T132433",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.644539,
+       36.895691
+      ],
+      [
+       -3.643553,
+       36.89552
+      ],
+      [
+       -3.64293,
+       36.893478
+      ],
+      [
+       -3.643381,
+       36.892706
+      ],
+      [
+       -3.64426,
+       36.891591
+      ],
+      [
+       -3.646363,
+       36.889035
+      ],
+      [
+       -3.648593,
+       36.887645
+      ],
+      [
+       -3.650266,
+       36.888125
+      ],
+      [
+       -3.651039,
+       36.889704
+      ],
+      [
+       -3.648615,
+       36.892569
+      ],
+      [
+       -3.645912,
+       36.894902
+      ],
+      [
+       -3.644539,
+       36.895691
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261218T132433",
+    "nombre": "05_Guajares_20220926",
+    "fecha": "2022-09-26",
+    "registrado": "2026-12-18T13:24:33+01:00",
+    "localidad": "Incendio Forestal Guajares 05",
+    "municipio": "Los Guájares",
+    "provincia": "Granada",
+    "descripcion": "Parcelas de validación del grado de afección en el incendio forestal de la sierra de Guajares (Sep 2022). Las parcelas, solicitadas por la Oficina de redacción de proyectos, permite validar las estimaciones realizadas con fotos satelitales, y con ello, redactar el proyecto de emergencia tras el incendio. Esta misión cubre la parcela 05",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.75,
+    "n_imagenes": 116,
+    "centroide": [
+     -3.646851,
+     36.891553
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 32.08,
+    "imagen_url": "https://drive.google.com/file/d/1BJghiM05IXsFY8lDSI93npLwF_IPAeOi/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1BJghiM05IXsFY8lDSI93npLwF_IPAeOi=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1BJghiM05IXsFY8lDSI93npLwF_IPAeOi=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1294439/files/outputs?shareToken=bac1a45a-1a1f-4cdc-86da-ea24957f8723",
+    "zona_id": "z-if-guajares",
+    "zona_nombre": "IF Guajares",
+    "zona_n": 5
    }
   },
   {
