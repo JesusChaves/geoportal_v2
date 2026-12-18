@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-18T13:49:54+01:00",
-  "n_misiones": 60,
+  "actualizado": "2026-12-18T13:54:23+01:00",
+  "n_misiones": 61,
   "crs": "EPSG:4326",
-  "huella": "430b052506f9c23174c6953da3abf64595957b94ee2e5877fe99448adf092300"
+  "huella": "2d523001706218a06814ece5c5459900b7804c9eecca65f7617a5f704ed556aa"
  },
  "features": [
   {
@@ -2096,6 +2096,101 @@
     "miniatura_url": "https://lh3.googleusercontent.com/d/1i0IsYuxMkma6GQyQYYLd4E-eTGmGde-v=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1i0IsYuxMkma6GQyQYYLd4E-eTGmGde-v=w1600",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1298718/files/outputs?shareToken=c0ad7079-1739-4de1-b644-3665f4922f0a",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261218T135353",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -4.628746,
+       37.462801
+      ],
+      [
+       -4.621539,
+       37.458152
+      ],
+      [
+       -4.620938,
+       37.457727
+      ],
+      [
+       -4.621346,
+       37.456892
+      ],
+      [
+       -4.62274,
+       37.454951
+      ],
+      [
+       -4.622998,
+       37.454627
+      ],
+      [
+       -4.624156,
+       37.454644
+      ],
+      [
+       -4.631681,
+       37.458985
+      ],
+      [
+       -4.63265,
+       37.460434
+      ],
+      [
+       -4.632371,
+       37.46212
+      ],
+      [
+       -4.630655,
+       37.462171
+      ],
+      [
+       -4.628746,
+       37.462801
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261218T135353",
+    "nombre": "CO_Lag_el_Rincon",
+    "fecha": "2022-09-29",
+    "registrado": "2026-12-18T13:53:53+01:00",
+    "localidad": "Laguna del Rincón",
+    "municipio": "Aguilar de la Frontera",
+    "provincia": "Córdoba",
+    "descripcion": "Vuelo de la laguna del Rincón cuando se encontraba seca para con ello obtener una batimetría actualizada del vaso lagunar.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.4,
+    "n_imagenes": 256,
+    "centroide": [
+     -4.626876,
+     37.458811
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 48.44,
+    "imagen_url": "https://drive.google.com/file/d/1jas1ZeBjdCp5vSVk44S2ajzYlfjyKpdh/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1jas1ZeBjdCp5vSVk44S2ajzYlfjyKpdh=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1jas1ZeBjdCp5vSVk44S2ajzYlfjyKpdh=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1298727/files/outputs?shareToken=08642e68-ffdc-4b8a-b7e3-157d91514fe2",
     "zona_id": null,
     "zona_nombre": null,
     "zona_n": null
