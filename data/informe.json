@@ -1,7 +1,13 @@
 {
- "actualizado": "2026-12-18T12:15:56+01:00",
- "filas": 51,
- "publicadas": 51,
+ "actualizado": "2026-12-18T12:33:57+01:00",
+ "filas": 52,
+ "publicadas": 52,
  "rechazadas": [],
- "avisos": []
+ "avisos": [
+  {
+   "fila": 53,
+   "nombre": "01_Guajares_20220926",
+   "aviso": "el nombre lleva la fecha 20220926 pero FECHA es 2022-06-20"
+  }
+ ]
 }

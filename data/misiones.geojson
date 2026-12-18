@@ -3,12 +3,115 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-18T12:15:56+01:00",
-  "n_misiones": 51,
+  "actualizado": "2026-12-18T12:33:57+01:00",
+  "n_misiones": 52,
   "crs": "EPSG:4326",
-  "huella": "eb952deefc5c97324af9827765945cb70ff0138e8321ae270d93c7f4a50ad7fc"
+  "huella": "f2db95445a0d275486096309172c39d645d0af755d45dffe38893952d57f054c"
  },
  "features": [
+  {
+   "type": "Feature",
+   "id": "m20261218T123329",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.516188,
+       36.888828
+      ],
+      [
+       -3.515373,
+       36.8902
+      ],
+      [
+       -3.514408,
+       36.891436
+      ],
+      [
+       -3.514086,
+       36.89195
+      ],
+      [
+       -3.512971,
+       36.892173
+      ],
+      [
+       -3.512263,
+       36.892156
+      ],
+      [
+       -3.511384,
+       36.891882
+      ],
+      [
+       -3.51044,
+       36.892002
+      ],
+      [
+       -3.510161,
+       36.888914
+      ],
+      [
+       -3.511548,
+       36.887087
+      ],
+      [
+       -3.513271,
+       36.886477
+      ],
+      [
+       -3.515159,
+       36.887541
+      ],
+      [
+       -3.515845,
+       36.887918
+      ],
+      [
+       -3.516188,
+       36.888828
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261218T123329",
+    "nombre": "01_Guajares_20220926",
+    "fecha": "2022-06-20",
+    "registrado": "2026-12-18T12:33:29+01:00",
+    "localidad": "Incendio Forestal Guajares 01",
+    "municipio": "El Pinar",
+    "provincia": "Granada",
+    "descripcion": "Parcelas de validación del grado de afección en el incendio forestal de la sierra de Guajares (Sep 2022). Las parcelas, solicitadas por la Oficina de redacción de proyectos, permite validar las estimaciones realizadas con fotos satelitales, y con ello, redactar el proyecto de emergencia tras el incendio.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.63,
+    "n_imagenes": 92,
+    "centroide": [
+     -3.512943,
+     36.889433
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 24.2,
+    "imagen_url": "https://drive.google.com/file/d/16GQNbj5VU4xI5Jg_63ppZv36eA5qZgFF/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/16GQNbj5VU4xI5Jg_63ppZv36eA5qZgFF=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/16GQNbj5VU4xI5Jg_63ppZv36eA5qZgFF=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1294243/files/outputs?shareToken=3faec8ea-11bd-45a8-9057-12908e932bdb",
+    "zona_id": "z-antas-vuelo-no-inicio",
+    "zona_nombre": "Antas (Vuelo No Inicio)",
+    "zona_n": 11
+   }
+  },
   {
    "type": "Feature",
    "id": "m20261218T100628",
@@ -133,7 +236,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1283506/files/outputs?shareToken=b8960428-35e6-4321-8303-d8b375b132b4",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 10
+    "zona_n": 11
    }
   },
   {
@@ -256,7 +359,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1283507/files/outputs?shareToken=e6e7d56f-89c0-44c9-add7-99f504f32a55",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 10
+    "zona_n": 11
    }
   },
   {
@@ -267,80 +370,72 @@
     "coordinates": [
      [
       [
-       -1.893597,
-       37.232823
+       -1.897203,
+       37.229372
       ],
       [
-       -1.894528,
-       37.22853
+       -1.898592,
+       37.23078
       ],
       [
-       -1.900491,
-       37.229418
+       -1.896748,
+       37.234093
       ],
       [
-       -1.904995,
-       37.227403
+       -1.8919,
+       37.232215
       ],
       [
-       -1.907698,
-       37.23058
+       -1.889497,
+       37.229926
       ],
       [
-       -1.904952,
-       37.23222
+       -1.887438,
+       37.226373
       ],
       [
-       -1.907269,
-       37.235875
+       -1.886451,
+       37.222854
       ],
       [
-       -1.911001,
-       37.238505
+       -1.884864,
+       37.222103
       ],
       [
-       -1.914219,
-       37.240554
+       -1.884778,
+       37.220155
       ],
       [
-       -1.915678,
-       37.242843
+       -1.886365,
+       37.217422
       ],
       [
-       -1.916278,
-       37.246702
+       -1.890741,
+       37.217798
       ],
       [
-       -1.916536,
-       37.248376
+       -1.89649,
+       37.218993
       ],
       [
-       -1.915678,
-       37.250117
+       -1.896104,
+       37.220838
       ],
       [
-       -1.913104,
-       37.249708
+       -1.892972,
+       37.222273
       ],
       [
-       -1.911559,
-       37.246668
+       -1.893487,
+       37.226305
       ],
       [
-       -1.911731,
-       37.243594
+       -1.894946,
+       37.22832
       ],
       [
-       -1.905081,
-       37.239769
-      ],
-      [
-       -1.901778,
-       37.234918
-      ],
-      [
-       -1.893597,
-       37.232823
+       -1.897203,
+       37.229372
       ]
      ]
     ]
@@ -368,18 +463,18 @@
     "gsd_cm_px": 3.56,
     "n_imagenes": 621,
     "centroide": [
-     -1.906013,
-     37.236979
+     -1.891358,
+     37.224867
     ],
     "centroide_origen": "hoja",
-    "area_ha": 145.77,
+    "area_ha": 115.93,
     "imagen_url": "https://drive.google.com/file/d/1bGySb8-Ilu53AYxp7oYgn7XfGirmxVW2/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1bGySb8-Ilu53AYxp7oYgn7XfGirmxVW2=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1bGySb8-Ilu53AYxp7oYgn7XfGirmxVW2=w1600",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1284396/map?shareToken=d28c5c1c-8441-42d7-93cb-4ca5d97a606c",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 10
+    "zona_n": 11
    }
   },
   {
@@ -470,7 +565,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1284417/files/outputs?shareToken=3deed038-4938-4d36-a88e-b872fe9bac5a",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 10
+    "zona_n": 11
    }
   },
   {
@@ -561,7 +656,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1284419/files/outputs?shareToken=bcc3b61f-e466-473b-a2ef-8bde20450632",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 10
+    "zona_n": 11
    }
   },
   {
@@ -664,7 +759,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1284420/files/outputs?shareToken=544ebb1d-f2b2-4bf0-88cb-d194773864b3",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 10
+    "zona_n": 11
    }
   },
   {
@@ -791,7 +886,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1284866/files/outputs?shareToken=100de284-96dc-4294-99d1-9da6d2b49a6a",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 10
+    "zona_n": 11
    }
   },
   {
@@ -906,7 +1001,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1286745/files/outputs?shareToken=5e19ed5f-539b-42a7-8683-369520e88ed5",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 10
+    "zona_n": 11
    }
   },
   {
@@ -1017,7 +1112,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1286746/map?shareToken=00145873-c9a7-47a6-8b7e-34183e996367",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 10
+    "zona_n": 11
    }
   },
   {
@@ -1096,7 +1191,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1286748/files/outputs?shareToken=0be11d20-4f6b-4061-b228-746a34e3b4ad",
     "zona_id": "z-antas-vuelo-no-inicio",
     "zona_nombre": "Antas (Vuelo No Inicio)",
-    "zona_n": 10
+    "zona_n": 11
    }
   },
   {
