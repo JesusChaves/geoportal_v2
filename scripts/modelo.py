@@ -104,6 +104,15 @@ class ErrorFila(ValueError):
 
 # ---------------------------------------------------------------- utilidades
 
+def fecha_valida(aaaammdd):
+    """True si «AAAAMMDD» es una fecha real."""
+    try:
+        date(int(aaaammdd[:4]), int(aaaammdd[4:6]), int(aaaammdd[6:]))
+        return True
+    except ValueError:
+        return False
+
+
 def normalizar_cabecera(texto: str) -> str:
     sin_tildes = unicodedata.normalize("NFKD", texto or "")
     sin_tildes = "".join(c for c in sin_tildes if not unicodedata.combining(c))
@@ -432,11 +441,11 @@ def fila_a_feature(fila: dict) -> tuple[dict, list[str]]:
 
     area_ha, calculado = area_y_centroide(geom)
 
-    if not re.fullmatch(r"\d{8}_[A-Za-z0-9_.-]+", nombre):
-        avisos.append("NOMBRE no sigue el formato AAAAMMDD_Lugar_Objetivo (¿registro de prueba?)")
-    prefijo = re.match(r"(\d{8})_", nombre)
-    if prefijo and prefijo.group(1) != fecha.replace("-", ""):
-        avisos.append(f"el nombre empieza por {prefijo.group(1)} pero FECHA es {fecha}")
+    # El nombre es libre: debe coincidir con el de la carpeta del repositorio de vuelos.
+    # Solo se avisa si lleva una fecha AAAAMMDD (en cualquier posición) y ninguna coincide con FECHA.
+    fechas_nombre = [f for f in re.findall(r"(?<!\d)(20\d{6})(?!\d)", nombre) if fecha_valida(f)]
+    if fechas_nombre and fecha.replace("-", "") not in fechas_nombre:
+        avisos.append(f"el nombre lleva la fecha {fechas_nombre[0]} pero FECHA es {fecha}")
     if fecha > date.today().isoformat():
         avisos.append(f"FECHA en el futuro: {fecha}")
 
