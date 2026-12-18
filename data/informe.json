@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-18T09:34:48+01:00",
- "filas": 39,
- "publicadas": 39,
+ "actualizado": "2026-12-18T09:44:22+01:00",
+ "filas": 40,
+ "publicadas": 40,
  "rechazadas": [],
  "avisos": [
   {
@@ -47,6 +47,11 @@
   {
    "fila": 40,
    "nombre": "Zostera_SaltesSE_20230830",
+   "aviso": "NOMBRE no sigue el formato AAAAMMDD_Lugar_Objetivo (¿registro de prueba?)"
+  },
+  {
+   "fila": 41,
+   "nombre": "Zostera_SaltesSCentro_20230830",
    "aviso": "NOMBRE no sigue el formato AAAAMMDD_Lugar_Objetivo (¿registro de prueba?)"
   }
  ]
