@@ -91,6 +91,12 @@ with sync_playwright() as p:
     con_imagen = bool(primero.get("imagen_url"))
     comprobar(pag.locator("#ficha-figura").is_visible() == con_imagen, f"miniatura visible si la misión tiene imagen ({con_imagen})")
     if con_imagen:
+        # Imagen grande simulada (como las capturas reales de 1600 px) para probar el zoom.
+        from PIL import Image as _Img
+        grande = Path("/tmp/img_grande_prueba.jpg")
+        if not grande.exists():
+            _Img.new("RGB", (1600, 1000), (60, 110, 90)).save(grande, quality=70)
+        pag.route(re.compile(r"googleusercontent\.com/d/.*=w(1600|4000)"), lambda r: (imagenes_pedidas.append(r.request.url), r.fulfill(path=str(grande))))
         pag.click("#ficha-miniatura")
         pag.wait_for_timeout(400)
         comprobar(pag.evaluate("document.getElementById('visor-imagen').open"), "la miniatura abre el visor de imagen")
@@ -98,6 +104,49 @@ with sync_playwright() as p:
         comprobar("=w1600" in src or "sz=w1600" in src, f"el visor carga la imagen grande ({src})")
         comprobar(pag.locator("#vi-img").is_visible(), "imagen visible en el visor")
         pag.screenshot(path=str(SALIDA / "2b_visor_imagen.png"))
+        # Zoom del visor
+        escala = lambda: pag.evaluate("(() => { const t = getComputedStyle(document.getElementById('vi-img')).transform; return t === 'none' ? 1 : new DOMMatrix(t).a; })()")
+        pedidas = []
+        pag.on("request", lambda r: pedidas.append(r.url))
+        caja = pag.locator("#vi-img").bounding_box()
+        cx, cy = caja["x"] + caja["width"] * 0.3, caja["y"] + caja["height"] * 0.3
+        comprobar(pag.inner_text("#vi-nivel") == "100 %" and pag.locator("#vi-menos").is_disabled(), "visor: arranca ajustado al 100 %")
+        pag.mouse.move(cx, cy)
+        pag.mouse.wheel(0, -400)
+        pag.wait_for_timeout(300)
+        s1 = escala()
+        comprobar(s1 > 1.5, f"rueda del ratón amplía la imagen (x{s1:.2f})")
+        caja2 = pag.locator("#vi-img").bounding_box()
+        fx = (cx - caja2["x"]) / caja2["width"]
+        comprobar(abs(fx - 0.3) < 0.03, f"el zoom se centra en el puntero ({fx:.2f})")
+        comprobar(any("=w4000" in u for u in pedidas), "al ampliar pide la imagen en alta resolución")
+        antes = pag.locator("#vi-img").bounding_box()["x"]
+        pag.mouse.move(cx, cy); pag.mouse.down(); pag.mouse.move(cx + 120, cy + 40, steps=6); pag.mouse.up()
+        pag.wait_for_timeout(200)
+        comprobar(abs(pag.locator("#vi-img").bounding_box()["x"] - antes - 120) < 3, "arrastrar mueve la imagen ampliada")
+        pag.screenshot(path=str(SALIDA / "2c_visor_zoom.png"))
+        pag.click("#vi-ajustar"); pag.wait_for_timeout(150)
+        comprobar(escala() == 1 and pag.inner_text("#vi-nivel") == "100 %", "«Ajustar» vuelve al 100 %")
+        pag.click("#vi-mas"); pag.click("#vi-mas"); pag.wait_for_timeout(150)
+        comprobar(abs(escala() - 2.25) < 0.01 and pag.inner_text("#vi-nivel") == "225 %", "botón + amplía por pasos")
+        pag.click("#vi-menos"); pag.wait_for_timeout(150)
+        comprobar(abs(escala() - 1.5) < 0.01, "botón − reduce")
+        pag.keyboard.press("0"); pag.wait_for_timeout(100)
+        comprobar(escala() == 1, "tecla 0 ajusta")
+        pag.keyboard.press("+"); pag.wait_for_timeout(100)
+        comprobar(escala() > 1, "tecla + amplía")
+        pag.keyboard.press("0")
+        c = pag.locator("#vi-img").bounding_box()
+        pag.mouse.dblclick(c["x"] + c["width"] / 2, c["y"] + c["height"] / 2); pag.wait_for_timeout(150)
+        comprobar(abs(escala() - 2.5) < 0.01, "doble clic amplía")
+        pag.mouse.dblclick(c["x"] + c["width"] / 2, c["y"] + c["height"] / 2); pag.wait_for_timeout(150)
+        comprobar(escala() == 1, "segundo doble clic ajusta")
+        for _ in range(12):
+            pag.mouse.wheel(0, -500); pag.wait_for_timeout(40)
+        comprobar(abs(escala() - 8) < 0.01, "zoom máximo x8")
+        pag.keyboard.press("Escape"); pag.wait_for_timeout(200)
+        pag.click("#ficha-miniatura"); pag.wait_for_timeout(400)
+        comprobar(escala() == 1, "al reabrir, la imagen vuelve ajustada")
         pag.keyboard.press("Escape")
         pag.wait_for_timeout(300)
         comprobar(not pag.evaluate("document.getElementById('visor-imagen').open") and not pag.locator("#ficha").is_hidden(),

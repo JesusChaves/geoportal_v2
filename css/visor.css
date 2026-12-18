@@ -263,11 +263,20 @@ input:focus, select:focus { border-color: var(--foco); }
 .vi-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--regla); }
 .vi-cabecera h2 { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
 .vi-cabecera .cerrar { position: static; }
-.vi-cuerpo { display: grid; place-items: center; min-height: 200px; background: #0b0f14; }
-.vi-cuerpo img { display: block; max-width: 100%; max-height: calc(92vh - 110px); object-fit: contain; }
+.vi-cuerpo { display: grid; place-items: center; min-height: 200px; background: #0b0f14; overflow: hidden; touch-action: none; user-select: none; }
+.vi-cuerpo img { display: block; max-width: 100%; max-height: calc(92vh - 130px); object-fit: contain; transform-origin: 50% 50%; cursor: zoom-in; -webkit-user-drag: none; }
+.vi-cuerpo.ampliada img { cursor: grab; }
+.vi-cuerpo:focus-visible { outline: 3px solid var(--acento-2); outline-offset: -3px; }
+.vi-cuerpo.arrastrando img { cursor: grabbing; }
 .vi-estado { margin: 0; padding: 24px; color: #fff; font-size: 14px; text-align: center; }
 .vi-estado:empty { display: none; }
-.vi-pie { padding: 8px 14px; font-size: 13px; text-align: right; }
+.vi-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 8px 14px; font-size: 13px; }
+.vi-zoom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vi-zoom .boton { min-width: 36px; min-height: 32px; padding: 2px 10px; font-size: 15px; }
+.vi-zoom #vi-ajustar { font-size: 13px; }
+.vi-zoom output { min-width: 52px; text-align: center; font: 13px var(--mono); }
+.vi-pista { color: var(--tinta-2); font-size: 12px; }
+@media (max-width: 700px) { .vi-pista { display: none; } }
 .vi-pie a { color: var(--acento-2); }
 
 /* Zonas recurrentes */

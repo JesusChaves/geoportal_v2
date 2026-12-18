@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f4ee">
   <link rel="icon" href="images/logo_junta.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
-  <link rel="stylesheet" href="css/visor.css?v=cd4e404d43">
+  <link rel="stylesheet" href="css/visor.css?v=7a194d789f">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="texturas-defs"></defs></svg>
@@ -221,16 +221,23 @@
     <h2 id="vi-titulo"></h2>
     <button class="cerrar" id="vi-cerrar" type="button" aria-label="Cerrar imagen">×</button>
   </div>
-  <div class="vi-cuerpo">
+  <div class="vi-cuerpo" id="vi-cuerpo" tabindex="0" aria-label="Imagen de la misión. Teclas + y − para ampliar, 0 para ajustar y flechas para moverse">
     <img id="vi-img" alt="" referrerpolicy="no-referrer">
     <p class="vi-estado" id="vi-estado" aria-live="polite"></p>
   </div>
   <div class="vi-pie">
+    <div class="vi-zoom" role="group" aria-label="Zoom de la imagen">
+      <button class="boton" id="vi-menos" type="button" aria-label="Alejar">−</button>
+      <output id="vi-nivel" aria-live="polite">100 %</output>
+      <button class="boton" id="vi-mas" type="button" aria-label="Acercar">+</button>
+      <button class="boton" id="vi-ajustar" type="button">Ajustar</button>
+      <span class="vi-pista">Rueda, pellizco o doble clic para ampliar · arrastra para moverte</span>
+    </div>
     <a id="vi-original" target="_blank" rel="noopener noreferrer">Abrir el original en Drive <span aria-hidden="true">↗</span><span class="sr-only"> (pestaña nueva)</span></a>
   </div>
 </dialog>
   <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
   <script src="data/misiones.js?v=458b2a26a8"></script>
-  <script src="js/visor.js?v=90dd6f66cc"></script>
+  <script src="js/visor.js?v=873bda4f29"></script>
 </body>
 </html>
