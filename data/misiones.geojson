@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-18T13:37:46+01:00",
-  "n_misiones": 58,
+  "actualizado": "2026-12-18T13:43:51+01:00",
+  "n_misiones": 59,
   "crs": "EPSG:4326",
-  "huella": "7c7c6102e6aa5892cd50e51b34720f3a63bb9c29b156f99d924497b75cc0cd84"
+  "huella": "b7aaf2a7990a630dd945695b93b7094b8af1b87c89b28dca526991a4df9c402f"
  },
  "features": [
   {
@@ -1858,6 +1858,145 @@
     "miniatura_url": "https://lh3.googleusercontent.com/d/1eHUaax4XsfnnLD2Xkx5g1aNd2Hc4wctw=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1eHUaax4XsfnnLD2Xkx5g1aNd2Hc4wctw=w1600",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1296635/files/outputs?shareToken=ca3833f8-07db-4f90-87e4-6df26104294a",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261218T134321",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -4.212105,
+       37.579381
+      ],
+      [
+       -4.211118,
+       37.581217
+      ],
+      [
+       -4.208373,
+       37.582475
+      ],
+      [
+       -4.204083,
+       37.582679
+      ],
+      [
+       -4.200565,
+       37.582441
+      ],
+      [
+       -4.198506,
+       37.581319
+      ],
+      [
+       -4.198248,
+       37.579245
+      ],
+      [
+       -4.198463,
+       37.577783
+      ],
+      [
+       -4.199492,
+       37.576355
+      ],
+      [
+       -4.199106,
+       37.57479
+      ],
+      [
+       -4.198506,
+       37.573056
+      ],
+      [
+       -4.19842,
+       37.572206
+      ],
+      [
+       -4.198892,
+       37.571254
+      ],
+      [
+       -4.201809,
+       37.57122
+      ],
+      [
+       -4.205284,
+       37.571152
+      ],
+      [
+       -4.207601,
+       37.571662
+      ],
+      [
+       -4.20803,
+       37.57394
+      ],
+      [
+       -4.207601,
+       37.575538
+      ],
+      [
+       -4.208459,
+       37.576117
+      ],
+      [
+       -4.20936,
+       37.576151
+      ],
+      [
+       -4.211118,
+       37.576899
+      ],
+      [
+       -4.211976,
+       37.578055
+      ],
+      [
+       -4.212105,
+       37.579381
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261218T134321",
+    "nombre": "CO_Lag_Salobral",
+    "fecha": "2022-09-29",
+    "registrado": "2026-12-18T13:43:21+01:00",
+    "localidad": "Laguna Salobral",
+    "municipio": "Luque",
+    "provincia": "Córdoba",
+    "descripcion": "Vuelo de la laguna del Salobral cuando se encontraba seca para con ello obtener una batimetría actualizada del vaso lagunar.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.96,
+    "n_imagenes": 693,
+    "centroide": [
+     -4.204381,
+     37.577281
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 120.04,
+    "imagen_url": "https://drive.google.com/file/d/1i0IsYuxMkma6GQyQYYLd4E-eTGmGde-v/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1i0IsYuxMkma6GQyQYYLd4E-eTGmGde-v=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1i0IsYuxMkma6GQyQYYLd4E-eTGmGde-v=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1298718/files/outputs?shareToken=c0ad7079-1739-4de1-b644-3665f4922f0a",
     "zona_id": null,
     "zona_nombre": null,
     "zona_n": null
