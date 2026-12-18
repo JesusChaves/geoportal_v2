@@ -3,12 +3,139 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-18T09:49:22+01:00",
-  "n_misiones": 41,
+  "actualizado": "2026-12-18T10:06:57+01:00",
+  "n_misiones": 42,
   "crs": "EPSG:4326",
-  "huella": "b404f97e4022274a64b68b13b44992a904c7dec505ab7c2208456c47b4cc80f0"
+  "huella": "570ac2ff7e9d7b3cb06a647a7c5f1b811e3944a7b7868ef999252a062ae2ae21"
  },
  "features": [
+  {
+   "type": "Feature",
+   "id": "m20261218T100628",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.939589,
+       37.254744
+      ],
+      [
+       -1.941755,
+       37.253378
+      ],
+      [
+       -1.939996,
+       37.250133
+      ],
+      [
+       -1.938688,
+       37.248067
+      ],
+      [
+       -1.938023,
+       37.24595
+      ],
+      [
+       -1.934677,
+       37.244481
+      ],
+      [
+       -1.931609,
+       37.242654
+      ],
+      [
+       -1.93,
+       37.242722
+      ],
+      [
+       -1.926826,
+       37.243798
+      ],
+      [
+       -1.92644,
+       37.245779
+      ],
+      [
+       -1.927469,
+       37.24998
+      ],
+      [
+       -1.928134,
+       37.250731
+      ],
+      [
+       -1.930365,
+       37.250885
+      ],
+      [
+       -1.932274,
+       37.249211
+      ],
+      [
+       -1.931609,
+       37.247674
+      ],
+      [
+       -1.933046,
+       37.247145
+      ],
+      [
+       -1.934634,
+       37.249006
+      ],
+      [
+       -1.936865,
+       37.252507
+      ],
+      [
+       -1.939001,
+       37.255114
+      ],
+      [
+       -1.939589,
+       37.254744
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261218T100628",
+    "nombre": "01_Antas_Aljariz_20220915",
+    "fecha": "2022-09-15",
+    "registrado": "2026-12-18T10:06:28+01:00",
+    "localidad": "Cauce del río Antas Zona 01 Aljariz",
+    "municipio": "Antas",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de obra de limpieza de cauce realizado por la UGC. Este vuelo corresponde a la zona 01",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.64,
+    "n_imagenes": 395,
+    "centroide": [
+     -1.933541,
+     37.247969
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 84.97,
+    "imagen_url": "https://drive.google.com/file/d/1OFx7WMgErvZ0DDQRal01AOXRreXOyqnd/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1OFx7WMgErvZ0DDQRal01AOXRreXOyqnd=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1OFx7WMgErvZ0DDQRal01AOXRreXOyqnd=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1283506/files/outputs?shareToken=b8960428-35e6-4321-8303-d8b375b132b4",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
   {
    "type": "Feature",
    "id": "m20261217T082254",
