@@ -109,7 +109,7 @@ def generar(geojson: dict) -> str:
         "Marca la zona volada de una de estas tres formas: dibujándola en el mapa, con una foto del dron y un radio, "
         "o con un archivo KML/KMZ. La foto y el archivo se leen en el navegador: no se suben a ningún sitio.",
         "2. Pulsa «Continuar en el formulario»: el Google Form se abre con el polígono (WKT), la LATITUD y la LONGITUD ya rellenos.",
-        "3. Nombre de la misión: `AAAAMMDD_Lugar_Objetivo`. La fecha del nombre debe coincidir con la fecha del vuelo.",
+        "3. Nombre de la misión: el mismo que la carpeta del vuelo en el repositorio del Operador. Si lleva una fecha AAAAMMDD (en cualquier posición), debe ser la del vuelo.",
         "4. Si un taxón, tipo de vuelo, departamento, piloto, aeronave, sensor o zona no está en la lista, escríbelo en «Otro»: quedará como opción para la próxima vez.",
         "5. Si rellenas el Form a mano, el polígono va en WKT, EPSG:4326, orden *longitud latitud*: "
         "`POLYGON ((-6.2 36.4, -6.1 36.4, -6.1 36.5, -6.2 36.4))`.",

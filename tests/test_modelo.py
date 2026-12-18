@@ -190,7 +190,7 @@ def test_epsg_distinto_se_rechaza_y_vacio_es_4326():
 
 def test_aviso_fecha_distinta_del_nombre():
     r = procesar(fila(**{"NOMBRE DE LA MISION": "20250505_Don_Melendo", "FECHA": "24/4/2025"}))
-    assert any("empieza por 20250505" in a["aviso"] for a in r["avisos"])
+    assert any("lleva la fecha 20250505" in a["aviso"] for a in r["avisos"])
 
 
 def test_aviso_centroide_de_la_hoja_lejos_del_poligono():
@@ -285,10 +285,17 @@ def test_no_aplica_es_vacio():
     assert procesar(fila(TAXON="No aplica"))["features"][0]["properties"]["taxon"] is None
 
 
-def test_nombre_sin_formato_avisa():
-    r = procesar(fila(**{"NOMBRE DE LA MISION": "Prueba test"}))
+def test_nombre_libre_no_avisa():
+    for nombre in ["Prueba test", "Zostera_Isla_Saltes_20240201", "Don_Melendo_20240201_vuelo2"]:
+        r = procesar(fila(**{"NOMBRE DE LA MISION": nombre, "FECHA": "1/2/2024"}))
+        assert len(r["features"]) == 1
+        assert not any("nombre" in a["aviso"].lower() for a in r["avisos"]), (nombre, r["avisos"])
+
+
+def test_fecha_del_nombre_distinta_avisa_en_cualquier_posicion():
+    r = procesar(fila(**{"NOMBRE DE LA MISION": "Zostera_Isla_Saltes_20240301", "FECHA": "1/2/2024"}))
     assert len(r["features"]) == 1
-    assert any("formato AAAAMMDD" in a["aviso"] for a in r["avisos"])
+    assert any("lleva la fecha 20240301" in a["aviso"] for a in r["avisos"])
 
 
 PIX4D = "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101"
