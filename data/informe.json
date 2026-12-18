@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-18T09:49:22+01:00",
- "filas": 41,
- "publicadas": 41,
+ "actualizado": "2026-12-18T10:06:57+01:00",
+ "filas": 42,
+ "publicadas": 42,
  "rechazadas": [],
  "avisos": [
   {
@@ -57,6 +57,11 @@
   {
    "fila": 42,
    "nombre": "Zostera_BIS_20230830",
+   "aviso": "NOMBRE no sigue el formato AAAAMMDD_Lugar_Objetivo (¿registro de prueba?)"
+  },
+  {
+   "fila": 43,
+   "nombre": "01_Antas_Aljariz_20220915",
    "aviso": "NOMBRE no sigue el formato AAAAMMDD_Lugar_Objetivo (¿registro de prueba?)"
   }
  ]
