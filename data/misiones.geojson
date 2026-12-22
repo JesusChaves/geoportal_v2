@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T09:02:08+01:00",
-  "n_misiones": 69,
+  "actualizado": "2026-12-22T09:09:15+01:00",
+  "n_misiones": 70,
   "crs": "EPSG:4326",
-  "huella": "81a6907bce489c3ce86ae20b9e2813ce66b23218d7a434390417a29a16789531"
+  "huella": "c2443145ad340296b525161d9e4151a8ab0e2942036677fc91a45683d8481043"
  },
  "features": [
   {
@@ -2305,6 +2305,200 @@
   },
   {
    "type": "Feature",
+   "id": "m20261222T090137",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.657888,
+       37.112541
+      ],
+      [
+       -2.659732,
+       37.113105
+      ],
+      [
+       -2.661427,
+       37.11124
+      ],
+      [
+       -2.66147,
+       37.110094
+      ],
+      [
+       -2.660612,
+       37.108948
+      ],
+      [
+       -2.659025,
+       37.107631
+      ],
+      [
+       -2.655957,
+       37.106399
+      ],
+      [
+       -2.653555,
+       37.106279
+      ],
+      [
+       -2.652225,
+       37.105971
+      ],
+      [
+       -2.65053,
+       37.107819
+      ],
+      [
+       -2.653383,
+       37.108606
+      ],
+      [
+       -2.65646,
+       37.109476
+      ],
+      [
+       -2.657704,
+       37.110383
+      ],
+      [
+       -2.657888,
+       37.112541
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T090137",
+    "nombre": "01_Nacimiento_inicio",
+    "fecha": "2022-10-05",
+    "registrado": "2026-12-22T09:01:37+01:00",
+    "localidad": "Cauce Río Andarax Nacimiento Zona 01",
+    "municipio": "Nacimiento",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 01 del tramo Nacimiento.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.77,
+    "n_imagenes": 135,
+    "centroide": [
+     -2.656944,
+     37.108989
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 31.94,
+    "imagen_url": "https://drive.google.com/file/d/1ayF4WMmVLUPr6TQ8nnq_T84kqTdEYki8/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1ayF4WMmVLUPr6TQ8nnq_T84kqTdEYki8=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1ayF4WMmVLUPr6TQ8nnq_T84kqTdEYki8=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1338403/files/outputs?shareToken=0965414a-b958-44cc-8d03-db75d15bf578",
+    "zona_id": "z-rio-andarax-vuelo-no-inicio",
+    "zona_nombre": "Río Andarax (Vuelo no inicio)",
+    "zona_n": 8
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261222T090847",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.650859,
+       37.108467
+      ],
+      [
+       -2.653642,
+       37.108109
+      ],
+      [
+       -2.654285,
+       37.106261
+      ],
+      [
+       -2.652398,
+       37.104157
+      ],
+      [
+       -2.649545,
+       37.102378
+      ],
+      [
+       -2.646997,
+       37.100321
+      ],
+      [
+       -2.644697,
+       37.101334
+      ],
+      [
+       -2.645834,
+       37.103541
+      ],
+      [
+       -2.646091,
+       37.104722
+      ],
+      [
+       -2.647185,
+       37.10467
+      ],
+      [
+       -2.650859,
+       37.108467
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T090847",
+    "nombre": "02_Nacimiento",
+    "fecha": "2022-10-05",
+    "registrado": "2026-12-22T09:08:47+01:00",
+    "localidad": "Cauce Río Andarax Nacimiento Zona 02",
+    "municipio": "Nacimiento",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 02 del tramo Nacimiento.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.68,
+    "n_imagenes": 132,
+    "centroide": [
+     -2.649603,
+     37.104585
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 35.63,
+    "imagen_url": "https://drive.google.com/file/d/1ld5IPFTKdsY5RZyoWaKziqWdOYaPLeXC/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1ld5IPFTKdsY5RZyoWaKziqWdOYaPLeXC=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1ld5IPFTKdsY5RZyoWaKziqWdOYaPLeXC=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1339027/files/outputs?shareToken=e6984cd5-d8bb-4f97-9d33-0941e926b38f",
+    "zona_id": "z-rio-andarax-vuelo-no-inicio",
+    "zona_nombre": "Río Andarax (Vuelo no inicio)",
+    "zona_n": 8
+   }
+  },
+  {
+   "type": "Feature",
    "id": "m20261222T084708",
    "geometry": {
     "type": "Polygon",
@@ -2479,7 +2673,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307413/map?shareToken=71890f25-1633-4e78-b40e-381d798d9309",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 7
+    "zona_n": 8
    }
   },
   {
@@ -2556,7 +2750,7 @@
     "localidad": "Cauce Río Andarax Zona 01 Alhama",
     "municipio": "Alhama de Almería",
     "provincia": "Almería",
-    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 01.",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 01 del tramo Alhama.",
     "taxon": null,
     "operador": "AMAYA",
     "departamento": "UGC",
@@ -2582,7 +2776,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307279/files/outputs?shareToken=e95a6ff6-8923-4582-8fd1-f731985fda52",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 7
+    "zona_n": 8
    }
   },
   {
@@ -2643,7 +2837,7 @@
     "localidad": "Cauce Río Andarax Zona 02 Alhama",
     "municipio": "Alhama de Almería",
     "provincia": "Almería",
-    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 02.",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 02 del tramo Alhama.",
     "taxon": null,
     "operador": "AMAYA",
     "departamento": "UGC",
@@ -2669,7 +2863,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307283/files/outputs?shareToken=f14587b0-1775-4969-b42f-2115cbc001f0",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 7
+    "zona_n": 8
    }
   },
   {
@@ -2734,7 +2928,7 @@
     "localidad": "Cauce Río Andarax Zona 03 Alhama",
     "municipio": "Alhama de Almería",
     "provincia": "Almería",
-    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 03.",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 03 del tramo Alhama.",
     "taxon": null,
     "operador": "AMAYA",
     "departamento": "UGC",
@@ -2760,7 +2954,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307348/files/outputs?shareToken=c7d26bcd-bf79-43c8-abb8-e50b3c509fed",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 7
+    "zona_n": 8
    }
   },
   {
@@ -2833,7 +3027,7 @@
     "localidad": "Cauce Río Andarax Zona 04 Alhama",
     "municipio": "Santa Fe de Mondújar",
     "provincia": "Almería",
-    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 04.",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 04 del tramo Alhama.",
     "taxon": null,
     "operador": "AMAYA",
     "departamento": "UGC",
@@ -2859,7 +3053,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307349/files/outputs?shareToken=d596f762-9ffd-4402-95ef-296b0757209f",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 7
+    "zona_n": 8
    }
   },
   {
@@ -2940,7 +3134,7 @@
     "localidad": "Cauce Río Andarax Zona 05 Alhama",
     "municipio": "Alhama de Almería",
     "provincia": "Almería",
-    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 05.",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 05 del tramo Alhama.",
     "taxon": null,
     "operador": "AMAYA",
     "departamento": "UGC",
@@ -2966,110 +3160,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1348734/files/outputs?shareToken=9ed7985e-9542-4b20-ad07-7eb60bab4ad7",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 7
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "m20261222T090137",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -2.657888,
-       37.112541
-      ],
-      [
-       -2.659732,
-       37.113105
-      ],
-      [
-       -2.661427,
-       37.11124
-      ],
-      [
-       -2.66147,
-       37.110094
-      ],
-      [
-       -2.660612,
-       37.108948
-      ],
-      [
-       -2.659025,
-       37.107631
-      ],
-      [
-       -2.655957,
-       37.106399
-      ],
-      [
-       -2.653555,
-       37.106279
-      ],
-      [
-       -2.652225,
-       37.105971
-      ],
-      [
-       -2.65053,
-       37.107819
-      ],
-      [
-       -2.653383,
-       37.108606
-      ],
-      [
-       -2.65646,
-       37.109476
-      ],
-      [
-       -2.657704,
-       37.110383
-      ],
-      [
-       -2.657888,
-       37.112541
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "m20261222T090137",
-    "nombre": "01_Nacimiento_inicio",
-    "fecha": "2022-11-02",
-    "registrado": "2026-12-22T09:01:37+01:00",
-    "localidad": "Cauce Río Andarax Nacimiento Zona 01",
-    "municipio": "Nacimiento",
-    "provincia": "Almería",
-    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 01 del tramo Nacimiento.",
-    "taxon": null,
-    "operador": "AMAYA",
-    "departamento": "UGC",
-    "tipo_vuelo": "Fotogrametria",
-    "piloto": "Mar Martínez",
-    "dron": "DJI Mavic 3 Enterprise",
-    "sensor": "RGB",
-    "altura_m": 120.0,
-    "altura_min_m": null,
-    "altura_max_m": null,
-    "altura_nota": null,
-    "gsd_cm_px": 3.77,
-    "n_imagenes": 135,
-    "centroide": [
-     -2.656944,
-     37.108989
-    ],
-    "centroide_origen": "hoja",
-    "area_ha": 31.94,
-    "imagen_url": "https://drive.google.com/file/d/1ayF4WMmVLUPr6TQ8nnq_T84kqTdEYki8/view",
-    "miniatura_url": "https://lh3.googleusercontent.com/d/1ayF4WMmVLUPr6TQ8nnq_T84kqTdEYki8=w480",
-    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1ayF4WMmVLUPr6TQ8nnq_T84kqTdEYki8=w1600",
-    "pix4d_url": "https://cloud.pix4d.com/dataset/1338403/files/outputs?shareToken=0965414a-b958-44cc-8d03-db75d15bf578",
-    "zona_id": "z-rio-andarax-vuelo-no-inicio",
-    "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 7
+    "zona_n": 8
    }
   },
   {
