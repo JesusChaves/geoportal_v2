@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T08:35:06+01:00",
-  "n_misiones": 65,
+  "actualizado": "2026-12-22T08:38:08+01:00",
+  "n_misiones": 66,
   "crs": "EPSG:4326",
-  "huella": "9a331517854dbf0b01781a88b6f0337979e2f3830a95bfe1cf2185cf802c1ec9"
+  "huella": "5fea0e67e49e0e815faae07a8fefe0f6190bfd4e738d298ad00e2e2d6fa3e267"
  },
  "features": [
   {
@@ -2403,7 +2403,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307279/files/outputs?shareToken=e95a6ff6-8923-4582-8fd1-f731985fda52",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 3
+    "zona_n": 4
    }
   },
   {
@@ -2490,7 +2490,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307283/files/outputs?shareToken=f14587b0-1775-4969-b42f-2115cbc001f0",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 3
+    "zona_n": 4
    }
   },
   {
@@ -2581,7 +2581,106 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307348/files/outputs?shareToken=c7d26bcd-bf79-43c8-abb8-e50b3c509fed",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 3
+    "zona_n": 4
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261222T083742",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.541595,
+       36.971379
+      ],
+      [
+       -2.543826,
+       36.969802
+      ],
+      [
+       -2.540158,
+       36.968088
+      ],
+      [
+       -2.53767,
+       36.967505
+      ],
+      [
+       -2.53531,
+       36.967008
+      ],
+      [
+       -2.533701,
+       36.967454
+      ],
+      [
+       -2.5325,
+       36.967985
+      ],
+      [
+       -2.531406,
+       36.969408
+      ],
+      [
+       -2.532758,
+       36.97035
+      ],
+      [
+       -2.535739,
+       36.970145
+      ],
+      [
+       -2.538356,
+       36.970264
+      ],
+      [
+       -2.540072,
+       36.970642
+      ],
+      [
+       -2.541595,
+       36.971379
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T083742",
+    "nombre": "04_Andarax_Alhama",
+    "fecha": "2022-10-06",
+    "registrado": "2026-12-22T08:37:42+01:00",
+    "localidad": "Cauce Río Andarax Zona 04 Alhama",
+    "municipio": "Santa Fe de Mondújar",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde a la zona 04.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.49,
+    "n_imagenes": 73,
+    "centroide": [
+     -2.537307,
+     36.96911
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 28.71,
+    "imagen_url": "https://drive.google.com/file/d/14Elg-NqUJaqdtLFt2hO-8KfkM0ZlseSR/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/14Elg-NqUJaqdtLFt2hO-8KfkM0ZlseSR=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/14Elg-NqUJaqdtLFt2hO-8KfkM0ZlseSR=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1307349/files/outputs?shareToken=d596f762-9ffd-4402-95ef-296b0757209f",
+    "zona_id": "z-rio-andarax-vuelo-no-inicio",
+    "zona_nombre": "Río Andarax (Vuelo no inicio)",
+    "zona_n": 4
    }
   },
   {
