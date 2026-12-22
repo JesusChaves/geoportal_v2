@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T10:59:08+01:00",
-  "n_misiones": 85,
+  "actualizado": "2026-12-22T11:01:50+01:00",
+  "n_misiones": 86,
   "crs": "EPSG:4326",
-  "huella": "0105ae1201f77a8c4a39780539b63d4877e5a821dbd7c4cb913b303844d3afda"
+  "huella": "b7cf2a7c5cbb6bdde73dbe241755facc52ca6ac62574f13b29a37296df19af28"
  },
  "features": [
   {
@@ -4114,7 +4114,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1346314/files/outputs?shareToken=d52a9cd9-88c2-42f2-85a9-639b2d0b211e",
     "zona_id": "z-rio-bacares-vuelo-no-inicio",
     "zona_nombre": "Río Bacares (Vuelo no inicio)",
-    "zona_n": 2
+    "zona_n": 3
    }
   },
   {
@@ -4183,7 +4183,7 @@
     "localidad": "Cauce río Bacares",
     "municipio": "Tíjola",
     "provincia": "Almería",
-    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en cauce del Río Bacares. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde al tramo 01 contemplado en el proyecto de obra para el Río Bacares.",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en cauce del Río Bacares. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde al tramo 02 contemplado en el proyecto de obra para el Río Bacares.",
     "taxon": null,
     "operador": "AMAYA",
     "departamento": "UGC",
@@ -4209,7 +4209,102 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1347169/files/outputs?shareToken=a183a163-4094-40b0-8693-2f67ff460d2e",
     "zona_id": "z-rio-bacares-vuelo-no-inicio",
     "zona_nombre": "Río Bacares (Vuelo no inicio)",
-    "zona_n": 2
+    "zona_n": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261222T110119",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.446198,
+       37.346109
+      ],
+      [
+       -2.450681,
+       37.343568
+      ],
+      [
+       -2.452955,
+       37.342204
+      ],
+      [
+       -2.453598,
+       37.340447
+      ],
+      [
+       -2.452998,
+       37.339355
+      ],
+      [
+       -2.449651,
+       37.338417
+      ],
+      [
+       -2.448622,
+       37.340293
+      ],
+      [
+       -2.445789,
+       37.340564
+      ],
+      [
+       -2.443836,
+       37.341315
+      ],
+      [
+       -2.443388,
+       37.343363
+      ],
+      [
+       -2.442937,
+       37.345478
+      ],
+      [
+       -2.446198,
+       37.346109
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T110119",
+    "nombre": "03_Bacares",
+    "fecha": "2022-10-24",
+    "registrado": "2026-12-22T11:01:19+01:00",
+    "localidad": "Cauce río Bacares",
+    "municipio": "Tíjola",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en cauce del Río Bacares. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde al tramo 03 contemplado en el proyecto de obra para el Río Bacares.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.94,
+    "n_imagenes": 221,
+    "centroide": [
+     -2.44809,
+     37.342355
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 45.37,
+    "imagen_url": "https://drive.google.com/file/d/1_7dgBZ9oK7xCTtf2r_qdOI9B_fFjL3HO/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1_7dgBZ9oK7xCTtf2r_qdOI9B_fFjL3HO=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1_7dgBZ9oK7xCTtf2r_qdOI9B_fFjL3HO=w1600",
+    "pix4d_url": null,
+    "zona_id": "z-rio-bacares-vuelo-no-inicio",
+    "zona_nombre": "Río Bacares (Vuelo no inicio)",
+    "zona_n": 3
    }
   },
   {
