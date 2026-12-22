@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T09:55:59+01:00",
-  "n_misiones": 80,
+  "actualizado": "2026-12-22T10:05:40+01:00",
+  "n_misiones": 81,
   "crs": "EPSG:4326",
-  "huella": "17e9c6d3503a87f9940000a1c2ab38944e4315e9e4cdd61c9d55f77eb0984ed1"
+  "huella": "8acd16e1d0ac2d228d4de9a726adafdaf1b6aa0bf01bd70bd19c1f0367223f35"
  },
  "features": [
   {
@@ -4128,6 +4128,93 @@
     "miniatura_url": "https://lh3.googleusercontent.com/d/1IYeQoC6Dpv972EJusjPMVqn1bw43vif0=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1IYeQoC6Dpv972EJusjPMVqn1bw43vif0=w1600",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1335077/files/outputs?shareToken=007120bd-bb11-4678-baa8-7a60875a5431",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261222T100507",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.848826,
+       37.151407
+      ],
+      [
+       -1.846724,
+       37.147953
+      ],
+      [
+       -1.844064,
+       37.149235
+      ],
+      [
+       -1.842198,
+       37.15115
+      ],
+      [
+       -1.84031,
+       37.153458
+      ],
+      [
+       -1.839109,
+       37.154057
+      ],
+      [
+       -1.83971,
+       37.156536
+      ],
+      [
+       -1.842048,
+       37.156929
+      ],
+      [
+       -1.844772,
+       37.156194
+      ],
+      [
+       -1.848826,
+       37.151407
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T100507",
+    "nombre": "01_Aguas",
+    "fecha": "2022-10-25",
+    "registrado": "2026-12-22T10:05:07+01:00",
+    "localidad": "Cauce río Aguas",
+    "municipio": "Mojácar",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en cauce del Río Aguas. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde al tramo completo (misiones 01 y 02) del total contemplado en el proyecto de obra para el Río Aguas.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.6,
+    "n_imagenes": 186,
+    "centroide": [
+     -1.844047,
+     37.152853
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 46.5,
+    "imagen_url": "https://drive.google.com/file/d/1Wj2ewdDX-ultl4v_SQnyYihVBQLp_6aO/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1Wj2ewdDX-ultl4v_SQnyYihVBQLp_6aO=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1Wj2ewdDX-ultl4v_SQnyYihVBQLp_6aO=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1345801/map?shareToken=9c67bf5d-a443-4b54-a83b-18b8668f46d3",
     "zona_id": null,
     "zona_nombre": null,
     "zona_n": null
