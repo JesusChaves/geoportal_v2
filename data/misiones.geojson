@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T10:05:40+01:00",
-  "n_misiones": 81,
+  "actualizado": "2026-12-22T10:09:24+01:00",
+  "n_misiones": 82,
   "crs": "EPSG:4326",
-  "huella": "8acd16e1d0ac2d228d4de9a726adafdaf1b6aa0bf01bd70bd19c1f0367223f35"
+  "huella": "835a2a33d6163ef7bf073628f6a55c57f1f316b10896a039db4e3354b9f85d7d"
  },
  "features": [
   {
@@ -4191,7 +4191,7 @@
     "localidad": "Cauce río Aguas",
     "municipio": "Mojácar",
     "provincia": "Almería",
-    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en cauce del Río Aguas. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde al tramo completo (misiones 01 y 02) del total contemplado en el proyecto de obra para el Río Aguas.",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en cauce del Río Aguas. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde al tramo 01 contemplado en el proyecto de obra para el Río Aguas.",
     "taxon": null,
     "operador": "AMAYA",
     "departamento": "UGC",
@@ -4215,9 +4215,88 @@
     "miniatura_url": "https://lh3.googleusercontent.com/d/1Wj2ewdDX-ultl4v_SQnyYihVBQLp_6aO=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1Wj2ewdDX-ultl4v_SQnyYihVBQLp_6aO=w1600",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1345801/map?shareToken=9c67bf5d-a443-4b54-a83b-18b8668f46d3",
-    "zona_id": null,
-    "zona_nombre": null,
-    "zona_n": null
+    "zona_id": "z-rio-aguas-vuelo-no-inicio",
+    "zona_nombre": "Río Aguas (Vuelo no inicio)",
+    "zona_n": 2
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261222T100852",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.843028,
+       37.150227
+      ],
+      [
+       -1.84543,
+       37.153646
+      ],
+      [
+       -1.841526,
+       37.156895
+      ],
+      [
+       -1.836206,
+       37.156861
+      ],
+      [
+       -1.833933,
+       37.15669
+      ],
+      [
+       -1.835091,
+       37.152996
+      ],
+      [
+       -1.83951,
+       37.152894
+      ],
+      [
+       -1.843028,
+       37.150227
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T100852",
+    "nombre": "02_Aguas",
+    "fecha": "2022-10-25",
+    "registrado": "2026-12-22T10:08:52+01:00",
+    "localidad": "Cauce río Aguas",
+    "municipio": "Mojácar",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en cauce del Río Aguas. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde al tramo 02 contemplado en el proyecto de obra para el Río Aguas.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.66,
+    "n_imagenes": 207,
+    "centroide": [
+     -1.839797,
+     37.154327
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 42.97,
+    "imagen_url": "https://drive.google.com/file/d/14OuDzxFGc1U6zCFaJFH8m31bPA4Xysv7/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/14OuDzxFGc1U6zCFaJFH8m31bPA4Xysv7=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/14OuDzxFGc1U6zCFaJFH8m31bPA4Xysv7=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1345957/map?shareToken=2cb6f5a1-08db-4757-8a4f-8777d3533aa1",
+    "zona_id": "z-rio-aguas-vuelo-no-inicio",
+    "zona_nombre": "Río Aguas (Vuelo no inicio)",
+    "zona_n": 2
    }
   },
   {
