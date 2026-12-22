@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T14:15:51+01:00",
-  "n_misiones": 90,
+  "actualizado": "2026-12-22T14:42:59+01:00",
+  "n_misiones": 91,
   "crs": "EPSG:4326",
-  "huella": "5f9fced78e74ffd5b51e03c1cb4e6ad57e1e3c846fefa7c78353d082e831a6a7"
+  "huella": "662d0697a76325b12d6f1bef9af255f0254c0171a70b406ccd47d8b65c4cfb11"
  },
  "features": [
   {
@@ -4736,6 +4736,73 @@
   },
   {
    "type": "Feature",
+   "id": "m20261222T144228",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.270509,
+       37.371779
+      ],
+      [
+       -6.269801,
+       37.369801
+      ],
+      [
+       -6.261243,
+       37.370961
+      ],
+      [
+       -6.262144,
+       37.37304
+      ],
+      [
+       -6.270509,
+       37.371779
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T144228",
+    "nombre": "20230112_Test_M3E_Huevar_a_15_ms",
+    "fecha": "2023-01-12",
+    "registrado": "2026-12-22T14:42:28+01:00",
+    "localidad": "Campo de vuelo Huevar",
+    "municipio": "Huévar del Aljarafe",
+    "provincia": "Sevilla",
+    "descripcion": "Vuelo de testeo del DJI Mavic 3 Enterprise con el levantamiento de ortomosaico en RGB. Se prueba una mision a 15 m/s.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 156.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.56,
+    "n_imagenes": 101,
+    "centroide": [
+     -6.26588,
+     37.371399
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 17.74,
+    "imagen_url": "https://drive.google.com/file/d/17Fuv6kfapReitKot-IlpKrAJwB8wSDn8/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/17Fuv6kfapReitKot-IlpKrAJwB8wSDn8=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/17Fuv6kfapReitKot-IlpKrAJwB8wSDn8=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1398554/files/outputs?shareToken=ebe7c14d-eb48-4dca-a5cc-af9af61acfe1",
+    "zona_id": "z-huevar-testeo-y-calibracion-equipos",
+    "zona_nombre": "Huevar (Testeo y calibración equipos)",
+    "zona_n": 4
+   }
+  },
+  {
+   "type": "Feature",
    "id": "m20261222T112804",
    "geometry": {
     "type": "Polygon",
@@ -4798,7 +4865,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1398553/files/outputs?shareToken=8520d255-9b30-4406-946d-29abe7a899cd",
     "zona_id": "z-huevar-testeo-y-calibracion-equipos",
     "zona_nombre": "Huevar (Testeo y calibración equipos)",
-    "zona_n": 3
+    "zona_n": 4
    }
   },
   {
@@ -4845,7 +4912,7 @@
     "departamento": "IDi",
     "tipo_vuelo": "Fotogrametria",
     "piloto": "Jesus Chaves",
-    "dron": "DJI Mavic 3 Enterprise",
+    "dron": "DJI Mavic 3 Thermal",
     "sensor": "RGB",
     "altura_m": 80.0,
     "altura_min_m": null,
@@ -4865,7 +4932,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1398617/files/outputs?shareToken=304a9d4d-3901-48ce-b4a1-e2e1222618fb",
     "zona_id": "z-huevar-testeo-y-calibracion-equipos",
     "zona_nombre": "Huevar (Testeo y calibración equipos)",
-    "zona_n": 3
+    "zona_n": 4
    }
   },
   {
@@ -6878,7 +6945,7 @@
     "pix4d_url": null,
     "zona_id": "z-huevar-testeo-y-calibracion-equipos",
     "zona_nombre": "Huevar (Testeo y calibración equipos)",
-    "zona_n": 3
+    "zona_n": 4
    }
   },
   {
