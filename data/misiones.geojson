@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T09:49:12+01:00",
-  "n_misiones": 79,
+  "actualizado": "2026-12-22T09:55:59+01:00",
+  "n_misiones": 80,
   "crs": "EPSG:4326",
-  "huella": "65e42a60a8d7a273a6332e62147b690f08ea25bc9309334a84ea70cd830d852d"
+  "huella": "17e9c6d3503a87f9940000a1c2ab38944e4315e9e4cdd61c9d55f77eb0984ed1"
  },
  "features": [
   {
@@ -4024,6 +4024,113 @@
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
     "zona_n": 17
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261222T095530",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.205513,
+       37.269408
+      ],
+      [
+       -2.207315,
+       37.268964
+      ],
+      [
+       -2.208731,
+       37.266642
+      ],
+      [
+       -2.209546,
+       37.26432
+      ],
+      [
+       -2.210962,
+       37.260837
+      ],
+      [
+       -2.210919,
+       37.25831
+      ],
+      [
+       -2.211734,
+       37.255442
+      ],
+      [
+       -2.211562,
+       37.254212
+      ],
+      [
+       -2.209632,
+       37.253871
+      ],
+      [
+       -2.208774,
+       37.254315
+      ],
+      [
+       -2.20813,
+       37.25633
+      ],
+      [
+       -2.207701,
+       37.259983
+      ],
+      [
+       -2.204913,
+       37.26432
+      ],
+      [
+       -2.205385,
+       37.266813
+      ],
+      [
+       -2.205513,
+       37.269408
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T095530",
+    "nombre": "Los_Molinos_completo_(misiones_01_y_02)",
+    "fecha": "2022-10-24",
+    "registrado": "2026-12-22T09:55:30+01:00",
+    "localidad": "Rambla de los Molinos",
+    "municipio": "Cóbdar",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Rambla de los Molinos. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde al tramo completo (misiones 01 y 02) del total contemplado en el proyecto de obra.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.66,
+    "n_imagenes": 327,
+    "centroide": [
+     -2.208402,
+     37.261629
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 51.06,
+    "imagen_url": "https://drive.google.com/file/d/1IYeQoC6Dpv972EJusjPMVqn1bw43vif0/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1IYeQoC6Dpv972EJusjPMVqn1bw43vif0=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1IYeQoC6Dpv972EJusjPMVqn1bw43vif0=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1335077/files/outputs?shareToken=007120bd-bb11-4678-baa8-7a60875a5431",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
