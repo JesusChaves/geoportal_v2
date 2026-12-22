@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T11:01:50+01:00",
-  "n_misiones": 86,
+  "actualizado": "2026-12-22T11:09:05+01:00",
+  "n_misiones": 87,
   "crs": "EPSG:4326",
-  "huella": "b7cf2a7c5cbb6bdde73dbe241755facc52ca6ac62574f13b29a37296df19af28"
+  "huella": "c3e7c0860ec6d1ed09d8062e8bf70043190a2904fb0407235a5adba5d4c5cfe4"
  },
  "features": [
   {
@@ -4028,6 +4028,77 @@
   },
   {
    "type": "Feature",
+   "id": "m20261222T110836",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.255547,
+       36.891056
+      ],
+      [
+       -6.257615,
+       36.888888
+      ],
+      [
+       -6.261735,
+       36.889129
+      ],
+      [
+       -6.263152,
+       36.890879
+      ],
+      [
+       -6.262111,
+       36.893973
+      ],
+      [
+       -6.255547,
+       36.891056
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T110836",
+    "nombre": "03_Toma_Agua_20221013",
+    "fecha": "2022-10-13",
+    "registrado": "2026-12-22T11:08:36+01:00",
+    "localidad": "Marisma de Trebujena (ITI)",
+    "municipio": "Trebujena",
+    "provincia": "Cádiz",
+    "descripcion": "Levantamiento cartográfico de la toma de agua d ela obra de restauracion de la marisma de Trebujena en el marco del ITI de Cádiz. Esta fotogrametría corresponde al no inicio de la obra.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 100.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.55,
+    "n_imagenes": 130,
+    "centroide": [
+     -6.259832,
+     36.891033
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 22.81,
+    "imagen_url": "https://drive.google.com/file/d/1mM_Lt3qowoMU-KpJzRR-57lRXGGAx6Yw/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1mM_Lt3qowoMU-KpJzRR-57lRXGGAx6Yw=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1mM_Lt3qowoMU-KpJzRR-57lRXGGAx6Yw=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1315695/map?shareToken=1bc322c5-a4cc-4a27-b2df-27f291e2251e",
+    "zona_id": "z-marisma-de-trebujena-iti",
+    "zona_nombre": "Marisma de Trebujena (ITI)",
+    "zona_n": 2
+   }
+  },
+  {
+   "type": "Feature",
    "id": "m20261222T105248",
    "geometry": {
     "type": "Polygon",
@@ -4301,7 +4372,7 @@
     "imagen_url": "https://drive.google.com/file/d/1_7dgBZ9oK7xCTtf2r_qdOI9B_fFjL3HO/view",
     "miniatura_url": "https://lh3.googleusercontent.com/d/1_7dgBZ9oK7xCTtf2r_qdOI9B_fFjL3HO=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1_7dgBZ9oK7xCTtf2r_qdOI9B_fFjL3HO=w1600",
-    "pix4d_url": null,
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1347371/files/outputs?shareToken=e1c1d1a1-b865-4a50-acfe-b0eb0d635e07",
     "zona_id": "z-rio-bacares-vuelo-no-inicio",
     "zona_nombre": "Río Bacares (Vuelo no inicio)",
     "zona_n": 3
@@ -6099,9 +6170,9 @@
     "miniatura_url": "https://lh3.googleusercontent.com/d/1XdPVdM8-0YAhMKsNS6FEr6TeonHYWjvj=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1XdPVdM8-0YAhMKsNS6FEr6TeonHYWjvj=w1600",
     "pix4d_url": null,
-    "zona_id": null,
-    "zona_nombre": null,
-    "zona_n": null
+    "zona_id": "z-marisma-de-trebujena-iti",
+    "zona_nombre": "Marisma de Trebujena (ITI)",
+    "zona_n": 2
    }
   },
   {
