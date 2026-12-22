@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T11:09:05+01:00",
+  "actualizado": "2026-12-22T11:13:56+01:00",
   "n_misiones": 87,
   "crs": "EPSG:4326",
-  "huella": "c3e7c0860ec6d1ed09d8062e8bf70043190a2904fb0407235a5adba5d4c5cfe4"
+  "huella": "ffb6dd06e86e245adbf3d1bb07694329352454f96b205559fb16a4e8c71c2c11"
  },
  "features": [
   {
@@ -4285,67 +4285,63 @@
   },
   {
    "type": "Feature",
-   "id": "m20261222T110119",
+   "id": "m20261222T111327",
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       -2.446198,
-       37.346109
+       -2.446073,
+       37.346008
       ],
       [
-       -2.450681,
-       37.343568
+       -2.452765,
+       37.342273
       ],
       [
-       -2.452955,
-       37.342204
+       -2.453645,
+       37.340874
       ],
       [
-       -2.453598,
-       37.340447
+       -2.452036,
+       37.339664
       ],
       [
-       -2.452998,
-       37.339355
+       -2.44914,
+       37.338418
       ],
       [
-       -2.449651,
-       37.338417
+       -2.448282,
+       37.340175
       ],
       [
-       -2.448622,
-       37.340293
+       -2.445193,
+       37.340755
       ],
       [
-       -2.445789,
-       37.340564
+       -2.443692,
+       37.341813
       ],
       [
-       -2.443836,
-       37.341315
+       -2.442576,
+       37.34536
       ],
       [
-       -2.443388,
-       37.343363
+       -2.444207,
+       37.345872
       ],
       [
-       -2.442937,
-       37.345478
-      ],
-      [
-       -2.446198,
-       37.346109
+       -2.446073,
+       37.346008
       ]
      ]
     ]
    },
    "properties": {
-    "id": "m20261222T110119",
+    "id": "m20261222T111327",
     "nombre": "03_Bacares",
     "fecha": "2022-10-24",
-    "registrado": "2026-12-22T11:01:19+01:00",
+    "registrado": "2026-12-22T11:13:27+01:00",
     "localidad": "Cauce río Bacares",
     "municipio": "Tíjola",
     "provincia": "Almería",
@@ -4364,14 +4360,14 @@
     "gsd_cm_px": 3.94,
     "n_imagenes": 221,
     "centroide": [
-     -2.44809,
-     37.342355
+     -2.447831,
+     37.342441
     ],
     "centroide_origen": "hoja",
-    "area_ha": 45.37,
-    "imagen_url": "https://drive.google.com/file/d/1_7dgBZ9oK7xCTtf2r_qdOI9B_fFjL3HO/view",
-    "miniatura_url": "https://lh3.googleusercontent.com/d/1_7dgBZ9oK7xCTtf2r_qdOI9B_fFjL3HO=w480",
-    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1_7dgBZ9oK7xCTtf2r_qdOI9B_fFjL3HO=w1600",
+    "area_ha": 43.96,
+    "imagen_url": "https://drive.google.com/file/d/1P1SDdeRL0jN8xZqbeTVIxSm8qzBB8yVZ/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1P1SDdeRL0jN8xZqbeTVIxSm8qzBB8yVZ=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1P1SDdeRL0jN8xZqbeTVIxSm8qzBB8yVZ=w1600",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1347371/files/outputs?shareToken=e1c1d1a1-b865-4a50-acfe-b0eb0d635e07",
     "zona_id": "z-rio-bacares-vuelo-no-inicio",
     "zona_nombre": "Río Bacares (Vuelo no inicio)",

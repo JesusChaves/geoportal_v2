@@ -8,7 +8,7 @@ Repositorio de misiones aéreas con dron del operador **AMAYA** (departamento ID
 
 | Misiones | Superficie volada (suma) | Periodo | Última actualización |
 |---:|---:|---|---|
-| **87** | 9.316,3 ha | 20/06/2022 – 20/10/2026 | 22/12/2026 11:09 |
+| **87** | 9.314,9 ha | 20/06/2022 – 20/10/2026 | 22/12/2026 11:13 |
 
 ## Cómo funciona
 
