@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T11:22:02+01:00",
-  "n_misiones": 88,
+  "actualizado": "2026-12-22T11:28:41+01:00",
+  "n_misiones": 89,
   "crs": "EPSG:4326",
-  "huella": "e3c83eaea9d733a1df2134a7f50b7a01ebdb83af7682bbfa5677210b5f8106eb"
+  "huella": "6c76c84ecd0d2ecbd28412c0ef6885842a2dca12b9e362bbaeb6e5d8dc3fc04c"
  },
  "features": [
   {
@@ -4736,6 +4736,73 @@
   },
   {
    "type": "Feature",
+   "id": "m20261222T112804",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.265708,
+       37.374097
+      ],
+      [
+       -6.265408,
+       37.372614
+      ],
+      [
+       -6.268304,
+       37.37212
+      ],
+      [
+       -6.268883,
+       37.373876
+      ],
+      [
+       -6.265708,
+       37.374097
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T112804",
+    "nombre": "20230112_Test_M3T_IR",
+    "fecha": "2023-01-12",
+    "registrado": "2026-12-22T11:28:04+01:00",
+    "localidad": "Campo de vuelo Huevar",
+    "municipio": "Huévar del Aljarafe",
+    "provincia": "Sevilla",
+    "descripcion": "Vuelo de testeo del DJI Mavic 3 Thermal con el levantamiento de ortomosaico en IR.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Thermal",
+    "sensor": "IR",
+    "altura_m": 80.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 10.75,
+    "n_imagenes": 342,
+    "centroide": [
+     -6.267125,
+     37.37318
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 4.96,
+    "imagen_url": "https://drive.google.com/file/d/1kEuZupAqpqdoRPNDVI-dvv9C2Sr33T6h/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1kEuZupAqpqdoRPNDVI-dvv9C2Sr33T6h=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1kEuZupAqpqdoRPNDVI-dvv9C2Sr33T6h=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1398553/files/outputs?shareToken=8520d255-9b30-4406-946d-29abe7a899cd",
+    "zona_id": "z-huevar-testeo-y-calibracion-equipos",
+    "zona_nombre": "Huevar (Testeo y calibración equipos)",
+    "zona_n": 2
+   }
+  },
+  {
+   "type": "Feature",
    "id": "m20261222T112127",
    "geometry": {
     "type": "Polygon",
@@ -6742,9 +6809,9 @@
     "miniatura_url": null,
     "imagen_grande_url": null,
     "pix4d_url": null,
-    "zona_id": null,
-    "zona_nombre": null,
-    "zona_n": null
+    "zona_id": "z-huevar-testeo-y-calibracion-equipos",
+    "zona_nombre": "Huevar (Testeo y calibración equipos)",
+    "zona_n": 2
    }
   },
   {
