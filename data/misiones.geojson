@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T10:13:58+01:00",
-  "n_misiones": 83,
+  "actualizado": "2026-12-22T10:53:16+01:00",
+  "n_misiones": 84,
   "crs": "EPSG:4326",
-  "huella": "984f382557a00097787b34b9cd3fd1f8f6eb942fb38f22a6bbd8ec14875898f2"
+  "huella": "0cb7ec565383d11d4e44a211b47c8a88ed6efd3c19e62f043f3a5a32f05cf9c2"
  },
  "features": [
   {
@@ -4024,6 +4024,97 @@
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
     "zona_n": 17
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261222T105248",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.441676,
+       37.350818
+      ],
+      [
+       -2.444165,
+       37.351296
+      ],
+      [
+       -2.447849,
+       37.343499
+      ],
+      [
+       -2.44755,
+       37.341607
+      ],
+      [
+       -2.445211,
+       37.340583
+      ],
+      [
+       -2.443495,
+       37.340549
+      ],
+      [
+       -2.442208,
+       37.341231
+      ],
+      [
+       -2.4415,
+       37.346228
+      ],
+      [
+       -2.440381,
+       37.349247
+      ],
+      [
+       -2.440471,
+       37.350577
+      ],
+      [
+       -2.441676,
+       37.350818
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T105248",
+    "nombre": "01_Bacares",
+    "fecha": "2022-10-24",
+    "registrado": "2026-12-22T10:52:48+01:00",
+    "localidad": "Cauce río Bacares",
+    "municipio": "Tíjola",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en cauce del Río Bacares. Este vuelo lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde al tramo 01 contemplado en el proyecto de obra para el Río Bacares.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.54,
+    "n_imagenes": 139,
+    "centroide": [
+     -2.443997,
+     37.34565
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 50.7,
+    "imagen_url": "https://drive.google.com/file/d/10NY_5q3kMBavjDvOMQ5MZ3ySepucYkor/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/10NY_5q3kMBavjDvOMQ5MZ3ySepucYkor=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/10NY_5q3kMBavjDvOMQ5MZ3ySepucYkor=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1346314/files/outputs?shareToken=d52a9cd9-88c2-42f2-85a9-639b2d0b211e",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
