@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T14:55:39+01:00",
-  "n_misiones": 92,
+  "actualizado": "2026-12-22T15:01:27+01:00",
+  "n_misiones": 93,
   "crs": "EPSG:4326",
-  "huella": "0c9050fbaa36d5d4ecfefcdc3e27b8fb82a7d3dad8b6a086d2a73894a41d574c"
+  "huella": "67a464e1b26396572276a95e46eec434a60f8f3adcde7fb4c1dd2471c6b8fc15"
  },
  "features": [
   {
@@ -5153,7 +5153,7 @@
     "taxon": null,
     "operador": "AMAYA",
     "departamento": "IDi",
-    "tipo_vuelo": "Fotogrametria y audiovisual",
+    "tipo_vuelo": "Fotogrametria e inspeccion",
     "piloto": "Jesus Chaves",
     "dron": "DJI Phantom 4 RTK",
     "sensor": "RGB",
@@ -5173,9 +5173,252 @@
     "miniatura_url": "https://lh3.googleusercontent.com/d/1Ldf3yTnhbXUInA3SAQQobpevL1OhkqAM=w480",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1Ldf3yTnhbXUInA3SAQQobpevL1OhkqAM=w1600",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1422115/model?shareToken=819d8c90-0e98-4c11-a09f-557bd702bce7",
-    "zona_id": null,
-    "zona_nombre": null,
-    "zona_n": null
+    "zona_id": "z-auto-m20261222t145506",
+    "zona_nombre": "Sendera Río Bembézar (Hornachuelos)",
+    "zona_n": 2
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261222T150047",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -5.232796,
+       37.851372
+      ],
+      [
+       -5.23281,
+       37.851538
+      ],
+      [
+       -5.232851,
+       37.8517
+      ],
+      [
+       -5.232918,
+       37.851857
+      ],
+      [
+       -5.23301,
+       37.852006
+      ],
+      [
+       -5.233125,
+       37.852143
+      ],
+      [
+       -5.233263,
+       37.852268
+      ],
+      [
+       -5.233419,
+       37.852377
+      ],
+      [
+       -5.233593,
+       37.852469
+      ],
+      [
+       -5.23378,
+       37.852542
+      ],
+      [
+       -5.233977,
+       37.852596
+      ],
+      [
+       -5.234181,
+       37.852628
+      ],
+      [
+       -5.234389,
+       37.852639
+      ],
+      [
+       -5.234597,
+       37.852628
+      ],
+      [
+       -5.234801,
+       37.852596
+      ],
+      [
+       -5.234999,
+       37.852542
+      ],
+      [
+       -5.235185,
+       37.852469
+      ],
+      [
+       -5.235359,
+       37.852377
+      ],
+      [
+       -5.235515,
+       37.852268
+      ],
+      [
+       -5.235653,
+       37.852143
+      ],
+      [
+       -5.235768,
+       37.852006
+      ],
+      [
+       -5.235861,
+       37.851857
+      ],
+      [
+       -5.235928,
+       37.8517
+      ],
+      [
+       -5.235968,
+       37.851538
+      ],
+      [
+       -5.235982,
+       37.851372
+      ],
+      [
+       -5.235968,
+       37.851207
+      ],
+      [
+       -5.235928,
+       37.851045
+      ],
+      [
+       -5.235861,
+       37.850888
+      ],
+      [
+       -5.235768,
+       37.850739
+      ],
+      [
+       -5.235653,
+       37.850601
+      ],
+      [
+       -5.235515,
+       37.850477
+      ],
+      [
+       -5.235359,
+       37.850368
+      ],
+      [
+       -5.235185,
+       37.850276
+      ],
+      [
+       -5.234999,
+       37.850202
+      ],
+      [
+       -5.234801,
+       37.850149
+      ],
+      [
+       -5.234597,
+       37.850117
+      ],
+      [
+       -5.234389,
+       37.850106
+      ],
+      [
+       -5.234181,
+       37.850117
+      ],
+      [
+       -5.233977,
+       37.850149
+      ],
+      [
+       -5.23378,
+       37.850202
+      ],
+      [
+       -5.233593,
+       37.850276
+      ],
+      [
+       -5.233419,
+       37.850368
+      ],
+      [
+       -5.233263,
+       37.850477
+      ],
+      [
+       -5.233125,
+       37.850601
+      ],
+      [
+       -5.23301,
+       37.850739
+      ],
+      [
+       -5.232918,
+       37.850888
+      ],
+      [
+       -5.232851,
+       37.851045
+      ],
+      [
+       -5.23281,
+       37.851207
+      ],
+      [
+       -5.232796,
+       37.851372
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T150047",
+    "nombre": "20230208_Margen_Izquierdo",
+    "fecha": "2023-02-08",
+    "registrado": "2026-12-22T15:00:47+01:00",
+    "localidad": "Sendera Río Bembézar (Hornachuelos)",
+    "municipio": "Hornachuelos",
+    "provincia": "Córdoba",
+    "descripcion": "Vuelo para seguimiento de la obra de restauración de taludes en sendero del río Bembézar en P.N. Hornachuelos. Con los vuelos se pretende realizar una malla triangular 3D de dos puntos en margen derecho e izquierdo del río. Esta misión corresponde a la margen izquierda. Los productos 2D generados no son válidos (solo los 3D) por el ángulo de la cámara.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria e inspeccion",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Phantom 4 RTK",
+    "sensor": "RGB",
+    "altura_m": null,
+    "altura_min_m": 10.0,
+    "altura_max_m": 30.0,
+    "altura_nota": "10-30",
+    "gsd_cm_px": null,
+    "n_imagenes": 135,
+    "centroide": [
+     -5.234389,
+     37.851372
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 6.14,
+    "imagen_url": "https://drive.google.com/file/d/1rdfbUO5k_Kgl8Myb9OKOT1gUOLcMJmn6/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1rdfbUO5k_Kgl8Myb9OKOT1gUOLcMJmn6=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1rdfbUO5k_Kgl8Myb9OKOT1gUOLcMJmn6=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1422118/files/inputs?shareToken=f7a2feb5-5c6b-497a-8570-f35fac681e08",
+    "zona_id": "z-auto-m20261222t145506",
+    "zona_nombre": "Sendera Río Bembézar (Hornachuelos)",
+    "zona_n": 2
    }
   },
   {
