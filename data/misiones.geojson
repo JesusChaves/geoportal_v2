@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T14:42:59+01:00",
-  "n_misiones": 91,
+  "actualizado": "2026-12-22T14:55:39+01:00",
+  "n_misiones": 92,
   "crs": "EPSG:4326",
-  "huella": "662d0697a76325b12d6f1bef9af255f0254c0171a70b406ccd47d8b65c4cfb11"
+  "huella": "0c9050fbaa36d5d4ecfefcdc3e27b8fb82a7d3dad8b6a086d2a73894a41d574c"
  },
  "features": [
   {
@@ -4933,6 +4933,249 @@
     "zona_id": "z-huevar-testeo-y-calibracion-equipos",
     "zona_nombre": "Huevar (Testeo y calibración equipos)",
     "zona_n": 4
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261222T145506",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -5.232549,
+       37.851565
+      ],
+      [
+       -5.232562,
+       37.851731
+      ],
+      [
+       -5.232603,
+       37.851893
+      ],
+      [
+       -5.23267,
+       37.85205
+      ],
+      [
+       -5.232762,
+       37.852199
+      ],
+      [
+       -5.232878,
+       37.852336
+      ],
+      [
+       -5.233015,
+       37.852461
+      ],
+      [
+       -5.233172,
+       37.85257
+      ],
+      [
+       -5.233345,
+       37.852662
+      ],
+      [
+       -5.233532,
+       37.852735
+      ],
+      [
+       -5.233729,
+       37.852789
+      ],
+      [
+       -5.233934,
+       37.852821
+      ],
+      [
+       -5.234141,
+       37.852832
+      ],
+      [
+       -5.234349,
+       37.852821
+      ],
+      [
+       -5.234554,
+       37.852789
+      ],
+      [
+       -5.234751,
+       37.852735
+      ],
+      [
+       -5.234938,
+       37.852662
+      ],
+      [
+       -5.235111,
+       37.85257
+      ],
+      [
+       -5.235268,
+       37.852461
+      ],
+      [
+       -5.235405,
+       37.852336
+      ],
+      [
+       -5.235521,
+       37.852199
+      ],
+      [
+       -5.235613,
+       37.85205
+      ],
+      [
+       -5.23568,
+       37.851893
+      ],
+      [
+       -5.235721,
+       37.851731
+      ],
+      [
+       -5.235734,
+       37.851565
+      ],
+      [
+       -5.235721,
+       37.8514
+      ],
+      [
+       -5.23568,
+       37.851238
+      ],
+      [
+       -5.235613,
+       37.851081
+      ],
+      [
+       -5.235521,
+       37.850932
+      ],
+      [
+       -5.235405,
+       37.850794
+      ],
+      [
+       -5.235268,
+       37.85067
+      ],
+      [
+       -5.235111,
+       37.850561
+      ],
+      [
+       -5.234938,
+       37.850469
+      ],
+      [
+       -5.234751,
+       37.850395
+      ],
+      [
+       -5.234554,
+       37.850342
+      ],
+      [
+       -5.234349,
+       37.85031
+      ],
+      [
+       -5.234141,
+       37.850299
+      ],
+      [
+       -5.233934,
+       37.85031
+      ],
+      [
+       -5.233729,
+       37.850342
+      ],
+      [
+       -5.233532,
+       37.850395
+      ],
+      [
+       -5.233345,
+       37.850469
+      ],
+      [
+       -5.233172,
+       37.850561
+      ],
+      [
+       -5.233015,
+       37.85067
+      ],
+      [
+       -5.232878,
+       37.850794
+      ],
+      [
+       -5.232762,
+       37.850932
+      ],
+      [
+       -5.23267,
+       37.851081
+      ],
+      [
+       -5.232603,
+       37.851238
+      ],
+      [
+       -5.232562,
+       37.8514
+      ],
+      [
+       -5.232549,
+       37.851565
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T145506",
+    "nombre": "20230208_Margen_Derecho",
+    "fecha": "2023-02-08",
+    "registrado": "2026-12-22T14:55:06+01:00",
+    "localidad": "Sendera Río Bembézar (Hornachuelos)",
+    "municipio": "Hornachuelos",
+    "provincia": "Córdoba",
+    "descripcion": "Vuelo para seguimiento de la obra de restauracion de taludes en sendero del río Bembézar en P.N. Hornachuelos. Con los vuelos se pretende realizar una malla triangular 3D de dos puntos en margen derecho e izquierdo del río. Esta mision corresponde a la margen derecha. Los productos 2D generados no son válidos (solo los 3D) por el ángulo de la cámara.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria y audiovisual",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Phantom 4 RTK",
+    "sensor": "RGB",
+    "altura_m": null,
+    "altura_min_m": 10.0,
+    "altura_max_m": 30.0,
+    "altura_nota": "10-30",
+    "gsd_cm_px": null,
+    "n_imagenes": 145,
+    "centroide": [
+     -5.234141,
+     37.851565
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 6.14,
+    "imagen_url": "https://drive.google.com/file/d/1Ldf3yTnhbXUInA3SAQQobpevL1OhkqAM/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1Ldf3yTnhbXUInA3SAQQobpevL1OhkqAM=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1Ldf3yTnhbXUInA3SAQQobpevL1OhkqAM=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1422115/model?shareToken=819d8c90-0e98-4c11-a09f-557bd702bce7",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
