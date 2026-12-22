@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T08:42:30+01:00",
-  "n_misiones": 67,
+  "actualizado": "2026-12-22T08:47:37+01:00",
+  "n_misiones": 68,
   "crs": "EPSG:4326",
-  "huella": "4f1b3afa4805d8f0068666791884c07c45200644a19e727bb43248dac545d157"
+  "huella": "c79d8310ac83dfdff85d2f22501e591ab3947884510dc0125d5eb9fef54ed7f0"
  },
  "features": [
   {
@@ -2305,6 +2305,185 @@
   },
   {
    "type": "Feature",
+   "id": "m20261222T084708",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.567432,
+       36.977705
+      ],
+      [
+       -2.568805,
+       36.97558
+      ],
+      [
+       -2.56696,
+       36.975032
+      ],
+      [
+       -2.565416,
+       36.975443
+      ],
+      [
+       -2.564729,
+       36.9763
+      ],
+      [
+       -2.561855,
+       36.976026
+      ],
+      [
+       -2.560825,
+       36.975409
+      ],
+      [
+       -2.558723,
+       36.974038
+      ],
+      [
+       -2.556235,
+       36.97229
+      ],
+      [
+       -2.553489,
+       36.971673
+      ],
+      [
+       -2.549628,
+       36.97061
+      ],
+      [
+       -2.54744,
+       36.970816
+      ],
+      [
+       -2.545252,
+       36.97013
+      ],
+      [
+       -2.54285,
+       36.969068
+      ],
+      [
+       -2.540404,
+       36.967971
+      ],
+      [
+       -2.538174,
+       36.967833
+      ],
+      [
+       -2.535857,
+       36.967696
+      ],
+      [
+       -2.533755,
+       36.967491
+      ],
+      [
+       -2.531953,
+       36.968519
+      ],
+      [
+       -2.531567,
+       36.969205
+      ],
+      [
+       -2.533412,
+       36.970644
+      ],
+      [
+       -2.536929,
+       36.969925
+      ],
+      [
+       -2.539932,
+       36.97085
+      ],
+      [
+       -2.542592,
+       36.971947
+      ],
+      [
+       -2.545252,
+       36.973455
+      ],
+      [
+       -2.549542,
+       36.973695
+      ],
+      [
+       -2.55113,
+       36.974689
+      ],
+      [
+       -2.554819,
+       36.975752
+      ],
+      [
+       -2.556793,
+       36.976746
+      ],
+      [
+       -2.559324,
+       36.977842
+      ],
+      [
+       -2.56134,
+       36.978357
+      ],
+      [
+       -2.565072,
+       36.978219
+      ],
+      [
+       -2.567432,
+       36.977705
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T084708",
+    "nombre": "00_Andarax_Alhama",
+    "fecha": "2022-10-06",
+    "registrado": "2026-12-22T08:47:08+01:00",
+    "localidad": "Cauce Río Andarax Alhama (Completo)",
+    "municipio": "Alhama de Almería",
+    "provincia": "Almería",
+    "descripcion": "Vuelo de no inicio de la obra de senderos fluviales en Río Andarax. Este procesado lo realiza la UGC para la verificación de FFEE asociados a la obra y corresponde al conjunto de los 5 vuelos independientes que se realizan el 06/10/2022.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.57,
+    "n_imagenes": 344,
+    "centroide": [
+     -2.550308,
+     36.972885
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 106.14,
+    "imagen_url": "https://drive.google.com/file/d/1POhzD75PzgsHfuJaiuJqQTo-ePIWh9W4/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1POhzD75PzgsHfuJaiuJqQTo-ePIWh9W4=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1POhzD75PzgsHfuJaiuJqQTo-ePIWh9W4=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1307413/map?shareToken=71890f25-1633-4e78-b40e-381d798d9309",
+    "zona_id": "z-rio-andarax-vuelo-no-inicio",
+    "zona_nombre": "Río Andarax (Vuelo no inicio)",
+    "zona_n": 6
+   }
+  },
+  {
+   "type": "Feature",
    "id": "m20261222T082718",
    "geometry": {
     "type": "Polygon",
@@ -2403,7 +2582,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307279/files/outputs?shareToken=e95a6ff6-8923-4582-8fd1-f731985fda52",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -2490,7 +2669,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307283/files/outputs?shareToken=f14587b0-1775-4969-b42f-2115cbc001f0",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -2581,7 +2760,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307348/files/outputs?shareToken=c7d26bcd-bf79-43c8-abb8-e50b3c509fed",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -2680,7 +2859,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1307349/files/outputs?shareToken=d596f762-9ffd-4402-95ef-296b0757209f",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
@@ -2787,7 +2966,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1348734/files/outputs?shareToken=9ed7985e-9542-4b20-ad07-7eb60bab4ad7",
     "zona_id": "z-rio-andarax-vuelo-no-inicio",
     "zona_nombre": "Río Andarax (Vuelo no inicio)",
-    "zona_n": 5
+    "zona_n": 6
    }
   },
   {
