@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T11:13:56+01:00",
-  "n_misiones": 87,
+  "actualizado": "2026-12-22T11:22:02+01:00",
+  "n_misiones": 88,
   "crs": "EPSG:4326",
-  "huella": "ffb6dd06e86e245adbf3d1bb07694329352454f96b205559fb16a4e8c71c2c11"
+  "huella": "e3c83eaea9d733a1df2134a7f50b7a01ebdb83af7682bbfa5677210b5f8106eb"
  },
  "features": [
   {
@@ -4732,6 +4732,85 @@
     "zona_id": "z-rio-aguas-vuelo-no-inicio",
     "zona_nombre": "Río Aguas (Vuelo no inicio)",
     "zona_n": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261222T112127",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.166856,
+       37.427571
+      ],
+      [
+       -6.166984,
+       37.425527
+      ],
+      [
+       -6.168529,
+       37.425152
+      ],
+      [
+       -6.171811,
+       37.426396
+      ],
+      [
+       -6.177366,
+       37.429922
+      ],
+      [
+       -6.1755,
+       37.431012
+      ],
+      [
+       -6.170781,
+       37.428542
+      ],
+      [
+       -6.166856,
+       37.427571
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261222T112127",
+    "nombre": "20230328_ViaPecuariaAlbaida",
+    "fecha": "2023-03-28",
+    "registrado": "2026-12-22T11:21:27+01:00",
+    "localidad": "Vía Pecuaria Albaida del Aljarafe",
+    "municipio": "Albaida del Aljarafe",
+    "provincia": "Sevilla",
+    "descripcion": "Levantamiento cartográfico de la vía pecuaria de Albaida para el departamento de VVPP. El objetivo es mostrarle un entregable al departamento para valorar su uso continuado en la gestion de las VVPP.",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Miguel Angel Navarro",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 100.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 2.66,
+    "n_imagenes": 212,
+    "centroide": [
+     -6.171609,
+     37.427902
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 23.39,
+    "imagen_url": "https://drive.google.com/file/d/1PaMSYTjWsZkypH68u1zL7PEh9dU6cRcH/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1PaMSYTjWsZkypH68u1zL7PEh9dU6cRcH=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1PaMSYTjWsZkypH68u1zL7PEh9dU6cRcH=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1468028/files/outputs?shareToken=f21a457b-b2fe-4d06-8298-5187758f065f",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
