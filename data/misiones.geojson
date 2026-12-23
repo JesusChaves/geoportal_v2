@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-22T15:01:27+01:00",
-  "n_misiones": 93,
+  "actualizado": "2026-12-23T14:00:45+01:00",
+  "n_misiones": 103,
   "crs": "EPSG:4326",
-  "huella": "67a464e1b26396572276a95e46eec434a60f8f3adcde7fb4c1dd2471c6b8fc15"
+  "huella": "a2d53fd8b52b1d6c2a58e2e80fed0fe94cd575fd96c3ff257d51ee9dc20b185b"
  },
  "features": [
   {
@@ -5502,6 +5502,1233 @@
   },
   {
    "type": "Feature",
+   "id": "m20261223T132001",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.201224,
+       36.429688
+      ],
+      [
+       -6.201864,
+       36.429223
+      ],
+      [
+       -6.202399,
+       36.428701
+      ],
+      [
+       -6.202486,
+       36.42856
+      ],
+      [
+       -6.20253,
+       36.428228
+      ],
+      [
+       -6.202749,
+       36.427671
+      ],
+      [
+       -6.202915,
+       36.426747
+      ],
+      [
+       -6.202845,
+       36.425626
+      ],
+      [
+       -6.202661,
+       36.424984
+      ],
+      [
+       -6.202468,
+       36.424907
+      ],
+      [
+       -6.200583,
+       36.424498
+      ],
+      [
+       -6.197927,
+       36.423991
+      ],
+      [
+       -6.197612,
+       36.423991
+      ],
+      [
+       -6.197086,
+       36.424357
+      ],
+      [
+       -6.196455,
+       36.425084
+      ],
+      [
+       -6.195894,
+       36.426734
+      ],
+      [
+       -6.195895,
+       36.427828
+      ],
+      [
+       -6.19621,
+       36.428681
+      ],
+      [
+       -6.196684,
+       36.428822
+      ],
+      [
+       -6.198262,
+       36.429146
+      ],
+      [
+       -6.201224,
+       36.429688
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T132001",
+    "nombre": "20230404_Industria_01",
+    "fecha": "2023-04-04",
+    "registrado": "2026-12-23T13:20:01+01:00",
+    "localidad": "Salina Industria. Dos nucleos. Bahia de Cadiz",
+    "municipio": "Chiclana de la Frontera",
+    "provincia": "Cádiz",
+    "descripcion": "Seguimiento reproducción colonia Espatulas en el núcleo 01",
+    "taxon": "Espátula común (Platalea leucorodia)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria e inspeccion",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.4,
+    "n_imagenes": 185,
+    "centroide": [
+     -6.199422,
+     36.42683
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 31.18,
+    "imagen_url": "https://drive.google.com/file/d/1EcZigyzhRuBgvutwmhGOKLH8RHFlDx_C/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1EcZigyzhRuBgvutwmhGOKLH8RHFlDx_C=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1EcZigyzhRuBgvutwmhGOKLH8RHFlDx_C=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1476829/map?shareToken=61738813-6a1b-4a1e-9c34-fc61dfaa63bf",
+    "zona_id": "z-salina-de-industria-espatulas-bdc",
+    "zona_nombre": "Salina de Industria (Espátulas) BdC",
+    "zona_n": 4
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T132002",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.204442,
+       36.430302
+      ],
+      [
+       -6.204982,
+       36.430032
+      ],
+      [
+       -6.205493,
+       36.429638
+      ],
+      [
+       -6.20596,
+       36.429163
+      ],
+      [
+       -6.206105,
+       36.428575
+      ],
+      [
+       -6.206207,
+       36.427665
+      ],
+      [
+       -6.206134,
+       36.427166
+      ],
+      [
+       -6.205806,
+       36.42702
+      ],
+      [
+       -6.204616,
+       36.426644
+      ],
+      [
+       -6.201923,
+       36.425864
+      ],
+      [
+       -6.201077,
+       36.425858
+      ],
+      [
+       -6.200748,
+       36.425981
+      ],
+      [
+       -6.200121,
+       36.426545
+      ],
+      [
+       -6.199742,
+       36.42705
+      ],
+      [
+       -6.199326,
+       36.427772
+      ],
+      [
+       -6.199304,
+       36.428166
+      ],
+      [
+       -6.199348,
+       36.428753
+      ],
+      [
+       -6.200093,
+       36.429287
+      ],
+      [
+       -6.200801,
+       36.429451
+      ],
+      [
+       -6.200917,
+       36.429381
+      ],
+      [
+       -6.201049,
+       36.429381
+      ],
+      [
+       -6.203347,
+       36.430067
+      ],
+      [
+       -6.204289,
+       36.430296
+      ],
+      [
+       -6.204442,
+       36.430302
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T132002",
+    "nombre": "20230404_Industria_02",
+    "fecha": "2023-04-04",
+    "registrado": "2026-12-23T13:20:02+01:00",
+    "localidad": "Salina Industria. Dos nucleos. Bahia de Cadiz",
+    "municipio": "Chiclana de la Frontera",
+    "provincia": "Cádiz",
+    "descripcion": "Seguimiento reproducción colonia Espatulas en el núcleo 02",
+    "taxon": "Espátula común (Platalea leucorodia)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria e inspeccion",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.4,
+    "n_imagenes": 100,
+    "centroide": [
+     -6.202798,
+     36.428044
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 21.87,
+    "imagen_url": "https://drive.google.com/file/d/1YV2Kq-kANBggPPS5JCPOx-CC1bYhmxRB/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1YV2Kq-kANBggPPS5JCPOx-CC1bYhmxRB=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1YV2Kq-kANBggPPS5JCPOx-CC1bYhmxRB=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1476831/map?shareToken=b6ef356a-ae2c-449c-80e0-0426ec982551",
+    "zona_id": "z-salina-de-industria-espatulas-bdc",
+    "zona_nombre": "Salina de Industria (Espátulas) BdC",
+    "zona_n": 4
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T132003",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.178569,
+       36.458487
+      ],
+      [
+       -6.178739,
+       36.458385
+      ],
+      [
+       -6.178979,
+       36.458152
+      ],
+      [
+       -6.180187,
+       36.456742
+      ],
+      [
+       -6.18013,
+       36.455964
+      ],
+      [
+       -6.179593,
+       36.455384
+      ],
+      [
+       -6.179183,
+       36.455094
+      ],
+      [
+       -6.178745,
+       36.454804
+      ],
+      [
+       -6.177671,
+       36.454299
+      ],
+      [
+       -6.176505,
+       36.454003
+      ],
+      [
+       -6.175318,
+       36.453907
+      ],
+      [
+       -6.17452,
+       36.454691
+      ],
+      [
+       -6.173545,
+       36.455754
+      ],
+      [
+       -6.173545,
+       36.455828
+      ],
+      [
+       -6.173785,
+       36.456317
+      ],
+      [
+       -6.174131,
+       36.456862
+      ],
+      [
+       -6.174308,
+       36.45701
+      ],
+      [
+       -6.175283,
+       36.45755
+      ],
+      [
+       -6.176555,
+       36.458169
+      ],
+      [
+       -6.177339,
+       36.458414
+      ],
+      [
+       -6.177884,
+       36.45847
+      ],
+      [
+       -6.178569,
+       36.458487
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T132003",
+    "nombre": "20230404_Vicario",
+    "fecha": "2023-04-04",
+    "registrado": "2026-12-23T13:20:03+01:00",
+    "localidad": "Salina El vicario. Bahia de Cadiz",
+    "municipio": "Chiclana de la Frontera",
+    "provincia": "Cádiz",
+    "descripcion": "Seguimiento reproducción colonia Espatulas",
+    "taxon": "Espátula común (Platalea leucorodia)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria e inspeccion",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.4,
+    "n_imagenes": 111,
+    "centroide": [
+     -6.176951,
+     36.456189
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 20.51,
+    "imagen_url": "https://drive.google.com/file/d/1KVqCZafJ4AB_D7TsL1X-UyQzevURQLn9/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1KVqCZafJ4AB_D7TsL1X-UyQzevURQLn9=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1KVqCZafJ4AB_D7TsL1X-UyQzevURQLn9=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1476836/map?shareToken=c36fdaac-a5c2-4c00-b921-20da3a50a0e8",
+    "zona_id": "z-salina-del-vicario-espatulas-bdc",
+    "zona_nombre": "Salina del Vicario (Espátulas) BdC",
+    "zona_n": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T132005",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.973915,
+       37.226881
+      ],
+      [
+       -6.976036,
+       37.226073
+      ],
+      [
+       -6.977582,
+       37.225099
+      ],
+      [
+       -6.978366,
+       37.225191
+      ],
+      [
+       -6.979865,
+       37.22453
+      ],
+      [
+       -6.981641,
+       37.223722
+      ],
+      [
+       -6.983048,
+       37.222803
+      ],
+      [
+       -6.981617,
+       37.218616
+      ],
+      [
+       -6.977465,
+       37.212922
+      ],
+      [
+       -6.976819,
+       37.212353
+      ],
+      [
+       -6.975758,
+       37.212353
+      ],
+      [
+       -6.975551,
+       37.212445
+      ],
+      [
+       -6.971607,
+       37.21678
+      ],
+      [
+       -6.971492,
+       37.217441
+      ],
+      [
+       -6.970915,
+       37.217588
+      ],
+      [
+       -6.970247,
+       37.218304
+      ],
+      [
+       -6.971908,
+       37.223355
+      ],
+      [
+       -6.973453,
+       37.226422
+      ],
+      [
+       -6.973915,
+       37.226881
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T132005",
+    "nombre": "20230414_Isla_Enmedio",
+    "fecha": "2023-04-14",
+    "registrado": "2026-12-23T13:20:05+01:00",
+    "localidad": "Isla de Enmedio (Marismas del Odiel)",
+    "municipio": "Huelva",
+    "provincia": "Huelva",
+    "descripcion": "Seguimiento reproducción colonia Espatulas",
+    "taxon": "Espátula común (Platalea leucorodia)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria e inspeccion",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.4,
+    "n_imagenes": 1011,
+    "centroide": [
+     -6.97637,
+     37.219898
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 110.76,
+    "imagen_url": "https://drive.google.com/file/d/1wmCF9KhUPAAUJ8biQW2F2pAHIFJOQl2J/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1wmCF9KhUPAAUJ8biQW2F2pAHIFJOQl2J=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1wmCF9KhUPAAUJ8biQW2F2pAHIFJOQl2J=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1486216/map?shareToken=540cb81f-aa44-4dc0-a8b7-4468a663ac5d",
+    "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
+    "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
+    "zona_n": 6
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T132004",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.989564,
+       37.22491
+      ],
+      [
+       -6.990798,
+       37.224648
+      ],
+      [
+       -6.992443,
+       37.224079
+      ],
+      [
+       -6.995129,
+       37.221327
+      ],
+      [
+       -6.998554,
+       37.21722
+      ],
+      [
+       -6.997345,
+       37.212961
+      ],
+      [
+       -6.996796,
+       37.212612
+      ],
+      [
+       -6.996823,
+       37.211149
+      ],
+      [
+       -6.996575,
+       37.210363
+      ],
+      [
+       -6.994161,
+       37.208332
+      ],
+      [
+       -6.978556,
+       37.208513
+      ],
+      [
+       -6.978447,
+       37.208754
+      ],
+      [
+       -6.978584,
+       37.209125
+      ],
+      [
+       -6.98608,
+       37.222466
+      ],
+      [
+       -6.986821,
+       37.223405
+      ],
+      [
+       -6.987616,
+       37.224103
+      ],
+      [
+       -6.988659,
+       37.224692
+      ],
+      [
+       -6.989564,
+       37.22491
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T132004",
+    "nombre": "20230414_La_Liebre",
+    "fecha": "2023-04-14",
+    "registrado": "2026-12-23T13:20:04+01:00",
+    "localidad": "Isla de la Liebre (Marismas del Odiel). Balsa E2, E3 y E4",
+    "municipio": "Punta Umbría",
+    "provincia": "Huelva",
+    "descripcion": "Seguimiento reproducción colonia Espatulas",
+    "taxon": "Espátula común (Platalea leucorodia)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria e inspeccion",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.4,
+    "n_imagenes": 1484,
+    "centroide": [
+     -6.989394,
+     37.215302
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 214.18,
+    "imagen_url": "https://drive.google.com/file/d/1Rqh5ljLQxnEMPnwWmJR-CLn_AV7-zB56/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1Rqh5ljLQxnEMPnwWmJR-CLn_AV7-zB56=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1Rqh5ljLQxnEMPnwWmJR-CLn_AV7-zB56=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1486216/map?shareToken=540cb81f-aa44-4dc0-a8b7-4468a663ac5d",
+    "zona_id": "z-isla-de-la-liebre-espatulas-mdo",
+    "zona_nombre": "Isla de la Liebre (Espátulas) MDO",
+    "zona_n": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T132006",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.131032,
+       36.634955
+      ],
+      [
+       -6.131225,
+       36.634903
+      ],
+      [
+       -6.131295,
+       36.634839
+      ],
+      [
+       -6.132908,
+       36.634051
+      ],
+      [
+       -6.133948,
+       36.633496
+      ],
+      [
+       -6.134001,
+       36.633436
+      ],
+      [
+       -6.134092,
+       36.633135
+      ],
+      [
+       -6.133626,
+       36.632563
+      ],
+      [
+       -6.133004,
+       36.632219
+      ],
+      [
+       -6.132371,
+       36.631952
+      ],
+      [
+       -6.132178,
+       36.63194
+      ],
+      [
+       -6.131873,
+       36.631862
+      ],
+      [
+       -6.131063,
+       36.631764
+      ],
+      [
+       -6.130662,
+       36.631764
+      ],
+      [
+       -6.130586,
+       36.631785
+      ],
+      [
+       -6.130297,
+       36.631764
+      ],
+      [
+       -6.129874,
+       36.631944
+      ],
+      [
+       -6.129011,
+       36.632383
+      ],
+      [
+       -6.128882,
+       36.632465
+      ],
+      [
+       -6.128877,
+       36.632504
+      ],
+      [
+       -6.129167,
+       36.633222
+      ],
+      [
+       -6.129805,
+       36.634069
+      ],
+      [
+       -6.130132,
+       36.634448
+      ],
+      [
+       -6.130582,
+       36.634749
+      ],
+      [
+       -6.131032,
+       36.634955
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T132006",
+    "nombre": "20230425_El_Portal",
+    "fecha": "2023-04-25",
+    "registrado": "2026-12-23T13:20:06+01:00",
+    "localidad": "Laguna del Portal",
+    "municipio": "Jerez de la Frontera",
+    "provincia": "Cádiz",
+    "descripcion": "Seguimiento con dron de la colonia de varias especies de garceras.",
+    "taxon": "Garcera (colonia mixta de ardeidas)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria e inspeccion",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.4,
+    "n_imagenes": 334,
+    "centroide": [
+     -6.131377,
+     36.633173
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 10.65,
+    "imagen_url": "https://drive.google.com/file/d/18KDtLHHH_7Vl9eeGDKWFp3LlC_3Fv-0P/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/18KDtLHHH_7Vl9eeGDKWFp3LlC_3Fv-0P=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/18KDtLHHH_7Vl9eeGDKWFp3LlC_3Fv-0P=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1497587/map?shareToken=d4c84422-c740-4b62-94c0-e07d04ff091a",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T132007",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -5.674373,
+       36.847822
+      ],
+      [
+       -5.67524,
+       36.847783
+      ],
+      [
+       -5.675622,
+       36.847376
+      ],
+      [
+       -5.67565,
+       36.846928
+      ],
+      [
+       -5.675685,
+       36.846813
+      ],
+      [
+       -5.675681,
+       36.846476
+      ],
+      [
+       -5.675705,
+       36.846393
+      ],
+      [
+       -5.675769,
+       36.846326
+      ],
+      [
+       -5.675832,
+       36.845744
+      ],
+      [
+       -5.675812,
+       36.84569
+      ],
+      [
+       -5.675677,
+       36.845594
+      ],
+      [
+       -5.674691,
+       36.845407
+      ],
+      [
+       -5.67396,
+       36.845407
+      ],
+      [
+       -5.673757,
+       36.84549
+      ],
+      [
+       -5.673717,
+       36.845757
+      ],
+      [
+       -5.673626,
+       36.847386
+      ],
+      [
+       -5.673674,
+       36.84752
+      ],
+      [
+       -5.674012,
+       36.847755
+      ],
+      [
+       -5.674373,
+       36.847822
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T132007",
+    "nombre": "20230425_Embalse_Bornos_25m",
+    "fecha": "2023-04-25",
+    "registrado": "2026-12-23T13:20:07+01:00",
+    "localidad": "Embalse de Bornos",
+    "municipio": "Bornos",
+    "provincia": "Cádiz",
+    "descripcion": "Seguimiento con dron de la colonia de varias especies de garceras. Este vuelo se realiza a 25 m",
+    "taxon": "Garcera (colonia mixta de ardeidas)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria e inspeccion",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.4,
+    "n_imagenes": 566,
+    "centroide": [
+     -5.674675,
+     36.846586
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 4.52,
+    "imagen_url": "https://drive.google.com/file/d/1IqrX7y6BzmcuCdlaNcmuUu2fSqKRVdX7/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1IqrX7y6BzmcuCdlaNcmuUu2fSqKRVdX7=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1IqrX7y6BzmcuCdlaNcmuUu2fSqKRVdX7=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1497539/map?shareToken=eaa81eea-2ab4-4149-a7cc-5d455da9137d",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T132009",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.99025,
+       37.221077
+      ],
+      [
+       -6.990633,
+       37.220857
+      ],
+      [
+       -6.991791,
+       37.219842
+      ],
+      [
+       -6.992159,
+       37.21944
+      ],
+      [
+       -6.992169,
+       37.219356
+      ],
+      [
+       -6.992128,
+       37.219156
+      ],
+      [
+       -6.991851,
+       37.218811
+      ],
+      [
+       -6.99171,
+       37.218695
+      ],
+      [
+       -6.990909,
+       37.218189
+      ],
+      [
+       -6.990295,
+       37.218037
+      ],
+      [
+       -6.989983,
+       37.218005
+      ],
+      [
+       -6.989917,
+       37.218045
+      ],
+      [
+       -6.988548,
+       37.219622
+      ],
+      [
+       -6.988366,
+       37.219991
+      ],
+      [
+       -6.988311,
+       37.220291
+      ],
+      [
+       -6.988377,
+       37.220576
+      ],
+      [
+       -6.990009,
+       37.221041
+      ],
+      [
+       -6.99025,
+       37.221077
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T132009",
+    "nombre": "20230504_Colonia_PHOROS",
+    "fecha": "2023-05-04",
+    "registrado": "2026-12-23T13:20:09+01:00",
+    "localidad": "Isla de la Liebre (Marismas del Odiel). Balsa E4",
+    "municipio": "Punta Umbría",
+    "provincia": "Huelva",
+    "descripcion": "Seguimiento con dron de la colonia de flamencos",
+    "taxon": "Flamenco común (Phoenicopterus roseus)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria e inspeccion",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.4,
+    "n_imagenes": 314,
+    "centroide": [
+     -6.99021,
+     37.219582
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 7.36,
+    "imagen_url": "https://drive.google.com/file/d/1_F40lxYvWaN2NmmQ4pfyLNh0Or2eu5ql/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1_F40lxYvWaN2NmmQ4pfyLNh0Or2eu5ql=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1_F40lxYvWaN2NmmQ4pfyLNh0Or2eu5ql=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1505375/map?shareToken=948704bb-4eb1-4c63-9394-1a6747b2c8a6",
+    "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
+    "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
+    "zona_n": 6
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T132008",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.885704,
+       37.164056
+      ],
+      [
+       -6.886508,
+       37.164056
+      ],
+      [
+       -6.887054,
+       37.163993
+      ],
+      [
+       -6.887248,
+       37.16395
+      ],
+      [
+       -6.887424,
+       37.163704
+      ],
+      [
+       -6.887506,
+       37.163166
+      ],
+      [
+       -6.887409,
+       37.163049
+      ],
+      [
+       -6.887054,
+       37.162825
+      ],
+      [
+       -6.886788,
+       37.1627
+      ],
+      [
+       -6.885674,
+       37.162376
+      ],
+      [
+       -6.88556,
+       37.162448
+      ],
+      [
+       -6.885516,
+       37.162451
+      ],
+      [
+       -6.885488,
+       37.162425
+      ],
+      [
+       -6.885488,
+       37.162374
+      ],
+      [
+       -6.885405,
+       37.162296
+      ],
+      [
+       -6.884942,
+       37.16217
+      ],
+      [
+       -6.8839,
+       37.161993
+      ],
+      [
+       -6.88376,
+       37.162016
+      ],
+      [
+       -6.883699,
+       37.161962
+      ],
+      [
+       -6.883505,
+       37.16193
+      ],
+      [
+       -6.88306,
+       37.162088
+      ],
+      [
+       -6.882902,
+       37.162174
+      ],
+      [
+       -6.88274,
+       37.162835
+      ],
+      [
+       -6.882712,
+       37.163253
+      ],
+      [
+       -6.882755,
+       37.163648
+      ],
+      [
+       -6.882841,
+       37.16384
+      ],
+      [
+       -6.883222,
+       37.163908
+      ],
+      [
+       -6.883513,
+       37.163934
+      ],
+      [
+       -6.884436,
+       37.163985
+      ],
+      [
+       -6.884479,
+       37.163974
+      ],
+      [
+       -6.884583,
+       37.163994
+      ],
+      [
+       -6.885391,
+       37.164039
+      ],
+      [
+       -6.885528,
+       37.164022
+      ],
+      [
+       -6.885592,
+       37.164048
+      ],
+      [
+       -6.885704,
+       37.164056
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T132008",
+    "nombre": "20230504_Lag_Mujer",
+    "fecha": "2023-05-04",
+    "registrado": "2026-12-23T13:20:08+01:00",
+    "localidad": "Laguna de la Mujer",
+    "municipio": "Palos de la Frontera",
+    "provincia": "Huelva",
+    "descripcion": "Seguimiento con dron de la colonia de varias especies de garceras.",
+    "taxon": "Garcera (colonia mixta de ardeidas)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria e inspeccion",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 3.4,
+    "n_imagenes": 429,
+    "centroide": [
+     -6.884906,
+     37.16313
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 7.62,
+    "imagen_url": "https://drive.google.com/file/d/1HBsoYq6PPUtIR8GnSpjQ0GyyrgVQxgEq/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1HBsoYq6PPUtIR8GnSpjQ0GyyrgVQxgEq=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1HBsoYq6PPUtIR8GnSpjQ0GyyrgVQxgEq=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1505378/map?shareToken=cf27c43c-2cba-4d79-9dc4-858c9d6962b5",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
    "id": "m20261217T083846",
    "geometry": {
     "type": "Polygon",
@@ -6512,7 +7739,7 @@
     "pix4d_url": null,
     "zona_id": "z-salina-de-industria-espatulas-bdc",
     "zona_nombre": "Salina de Industria (Espátulas) BdC",
-    "zona_n": 2
+    "zona_n": 4
    }
   },
   {
@@ -6583,7 +7810,202 @@
     "pix4d_url": null,
     "zona_id": "z-salina-del-vicario-espatulas-bdc",
     "zona_nombre": "Salina del Vicario (Espátulas) BdC",
-    "zona_n": 2
+    "zona_n": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T140017",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.046538,
+       37.446752
+      ],
+      [
+       -6.047345,
+       37.44637
+      ],
+      [
+       -6.047853,
+       37.446339
+      ],
+      [
+       -6.048634,
+       37.445863
+      ],
+      [
+       -6.048972,
+       37.445842
+      ],
+      [
+       -6.051042,
+       37.443909
+      ],
+      [
+       -6.050782,
+       37.443723
+      ],
+      [
+       -6.050925,
+       37.443257
+      ],
+      [
+       -6.050456,
+       37.442782
+      ],
+      [
+       -6.0503,
+       37.442337
+      ],
+      [
+       -6.050001,
+       37.442224
+      ],
+      [
+       -6.049935,
+       37.441852
+      ],
+      [
+       -6.04961,
+       37.441707
+      ],
+      [
+       -6.049623,
+       37.441469
+      ],
+      [
+       -6.049285,
+       37.441273
+      ],
+      [
+       -6.048972,
+       37.440549
+      ],
+      [
+       -6.048439,
+       37.440011
+      ],
+      [
+       -6.048204,
+       37.439391
+      ],
+      [
+       -6.047853,
+       37.439009
+      ],
+      [
+       -6.04715,
+       37.438626
+      ],
+      [
+       -6.046616,
+       37.438781
+      ],
+      [
+       -6.0462,
+       37.438688
+      ],
+      [
+       -6.045653,
+       37.438988
+      ],
+      [
+       -6.045237,
+       37.438947
+      ],
+      [
+       -6.044599,
+       37.439216
+      ],
+      [
+       -6.043805,
+       37.439319
+      ],
+      [
+       -6.042829,
+       37.440115
+      ],
+      [
+       -6.042438,
+       37.440095
+      ],
+      [
+       -6.041202,
+       37.441242
+      ],
+      [
+       -6.04154,
+       37.44208
+      ],
+      [
+       -6.041865,
+       37.442224
+      ],
+      [
+       -6.042959,
+       37.443331
+      ],
+      [
+       -6.043427,
+       37.443424
+      ],
+      [
+       -6.043649,
+       37.443837
+      ],
+      [
+       -6.044508,
+       37.444478
+      ],
+      [
+       -6.045354,
+       37.446039
+      ],
+      [
+       -6.046538,
+       37.446752
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T140017",
+    "nombre": "20240704_Italica",
+    "fecha": "2024-07-07",
+    "registrado": "2026-12-23T14:00:17+01:00",
+    "localidad": "Itálica",
+    "municipio": "Santiponce",
+    "provincia": "Sevilla",
+    "descripcion": "Levantamiento de ortomosaico previo a la obra de restauración de talud en zona norte del anfiteatro",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "Oficina Proyectos",
+    "tipo_vuelo": "Fotogrametria y audiovisual",
+    "piloto": "Javier Morrondo",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 50.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 1.6,
+    "n_imagenes": 1227,
+    "centroide": [
+     -6.046342,
+     37.442495
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 46.03,
+    "imagen_url": "https://drive.google.com/file/d/1vNdfS-P-iyOBOR9ZoruvaVE0naLFM50v/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1vNdfS-P-iyOBOR9ZoruvaVE0naLFM50v=w480",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1vNdfS-P-iyOBOR9ZoruvaVE0naLFM50v=w1600",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1904287/map?shareToken=df5aac28-e386-443e-8476-fbdd2b27114f",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -6654,7 +8076,7 @@
     "pix4d_url": null,
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 4
+    "zona_n": 6
    }
   },
   {
@@ -6721,7 +8143,7 @@
     "pix4d_url": null,
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 4
+    "zona_n": 6
    }
   },
   {
@@ -7001,7 +8423,7 @@
     "pix4d_url": null,
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 4
+    "zona_n": 6
    }
   },
   {
@@ -7072,7 +8494,7 @@
     "pix4d_url": null,
     "zona_id": "z-isla-de-la-liebre-espatulas-mdo",
     "zona_nombre": "Isla de la Liebre (Espátulas) MDO",
-    "zona_n": 2
+    "zona_n": 3
    }
   },
   {
@@ -7498,7 +8920,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 4
+    "zona_n": 6
    }
   },
   {
@@ -7581,7 +9003,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101",
     "zona_id": "z-isla-de-la-liebre-espatulas-mdo",
     "zona_nombre": "Isla de la Liebre (Espátulas) MDO",
-    "zona_n": 2
+    "zona_n": 3
    }
   },
   {
@@ -7853,7 +9275,7 @@
     "pix4d_url": null,
     "zona_id": "z-salina-de-industria-espatulas-bdc",
     "zona_nombre": "Salina de Industria (Espátulas) BdC",
-    "zona_n": 2
+    "zona_n": 4
    }
   },
   {
@@ -8011,7 +9433,7 @@
     "pix4d_url": null,
     "zona_id": "z-salina-del-vicario-espatulas-bdc",
     "zona_nombre": "Salina del Vicario (Espátulas) BdC",
-    "zona_n": 2
+    "zona_n": 3
    }
   },
   {
