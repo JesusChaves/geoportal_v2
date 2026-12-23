@@ -62,15 +62,30 @@ def test_lista_vacia():
     zonas.agrupar([])
 
 
-def test_datos_publicados_dan_zonas_recurrentes():
-    # No depende de cuántas misiones haya (la Sheet crece): solo exige un mínimo y los casos conocidos.
+def test_colonias_separadas_no_se_mezclan():
+    fs = [mision(1, cuadrado(-5.0, 37.0)), mision(2, cuadrado(-5.0, 37.0)),
+          mision(3, cuadrado(-4.98, 37.0)), mision(4, cuadrado(-4.98, 37.0))]
+    zonas.agrupar(fs)
+    p = props(fs)
+    assert p[0] == p[1] and p[2] == p[3] and p[0][0] != p[2][0]
+
+
+def test_un_vuelo_grande_une_dos_colonias():
+    # Caso real: el vuelo de toda la isla cubre las dos colonias y las une por transitividad.
+    fs = [mision(1, cuadrado(-5.0, 37.0)), mision(2, cuadrado(-4.98, 37.0)),
+          mision(3, cuadrado(-5.0, 37.0, 0.03))]
+    zonas.agrupar(fs)
+    assert len({z for z, _, _ in props(fs)}) == 1 and props(fs)[0][2] == 3
+
+
+def test_datos_publicados_se_pueden_agrupar():
+    # Los datos publicados cambian con la Sheet: aquí solo se comprueban reglas que valen siempre.
     datos = json.loads((RAIZ / "data/misiones.geojson").read_text(encoding="utf-8"))
     fs = copy.deepcopy(datos["features"])
     for f in fs:
         f["properties"].pop("zona_id", None)
     zonas.agrupar(fs)
-    recurrentes = [f for f in fs if f["properties"]["zona_id"]]
-    assert len({f["properties"]["zona_id"] for f in recurrentes}) >= 6
-    liebre = {f["properties"]["nombre"]: f["properties"]["zona_id"] for f in fs}
-    assert liebre["20250409_ColoniaPLALEU-Liebre"] == liebre["20250505_Colonia_PLALEU_MDO"]
-    assert liebre["20250409_ColoniaPLALEU-Liebre"] != liebre["20250409_Colonia-PHOROS"]
+    ids = [f["properties"]["zona_id"] for f in fs if f["properties"]["zona_id"]]
+    for f in fs:
+        z, n = f["properties"]["zona_id"], f["properties"]["zona_n"]
+        assert (z is None and n is None) or (n >= 2 and n == ids.count(z))
