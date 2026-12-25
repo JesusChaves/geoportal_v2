@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f4ee">
   <link rel="icon" href="images/logo_junta.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=a783710282">
-  <link rel="stylesheet" href="css/visor.css?v=7a194d789f">
+  <link rel="stylesheet" href="css/visor.css?v=2ee540768d">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="texturas-defs"></defs></svg>
@@ -61,6 +61,8 @@
           <div class="campo"><label for="f-piloto">4 · Piloto</label><select id="f-piloto" data-campo="piloto"></select></div>
           <div class="campo"><label for="f-localidad">5 · Localidad</label><select id="f-localidad" data-campo="localidad"></select></div>
           <button class="boton-texto" id="limpiar" type="button">Quitar filtros</button>
+          <button class="boton-texto" id="compartir-vista" type="button">Copiar enlace con estos filtros</button>
+          <p class="aviso-vista" id="aviso-vista" role="status" aria-live="polite"></p>
           <label class="casilla"><input type="checkbox" id="f-recurrentes"> Solo zonas recurrentes</label>
           </fieldset>
         </details>
@@ -177,6 +179,7 @@
         <li><strong>Filtros</strong> en orden: Departamento → Fechas → Tipo de vuelo → Piloto → Localidad. Cada uno ofrece solo lo que queda tras los de arriba.</li>
         <li>El mapa se ajusta a lo filtrado. Lo filtrado o seleccionado se marca en <strong>amarillo</strong>.</li>
         <li><strong>Quitar filtros</strong> lo muestra todo otra vez.</li>
+        <li><strong>Copiar enlace con estos filtros</strong> copia una dirección que abre el visor con la búsqueda y los filtros que tienes puestos.</li>
       </ul>
     </section>
     <section>
@@ -238,6 +241,6 @@
 </dialog>
   <script src="vendor/leaflet/leaflet.js?v=db49d009c8"></script>
   <script src="data/misiones.js?v=75ba034b4c"></script>
-  <script src="js/visor.js?v=873bda4f29"></script>
+  <script src="js/visor.js?v=c1bae44a74"></script>
 </body>
 </html>

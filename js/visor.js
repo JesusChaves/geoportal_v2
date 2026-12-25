@@ -135,6 +135,7 @@
       p._busqueda = normalizar([p.nombre, p.localidad, p.municipio, p.provincia, p.descripcion, p.taxon, p.piloto, p.tipo_vuelo, p.dron].join(' '));
       estado.porId[p.id] = { f: f };
     });
+    if (!vistaLeida) { vistaLeida = true; leerVista(); }
     indexarZonas();
     if (estado.zona && !estado.zonas[estado.zona]) estado.zona = null;
     pintarLeyenda();
@@ -186,6 +187,50 @@
   function pasaZona(p) {
     if (estado.zona) return p.zona_id === estado.zona;
     return !$('f-recurrentes').checked || !!p.zona_id;
+  }
+
+  // ------------------------------------------------------ vista en la URL
+  // Los filtros viajan en la dirección (?q=zostera&desde=2023-01-01…) para
+  // poder compartir una vista filtrada. La misión abierta sigue en #m=id.
+  var PARAMS = { q: 'buscar', dep: 'f-dep', desde: 'f-desde', hasta: 'f-hasta', tipo: 'f-tipo',
+    piloto: 'f-piloto', loc: 'f-localidad' };
+  var vistaLeida = false;
+
+  function leerVista() {
+    var u;
+    try { u = new URLSearchParams(location.search); } catch (e) { return; }
+    Object.keys(PARAMS).forEach(function (k) {
+      var v = (u.get(k) || '').trim(), campo = $(PARAMS[k]);
+      if (!v) return;
+      if (/^(desde|hasta)$/.test(k) && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+      if (campo.tagName === 'SELECT') {
+        // Opción provisional: rellenarSelects la conserva si existe en los datos.
+        var o = el('option', null, v);
+        o.value = v;
+        campo.replaceChildren(o);
+      }
+      campo.value = v;
+    });
+    if (u.get('zona')) estado.zona = u.get('zona');
+    if (u.get('rec') === '1') $('f-recurrentes').checked = true;
+    var abiertos = Object.keys(PARAMS).some(function (k) { return k !== 'q' && u.get(k); }) || u.get('rec') === '1';
+    if (abiertos) $('sec-filtros').open = true;
+  }
+
+  function consultaVista() {
+    var partes = [];
+    Object.keys(PARAMS).forEach(function (k) {
+      var v = $(PARAMS[k]).value.trim();
+      if (v) partes.push(k + '=' + encodeURIComponent(v));
+    });
+    if (estado.zona) partes.push('zona=' + encodeURIComponent(estado.zona));
+    if ($('f-recurrentes').checked && !estado.zona) partes.push('rec=1');
+    return partes.length ? '?' + partes.join('&') : '';
+  }
+
+  function guardarVista() {
+    if (!history.replaceState) return;
+    try { history.replaceState(null, '', location.pathname + consultaVista() + location.hash); } catch (e) { /* file:// en algunos navegadores */ }
   }
 
   function hayFiltros() {
@@ -252,6 +297,7 @@
     $('contador-mini').textContent = fs.length + ' de ' + estado.datos.features.length;
     if (estado.seleccion && !fs.some(function (f) { return f.properties.id === estado.seleccion; })) cerrarFicha(false);
     if (encuadrar && fs.length) encuadrarVisibles();
+    guardarVista();
   }
 
   function encuadrarVisibles() {
@@ -812,6 +858,20 @@
     }, function () {
       avisoFicha('No se ha podido copiar. Enlace: ' + url);
     });
+  });
+
+  var temporizadorVista = null;
+  $('compartir-vista').addEventListener('click', function () {
+    var url = location.href.split('#')[0].split('?')[0] + consultaVista();
+    var aviso = $('aviso-vista');
+    var n = estado.filtradas ? estado.filtradas.length : 0;
+    copiarTexto(url).then(function () {
+      aviso.textContent = 'Enlace copiado: abre el visor con estos filtros (' + n + (n === 1 ? ' misión' : ' misiones') + ').';
+    }, function () {
+      aviso.textContent = 'No se ha podido copiar. Enlace: ' + url;
+    });
+    clearTimeout(temporizadorVista);
+    temporizadorVista = setTimeout(function () { aviso.textContent = ''; }, 6000);
   });
 
   // ------------------------------------------------------------------ ayuda
