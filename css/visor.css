@@ -322,3 +322,5 @@ input:focus, select:focus { border-color: var(--foco); }
 
 .ficha-aviso { margin: 8px 18px 0; font-size: 13px; color: var(--acento-2); min-height: 1em; }
 .ficha-aviso:empty { display: none; }
+.aviso-vista { margin: 0; font-size: 13px; color: var(--acento-2); overflow-wrap: anywhere; }
+.aviso-vista:empty { display: none; }
