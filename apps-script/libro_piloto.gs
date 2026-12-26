@@ -36,6 +36,17 @@
  *      Crea la pestaña FLOTA, el activador diario (03:00) y genera los libros.
  * Uso: «generarLibros» cuando quieras (también tras corregir horas). «revisarLibros» comprueba
  * la instalación y escribe el diagnóstico en el Registro de ejecución.
+ *
+ * Avisos por correo y corrección por el piloto:
+ *   - En la pestaña PILOTOS (privada, la crea «instalarLibros») pones el nombre de cada piloto tal
+ *     como sale en el Form y su correo oficial (@juntadeandalucia.es). Solo se escribe a esos correos.
+ *   - Cada misión con aviso recibe una llave aleatoria y un enlace al Form «Corrección de horas»,
+ *     ya relleno con la misión y la llave. El correo sale una vez por llave, solo al piloto.
+ *   - El Form no pide iniciar sesión. Al enviar, el script comprueba que la llave existe, que es de
+ *     esa misión y que no se ha usado. Si todo cuadra, cambia HORAS DE VUELO, anula la llave, apunta
+ *     el cambio en «Correcciones libro» y rehace el libro. Si no, lo rechaza y lo apunta.
+ *   - La llave no caduca: solo deja de valer cuando se usa. Las llaves se guardan cifradas (SHA-256)
+ *     en las propiedades del script, nunca en la tabla.
  */
 
 const LB = {
@@ -59,6 +70,12 @@ const LB = {
   ROJO: '#f4c7c3',
   GRIS: '#6b7280',
   NOTA_AUTO: 'Automático',
+  // Avisos por correo y corrección con enlace de un solo uso (26-dic-2026).
+  CORREOS: true,                       // false: no se envía ningún correo
+  DOMINIO: '@juntadeandalucia.es',     // solo se escribe a cuentas oficiales
+  PESTANA_PILOTOS: 'PILOTOS',
+  PESTANA_CORRECCIONES: 'Correcciones libro',
+  TITULO_FORM: 'Corrección de horas · Libro de vuelo AMAYA',
 };
 
 /** Flota del Operador UAS AMAYA (Ed. 00). Se copia a la pestaña FLOTA la primera vez. */
@@ -80,6 +97,7 @@ const LB_FLOTA_INICIAL = [
 const LB_CABECERA_FLOTA = ['ID', 'Fabricante y modelo', 'Acrónimo', 'S/N', 'Configuración', 'Nombre en el Form'];
 
 const LB_COLUMNAS = {
+  marca: ['MARCA TEMPORAL'],
   nombre: ['NOMBRE DE LA MISION'],
   fecha: ['FECHA'],
   localidad: ['LOCALIDAD'],
@@ -98,6 +116,8 @@ const LB_COLUMNAS = {
 function instalarLibros() {
   const ss = SpreadsheetApp.openById(LB.SHEET_ID);
   lbFlotaHoja_(ss);
+  lbPilotosHoja_(ss);
+  lbFormCorreccion_();
   const ya = ScriptApp.getProjectTriggers().some(function (t) {
     return t.getHandlerFunction() === 'generarLibros';
   });
@@ -122,6 +142,12 @@ function revisarLibros() {
     return t.getHandlerFunction() === 'generarLibros';
   }).length;
   console.log((disparadores ? '✓ ' : '✗ ') + 'activador diario de generarLibros: ' + disparadores);
+  const correos = lbCorreosPilotos_(ss);
+  console.log('Correos de pilotos válidos: ' + Object.keys(correos.validos).length +
+    (correos.descartados.length ? ' · descartados (no son ' + LB.DOMINIO + '): ' + correos.descartados.join(', ') : ''));
+  const idForm = PropertiesService.getScriptProperties().getProperty('FORM_CORRECCION');
+  console.log((idForm ? '✓ Form de corrección: ' + FormApp.openById(idForm).getPublishedUrl() : '✗ falta el Form de corrección') +
+    ' · correos ' + (LB.CORREOS ? 'activados' : 'desactivados'));
 }
 
 /** Rellena las horas automáticas, escribe los avisos y genera los libros y sus PDF. */
@@ -157,6 +183,11 @@ function generarLibros() {
     celdas.setFontColors(res.columna.colores);
     lbEscribirAvisos_(ss, res.avisos);
     SpreadsheetApp.flush();
+    try {
+      lbEnviarAvisos_(ss, res.misiones);
+    } catch (err) {
+      console.log('No se pudieron enviar los avisos por correo: ' + err.message);
+    }
 
     const raiz = lbCarpeta_(DriveApp.getRootFolder(), LB.CARPETA);
     Object.keys(res.porPiloto).sort().forEach(function (piloto) {
@@ -186,6 +217,7 @@ function lbProcesar_(datos, notas, ix, flota) {
     const manual = lbEsManual_(valorHoras, nota);
     const m = {
       fila: i + 2,
+      clave: lbClaveMision_(ix.marca === undefined ? '' : fila[ix.marca], fila[ix.nombre]),
       nombre: lbTexto_(fila[ix.nombre]),
       fecha: lbFecha_(fila[ix.fecha]),
       lugar: ix.localidad === undefined ? '' : lbTexto_(fila[ix.localidad]),
@@ -226,7 +258,11 @@ function lbProcesar_(datos, notas, ix, flota) {
       valor = m.horas;
       nota = LB.NOTA_AUTO + ': ' + lbNumeroTexto_(m.horas) + ' h (regla por defecto). Cámbialo si conoces las horas reales.';
       estilo = 'italic'; color = LB.GRIS;
-    } else if (!m.manual && !m.planificada) {
+    } else if (m.manual) {
+      // Conserva la marca de quién corrigió con su enlace; los avisos se recalculan.
+      const marca = m.notaOriginal.split('\n').filter(function (l) { return /^Corregido por /.test(l); });
+      nota = marca.join('\n');
+    } else if (!m.planificada) {
       valor = m.valorOriginal === undefined ? '' : m.valorOriginal;  // fila no válida: no se rellena
     }
     if (m.avisos.length) {
@@ -260,6 +296,7 @@ function lbPlanificarDia_(grupo) {
   const n = grupo.length;
   const hayAuto = grupo.some(function (m) { return m.horas === null; });
   grupo.forEach(function (m, i) {
+    m.auto = m.horas === null;
     if (m.horas === null) m.horas = n === 1 ? LB.HORAS_UN_VUELO : (i === 0 ? LB.HORAS_PRIMERO : LB.HORAS_SIGUIENTES);
   });
   const total = grupo.reduce(function (s, m) { return s + m.horas; }, 0);
@@ -278,7 +315,7 @@ function lbPlanificarDia_(grupo) {
   }
   if (n > 1 && hayAuto) {
     grupo.forEach(function (m) {
-      m.avisos.push(n + ' vuelos el mismo día con horas por defecto: revisa las horas');
+      if (m.auto) m.avisos.push(n + ' vuelos el mismo día con horas por defecto: revisa las horas');
     });
   }
   let t = ini;
@@ -700,6 +737,185 @@ function lbPdf_(carpeta, piloto, paginas, nombre) {
     carpeta.createFile(resp.getBlob().setName(nombrePdf));
   } finally {
     DriveApp.getFileById(tmp.getId()).setTrashed(true);
+  }
+}
+
+// ===================================================================== avisos por correo
+
+/** Identificador estable de una misión: marca temporal + nombre. */
+function lbClaveMision_(marca, nombre) {
+  const m = lbEsFecha_(marca) ? Utilities.formatDate(marca, LB.ZONA, 'yyyyMMddHHmmss') : lbTexto_(marca);
+  return m + '|' + lbNormal_(nombre);
+}
+
+function lbPilotosHoja_(ss) {
+  let h = ss.getSheetByName(LB.PESTANA_PILOTOS);
+  if (!h) {
+    h = ss.insertSheet(LB.PESTANA_PILOTOS);
+    h.getRange(1, 1, 1, 3).setValues([['PILOTO (como en el Form)', 'CORREO OFICIAL (' + LB.DOMINIO + ')', 'AVISOS POR CORREO (Sí/No)']])
+      .setFontWeight('bold');
+    h.setFrozenRows(1);
+  }
+  return h;
+}
+
+/** {validos: {clave piloto → correo}, descartados: [nombres]} desde la pestaña PILOTOS. */
+function lbCorreosPilotos_(ss) {
+  const h = ss.getSheetByName(LB.PESTANA_PILOTOS);
+  const out = { validos: {}, descartados: [] };
+  if (!h || h.getLastRow() < 2) return out;
+  h.getRange(2, 1, h.getLastRow() - 1, 3).getValues().forEach(function (f) {
+    const piloto = lbTexto_(f[0]), correo = lbTexto_(f[1]).toLowerCase(), si = !/^no$/i.test(lbTexto_(f[2]));
+    if (!piloto || !si) return;
+    const dominio = LB.DOMINIO.toLowerCase();
+    if (/^[a-z0-9._%+-]+@[a-z0-9.-]+$/.test(correo) && correo.slice(-dominio.length) === dominio) out.validos[lbNormal_(piloto)] = correo;
+    else out.descartados.push(piloto);
+  });
+  return out;
+}
+
+/** Crea una vez el Form de corrección y su activador. Devuelve el Form. */
+function lbFormCorreccion_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('FORM_CORRECCION');
+  if (id) {
+    try { return FormApp.openById(id); } catch (e) { console.log('El Form de corrección guardado no existe: se crea otro'); }
+  }
+  const form = FormApp.create(LB.TITULO_FORM);
+  form.setDescription('Corrige aquí las horas de vuelo de una misión. Usa el enlace del correo: la misión y la llave ya vienen ' +
+    'rellenas y no deben cambiarse. Cada enlace sirve una sola vez.');
+  form.setCollectEmail(false);
+  form.setAllowResponseEdits(false);
+  form.setShowLinkToRespondAgain(false);
+  form.setConfirmationMessage('Recibido. Si la llave es válida, el libro se actualiza en unos minutos y te llega un correo de confirmación.');
+  form.addTextItem().setTitle('MISIÓN').setHelpText('No la cambies.').setRequired(true);
+  form.addTextItem().setTitle('LLAVE').setHelpText('No la cambies.').setRequired(true);
+  form.addTextItem().setTitle('HORAS DE VUELO').setHelpText('Horas reales de vuelo de esta misión. Ej.: 2,5').setRequired(true)
+    .setValidation(FormApp.createTextValidation().requireNumberBetween(0.1, 24)
+      .setHelpText('Escribe un número entre 0,1 y 24').build());
+  form.addParagraphTextItem().setTitle('COMENTARIO').setRequired(false);
+  props.setProperty('FORM_CORRECCION', form.getId());
+  ScriptApp.newTrigger('lbAlCorregir').forForm(form).onFormSubmit().create();
+  return form;
+}
+
+function lbHash_(texto) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(texto)).map(function (b) {
+    return ('0' + ((b + 256) % 256).toString(16)).slice(-2);
+  }).join('');
+}
+
+function lbLlaveNueva_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); }
+
+/** Un correo por piloto con las misiones que tienen aviso y aún no tienen llave pendiente. */
+function lbEnviarAvisos_(ss, misiones) {
+  if (!LB.CORREOS) return;
+  const correos = lbCorreosPilotos_(ss).validos;
+  const props = PropertiesService.getScriptProperties();
+  const form = lbFormCorreccion_();
+  const items = form.getItems();
+  const item = function (t) { return items.filter(function (x) { return x.getTitle() === t; })[0].asTextItem(); };
+  const porPiloto = {};
+  misiones.forEach(function (m) {
+    if (!m.avisos.length || !m.planificada || !m.nombre) return;
+    const correo = correos[lbNormal_(m.piloto)];
+    if (!correo) return;
+    const claveProp = 'MISION_' + lbHash_(m.clave).slice(0, 40);
+    if (props.getProperty(claveProp)) return;  // ya tiene un enlace sin usar
+    const llave = lbLlaveNueva_();
+    const url = form.createResponse()
+      .withItemResponse(item('MISIÓN').createResponse(m.nombre))
+      .withItemResponse(item('LLAVE').createResponse(llave))
+      .toPrefilledUrl();
+    props.setProperty('LLAVE_' + lbHash_(llave), JSON.stringify({ clave: m.clave, nombre: m.nombre, piloto: m.piloto, creada: Date.now() }));
+    props.setProperty(claveProp, lbHash_(llave));
+    (porPiloto[correo] = porPiloto[correo] || { piloto: m.piloto, filas: [] }).filas.push({ m: m, url: url });
+  });
+  Object.keys(porPiloto).forEach(function (correo) {
+    const p = porPiloto[correo];
+    const e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    const filas = p.filas.map(function (x) {
+      return '<tr><td style="padding:6px;border-bottom:1px solid #ddd">' + e(lbFechaTexto_(x.m.fecha)) + '</td>' +
+        '<td style="padding:6px;border-bottom:1px solid #ddd">' + e(x.m.nombre) + '</td>' +
+        '<td style="padding:6px;border-bottom:1px solid #ddd;text-align:right">' + e(lbNumeroTexto_(x.m.horas)) + ' h' + (x.m.manual ? '' : ' (por defecto)') + '</td>' +
+        '<td style="padding:6px;border-bottom:1px solid #ddd">' + x.m.avisos.map(e).join('<br>') + '</td>' +
+        '<td style="padding:6px;border-bottom:1px solid #ddd"><a href="' + e(x.url) + '">Corregir horas</a></td></tr>';
+    }).join('');
+    const html = '<p>Hola, ' + e(p.piloto) + ':</p><p>Tu libro de vuelo tiene ' + p.filas.length +
+      (p.filas.length === 1 ? ' misión' : ' misiones') + ' con un aviso sobre las horas. Indica las horas reales con el enlace de cada una.</p>' +
+      '<table style="border-collapse:collapse;font:14px Arial,sans-serif"><tr style="background:#eee"><th style="padding:6px;text-align:left">Fecha</th>' +
+      '<th style="padding:6px;text-align:left">Misión</th><th style="padding:6px">Horas</th><th style="padding:6px;text-align:left">Aviso</th><th></th></tr>' +
+      filas + '</table><p style="color:#555;font-size:12px">Cada enlace es personal y sirve una sola vez. No lo reenvíes. ' +
+      'Si la corrección se acepta, te llegará una confirmación.<br>Geoportal RPAS AMAYA · libro de vuelo del piloto</p>';
+    MailApp.sendEmail({ to: correo, subject: 'Libro de vuelo: ' + p.filas.length + ' misiones por revisar', htmlBody: html, name: 'Geoportal RPAS AMAYA' });
+  });
+}
+
+/** Activador del Form de corrección. */
+function lbAlCorregir(e) {
+  const r = {};
+  e.response.getItemResponses().forEach(function (ir) { r[ir.getItem().getTitle()] = ir.getResponse(); });
+  const res = lbAplicarCorreccion_(lbTexto_(r['MISIÓN']), lbTexto_(r['LLAVE']), r['HORAS DE VUELO'], lbTexto_(r['COMENTARIO']));
+  console.log(res.mensaje);
+  if (res.ok) {
+    try { generarLibros(); } catch (err) { console.log('Corrección guardada; el libro se rehará en la próxima ejecución: ' + err.message); }
+  }
+}
+
+/** Comprueba la llave y, si cuadra, escribe las horas. {ok, mensaje}. */
+function lbAplicarCorreccion_(nombre, llave, horasTexto, comentario) {
+  const cerrojo = LockService.getScriptLock();
+  if (!cerrojo.tryLock(60000)) return { ok: false, mensaje: 'Ocupado: inténtalo de nuevo' };
+  try {
+    const ss = SpreadsheetApp.openById(LB.SHEET_ID);
+    const props = PropertiesService.getScriptProperties();
+    const registrar = function (piloto, antes, despues, resultado) {
+      let h = ss.getSheetByName(LB.PESTANA_CORRECCIONES);
+      if (!h) {
+        h = ss.insertSheet(LB.PESTANA_CORRECCIONES);
+        h.getRange(1, 1, 1, 7).setValues([['Fecha', 'Piloto', 'Misión', 'Horas antes', 'Horas nuevas', 'Comentario', 'Resultado']]).setFontWeight('bold');
+        h.setFrozenRows(1);
+      }
+      h.appendRow([Utilities.formatDate(new Date(), LB.ZONA, 'dd/MM/yyyy HH:mm'), piloto, nombre, antes, despues, comentario, resultado]);
+    };
+    const datosLlave = props.getProperty('LLAVE_' + lbHash_(llave));
+    if (!llave || !datosLlave) { registrar('', '', horasTexto, 'Rechazada: llave no válida o ya usada'); return { ok: false, mensaje: 'Llave no válida' }; }
+    const info = JSON.parse(datosLlave);
+    if (lbNormal_(info.nombre) !== lbNormal_(nombre)) {
+      registrar(info.piloto, '', horasTexto, 'Rechazada: la misión no corresponde a la llave');
+      return { ok: false, mensaje: 'La misión no corresponde a la llave' };
+    }
+    const horas = lbHoras_(horasTexto);
+    if (horas === null) { registrar(info.piloto, '', horasTexto, 'Rechazada: horas no válidas (la llave sigue valiendo)'); return { ok: false, mensaje: 'Horas no válidas' }; }
+    const hoja = ss.getSheetByName(LB.PESTANA);
+    const nc = hoja.getLastColumn(), nf = hoja.getLastRow() - 1;
+    const ix = lbIndices_(hoja.getRange(1, 1, 1, nc).getValues()[0]);
+    const datos = hoja.getRange(2, 1, nf, nc).getValues();
+    const filas = [];
+    datos.forEach(function (f, i) {
+      if (lbClaveMision_(ix.marca === undefined ? '' : f[ix.marca], f[ix.nombre]) === info.clave) filas.push(i + 2);
+    });
+    if (filas.length !== 1) {
+      registrar(info.piloto, '', horasTexto, 'Rechazada: la misión no se encuentra en la tabla (' + filas.length + ' coincidencias)');
+      return { ok: false, mensaje: 'Misión no encontrada' };
+    }
+    const celda = hoja.getRange(filas[0], ix.horas + 1);
+    const antes = celda.getValue();
+    celda.setValue(horas)
+      .setNote('Corregido por ' + info.piloto + ' con su enlace el ' + Utilities.formatDate(new Date(), LB.ZONA, 'dd/MM/yyyy HH:mm') + '.')
+      .setFontStyle('normal').setFontColor('#000000').setBackground(null);
+    props.deleteProperty('LLAVE_' + lbHash_(llave));
+    props.deleteProperty('MISION_' + lbHash_(info.clave).slice(0, 40));
+    registrar(info.piloto, antes, horas, 'Aplicada');
+    const correo = lbCorreosPilotos_(ss).validos[lbNormal_(info.piloto)];
+    if (correo && LB.CORREOS) {
+      MailApp.sendEmail({ to: correo, subject: 'Libro de vuelo: horas corregidas · ' + nombre, name: 'Geoportal RPAS AMAYA',
+        body: 'Hola, ' + info.piloto + ':\n\nHemos cambiado las horas de vuelo de «' + nombre + '» a ' + lbNumeroTexto_(horas) +
+          ' h. Tu libro se actualiza en unos minutos.\n\nGeoportal RPAS AMAYA' });
+    }
+    return { ok: true, mensaje: 'Aplicada: ' + nombre + ' → ' + horas + ' h' };
+  } finally {
+    cerrojo.releaseLock();
   }
 }
 

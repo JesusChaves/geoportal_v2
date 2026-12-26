@@ -39,6 +39,7 @@ function crearEntorno() {
   Hoja.prototype.deleteColumns = function (_, n) { this.maxCols -= n; return this; };
   Hoja.prototype.clear = function () { this.celdas = {}; return this; };
   Hoja.prototype.getRange = function (f, c, nf, nc) { return new Rango(this, f, c, nf || 1, nc || 1); };
+  Hoja.prototype.appendRow = function (fila) { const r = this.getLastRow() + 1; fila.forEach((v, j) => { this.celda(r, j + 1).v = v; }); return this; };
   ['setFrozenRows', 'setColumnWidth', 'setRowHeight', 'setRowHeights'].forEach(m => { Hoja.prototype[m] = function () { return this; }; });
 
   function Rango(h, f, c, nf, nc) {
@@ -67,6 +68,9 @@ function crearEntorno() {
   Rango.prototype.setFontStyles = escribir('estilo');
   Rango.prototype.setFontColors = escribir('color');
   Rango.prototype.setValue = function (v) { this.h.celda(this.f, this.c).v = v; return this; };
+  Rango.prototype.getValue = function () { return this.h.celda(this.f, this.c).v; };
+  Rango.prototype.setNote = function (v) { this.h.celda(this.f, this.c).nota = v; return this; };
+  Rango.prototype.setFontStyle = function (v) { this.h.celda(this.f, this.c).estilo = v; return this; };
   ['merge', 'breakApart', 'setFontWeight', 'setBackground', 'setFontSize', 'setFontFamily', 'setFontColor', 'setHorizontalAlignment',
     'setVerticalAlignment', 'setWrap', 'setNumberFormat', 'setBorder'].forEach(m => { Rango.prototype[m] = function () { return this; }; });
 
@@ -98,6 +102,25 @@ function crearEntorno() {
   const raiz = new Carpeta('Mi unidad', null);
 
   const props = {};
+  registro.correos = []; registro.props = props;
+  const formularios = {};
+  function Item(tipo) { this.tipo = tipo; this.titulo = ''; }
+  ['setHelpText', 'setRequired', 'setValidation'].forEach(m => { Item.prototype[m] = function () { return this; }; });
+  Item.prototype.setTitle = function (t) { this.titulo = t; return this; };
+  Item.prototype.getTitle = function () { return this.titulo; };
+  Item.prototype.asTextItem = function () { return this; };
+  Item.prototype.createResponse = function (v) { return { item: this, v }; };
+  function Form(t) { this.id = 'form' + (siguienteId++); this.titulo = t; this.items = []; }
+  ['setDescription', 'setCollectEmail', 'setAllowResponseEdits', 'setShowLinkToRespondAgain', 'setConfirmationMessage'].forEach(m => { Form.prototype[m] = function () { return this; }; });
+  Form.prototype.getId = function () { return this.id; };
+  Form.prototype.getItems = function () { return this.items.slice(); };
+  Form.prototype.getPublishedUrl = function () { return 'https://docs.google.com/forms/d/' + this.id + '/viewform'; };
+  Form.prototype.addTextItem = function () { const i = new Item('texto'); this.items.push(i); return i; };
+  Form.prototype.addParagraphTextItem = function () { const i = new Item('parrafo'); this.items.push(i); return i; };
+  Form.prototype.createResponse = function () {
+    const rs = [], self = this;
+    return { withItemResponse(r) { rs.push(r); return this; }, toPrefilledUrl() { return self.getPublishedUrl() + '?' + rs.map(r => encodeURIComponent(r.item.titulo) + '=' + encodeURIComponent(r.v)).join('&'); } };
+  };
   const contexto = {
     console: { log: () => {} },
     Utilities: {
@@ -106,8 +129,9 @@ function crearEntorno() {
           .formatToParts(d).map(x => [x.type, x.value]));
         return fmt.replace('yyyy', p.year).replace('MM', p.month).replace('dd', p.day).replace('HH', p.hour).replace('mm', p.minute);
       },
-      DigestAlgorithm: { MD5: 'md5' },
-      computeDigest: (_, t) => Array.from(require('crypto').createHash('md5').update(t).digest()),
+      DigestAlgorithm: { MD5: 'md5', SHA_256: 'sha256' },
+      computeDigest: (alg, t) => Array.from(require('crypto').createHash(alg).update(t).digest()).map(b => (b > 127 ? b - 256 : b)),
+      getUuid: () => require('crypto').randomUUID(),
       base64Encode: b => Buffer.from(b.map(x => (x + 256) % 256)).toString('base64'),
     },
     SpreadsheetApp: {
@@ -123,10 +147,16 @@ function crearEntorno() {
     ScriptApp: {
       getOAuthToken: () => 'token-de-prueba',
       getProjectTriggers: () => registro.disparadores.map(h => ({ getHandlerFunction: () => h })),
-      newTrigger: h => { const b = { timeBased: () => b, everyDays: () => b, atHour: () => b, inTimezone: () => b, create: () => registro.disparadores.push(h) }; return b; },
+      newTrigger: h => { const b = { timeBased: () => b, everyDays: () => b, atHour: () => b, inTimezone: () => b, forForm: () => b, onFormSubmit: () => b, create: () => registro.disparadores.push(h) }; return b; },
     },
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock: () => {} }) },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; } }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; }, deleteProperty: k => { delete props[k]; } }) },
+    FormApp: {
+      create: t => { const f = new Form(t); formularios[f.id] = f; registro.formularios = (registro.formularios || 0) + 1; return f; },
+      openById: id => { if (!formularios[id]) throw new Error('No existe'); return formularios[id]; },
+      createTextValidation: () => { const v = { requireNumberBetween: () => v, setHelpText: () => v, build: () => ({}) }; return v; },
+    },
+    MailApp: { sendEmail: o => { registro.correos.push(o); } },
     UrlFetchApp: {
       fetch: (url, opc) => {
         registro.pdf++;
@@ -283,6 +313,40 @@ if (!archivo) {
   ok(E.registro.pdf === pdfAntes + 1, 'solo se rehace el PDF del libro que cambia');
   G.generarLibros();
   ok(E.registro.pdf === pdfAntes + 1, 'sin cambios: no se rehace ningún PDF');
+}
+if (!archivo) {
+  ok(tabla.getSheetByName('PILOTOS') && E.registro.formularios === 1 && E.registro.disparadores.includes('lbAlCorregir'), 'crea PILOTOS, el Form de corrección y su activador');
+  ok(E.registro.correos.length === 0, 'sin correos en PILOTOS: no se envía nada');
+  const hp = tabla.getSheetByName('PILOTOS');
+  [['Piloto Uno', 'uno.piloto@juntadeandalucia.es', 'Sí'], ['Piloto Dos', 'dos@gmail.com', '']].forEach((r, i) => r.forEach((v, j) => { hp.celda(2 + i, j + 1).v = v; }));
+  G.generarLibros();
+  const c1 = E.registro.correos;
+  ok(c1.length === 1 && c1[0].to === 'uno.piloto@juntadeandalucia.es', 'un correo, solo a la cuenta oficial (la @gmail.com se descarta)');
+  const enlaces = [...c1[0].htmlBody.matchAll(/href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
+  ok(enlaces.length === 1 && /20250505_B/.test(c1[0].htmlBody) && !/20250505_A/.test(c1[0].htmlBody), 'solo la misión que sigue automática lleva enlace (la corregida a mano no)');
+  const q = new URL(enlaces[0]).searchParams;
+  const llave = q.get('LLAVE');
+  ok(/^[0-9a-f]{64}$/.test(llave) && q.get('MISIÓN') === '20250505_B', 'enlace relleno con misión y llave de 64 caracteres');
+  ok(!JSON.stringify(E.registro.props).includes(llave), 'la llave no se guarda en claro');
+  G.generarLibros();
+  ok(E.registro.correos.length === 1, 'segunda ejecución: no repite el correo');
+  const enviar = (mision, ll, horas) => G.lbAlCorregir({ response: { getItemResponses: () => [['MISIÓN', mision], ['LLAVE', ll], ['HORAS DE VUELO', horas], ['COMENTARIO', '']]
+    .map(([t, v]) => ({ getItem: () => ({ getTitle: () => t }), getResponse: () => v })) } });
+  const log = () => { const h = tabla.getSheetByName('Correcciones libro'); return h ? h.getRange(2, 7, h.getLastRow() - 1, 1).getValues().map(r => r[0]) : []; };
+  enviar('20250505_B', 'f'.repeat(64), '2');
+  ok(/llave no válida/.test(log().pop()) && hojaDatos.celda(3, ixHoras).v === 1, 'llave inventada: rechazada, no cambia nada');
+  enviar('20250506_C', llave, '2');
+  ok(/no corresponde/.test(log().pop()) && hojaDatos.celda(4, ixHoras).v === 2.5, 'misión cambiada en el enlace: rechazada');
+  enviar('20250505_B', llave, 'mucho');
+  ok(/horas no válidas/.test(log().pop()), 'horas no válidas: rechazada');
+  enviar('20250505_B', llave, '0,75');
+  ok(log().pop() === 'Aplicada' && hojaDatos.celda(3, ixHoras).v === 0.75 && /^Corregido por Piloto Uno/.test(hojaDatos.celda(3, ixHoras).nota), 'llave buena: aplica 0,75 h y anota quién corrigió');
+  ok(E.registro.correos.some(c => /horas corregidas/.test(c.subject) && c.to === 'uno.piloto@juntadeandalucia.es'), 'correo de confirmación al piloto');
+  enviar('20250505_B', llave, '3');
+  ok(/llave no válida o ya usada/.test(log().pop()) && hojaDatos.celda(3, ixHoras).v === 0.75, 'la misma llave otra vez: rechazada (un solo uso)');
+  const libroUno2 = Object.values(E.libros).find(l => l.nombre === 'Libro de vuelo · Piloto Uno');
+  ok(libroUno2.getSheetByName('Registro').celda(3, 7).v === '0:45', 'el libro se rehace con la corrección (0:45)');
+  ok(!hojaDatos.getRange(2, ixHoras, 2, 1).getNotes().some(r => /mismo día/.test(r[0])), 'con las dos horas puestas a mano, desaparece el aviso de varios vuelos');
 }
 const pdfs = E.registro.archivos.filter(a => a.tipo === 'pdf' && !a.borrado);
 const pilotos = new Set(valores.slice(1).map(r => String(r[valores[0].indexOf('PILOTO')] || '').trim()).filter(Boolean));
