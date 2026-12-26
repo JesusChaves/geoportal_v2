@@ -1,0 +1,719 @@
+/**
+ * Geoportal RPAS AMAYA · Libro de vuelo de cada piloto (formato Apéndice M rev. 2 de AESA).
+ *
+ * Lee la tabla DATOS (las respuestas del Form) y, para cada piloto:
+ *   - crea o actualiza su libro (una Google Sheet) en «Libros de piloto/<Piloto>» de tu Drive;
+ *   - genera el PDF listo para imprimir (A4 apaisado, 14 operaciones por página, totales y firma).
+ * Nada se comparte: compartes tú la carpeta de cada piloto (una vez; el PDF nuevo hereda el permiso).
+ *
+ * Reglas (acordadas el 25 y 26-dic-2026):
+ *   - El piloto del Form es el piloto al mando (PIC). Siempre VLOS y de día.
+ *   - Horas: las que indica el piloto en HORAS DE VUELO. Si la celda está vacía, el script pone
+ *     3 h (un vuelo ese día) o 2 h la primera y 1 h cada una de las siguientes (varios vuelos ese
+ *     día). Esas celdas quedan en cursiva gris con la nota «Automático». Si las cambias a mano,
+ *     el script respeta tu valor.
+ *   - Salida a las 09:00 hora local (08:00 si el día suma más de 6 h). Las misiones del mismo día
+ *     van seguidas. Nunca antes del orto ni después del ocaso: si no cabe, la salida se adelanta
+ *     hasta el orto. Horas en UTC (hh:mm).
+ *   - Aterrizajes: 2 por hora de vuelo, de día.
+ *   - Aeronave → registro según la pestaña FLOTA. «DJI Mavic 3 Enterprise» es el UAS 09 si el
+ *     departamento es de Cauces; si no, el UAS 07.
+ *   - Avisos (celda de horas en rojo con nota + pestaña «Avisos libro»): no cabe entre orto y
+ *     ocaso · varios vuelos el mismo día con horas automáticas · las fotos piden más tiempo
+ *     (NUMERO DE IMAGENES × 2 s) · aeronave fuera de la flota · fila sin fecha, piloto o punto.
+ *
+ * Qué escribe en la tabla DATOS: solo la columna HORAS DE VUELO (celdas vacías o automáticas,
+ * su nota y su color), la pestaña «Avisos libro» y la pestaña «FLOTA» (si no existe). Nada más.
+ * Las notas de esa columna son del script: una nota escrita a mano en ella se sustituye.
+ * Las pestañas nuevas van al final: el geoportal lee la primera y no publica nada de esto.
+ *
+ * Instalación (una vez):
+ *   1. Añade al Form la pregunta HORAS DE VUELO (respuesta corta, número, no obligatoria).
+ *   2. En el Editor de secuencias de comandos del Form: + → Secuencia de comandos → nombre
+ *      «libro_piloto» → pega este archivo → guarda. No toques Código.gs.
+ *   3. Comprueba LB.SHEET_ID (abajo): primero la copia de prueba; después, la tabla DATOS real.
+ *   4. Ejecuta «instalarLibros» y acepta los permisos (Sheets, Drive y conexión externa para el PDF).
+ *      Crea la pestaña FLOTA, el activador diario (03:00) y genera los libros.
+ * Uso: «generarLibros» cuando quieras (también tras corregir horas). «revisarLibros» comprueba
+ * la instalación y escribe el diagnóstico en el Registro de ejecución.
+ */
+
+const LB = {
+  // Copia de prueba. Cuando la prueba sea correcta, pon el id de la tabla DATOS real:
+  // 1Vy5PuzBZwBlg4r4mIK98eX0_NfDpTTRVkxvXL_tVGuw
+  SHEET_ID: '1qvY5JjvfrIzkXTO94HRPznlQw78gbPIJeF0SMSU_5pI',
+  PESTANA: 'Respuestas de formulario 1',
+  PESTANA_FLOTA: 'FLOTA',
+  PESTANA_AVISOS: 'Avisos libro',
+  CARPETA: 'Libros de piloto',
+  OPERADOR: 'Operador UAS AMAYA',
+  ZONA: 'Europe/Madrid',
+  HORAS_UN_VUELO: 3,
+  HORAS_PRIMERO: 2,
+  HORAS_SIGUIENTES: 1,
+  ATERRIZAJES_POR_HORA: 2,
+  SEGUNDOS_POR_FOTO: 2,
+  FILAS_POR_PAGINA: 14,
+  LAT_DEFECTO: 37.39,   // Sevilla, solo si una fila no tiene punto (sale aviso)
+  LON_DEFECTO: -5.99,
+  ROJO: '#f4c7c3',
+  GRIS: '#6b7280',
+  NOTA_AUTO: 'Automático',
+};
+
+/** Flota del Operador UAS AMAYA (Ed. 00). Se copia a la pestaña FLOTA la primera vez. */
+const LB_FLOTA_INICIAL = [
+  ['UAS 01', 'Dronetools DRONEQUAD', 'QUA', 'DTQ160529', 'Multirrotor', 'Dronetool Quad'],
+  ['UAS 02', 'Dronetools PASSER', 'PAS', '16088DTFWX001', 'Ala volante', 'Dronetools Passer'],
+  ['UAS 03', 'DJI Mavic 2 Enterprise Dual', 'M2E', '298DG2N001BPR1', 'Multirrotor', 'DJI Mavic 2 Enterprise dual'],
+  ['UAS 04', 'Dronetools CONDOR', 'CON1', '16089DTCO17023', 'Multirrotor', 'Dronetools Condor IDi'],
+  ['UAS 05', 'DJI Phantom 4 RTK', 'PH4', '0V2DJ8MRA40380', 'Multirrotor', 'DJI Phantom 4 RTK'],
+  ['UAS 06', 'Dronetools CONDOR', 'CON2', '16089DTCO17029', 'Multirrotor', 'Dronetools Condor UGC'],
+  ['UAS 07', 'DJI Mavic 3 Enterprise', 'M3E', '1581F5FHB22A70020B7N', 'Multirrotor', 'DJI Mavic 3 Enterprise'],
+  ['UAS 08', 'DJI Mavic 3 Thermal', 'M3T', '1581F5FJD22B80BUY22', 'Multirrotor', 'DJI Mavic 3 Thermal'],
+  ['UAS 09', 'DJI Mavic 3 Enterprise', 'M3E', '1581F5FHD23AS00DV94F', 'Multirrotor', 'DJI Mavic 3 Enterprise · Cauces'],
+  ['UAS 10', 'DJI Mavic 3 Multiespectral', 'M3M', '1581F5FKC253S00DVCDW', 'Multirrotor', 'DJI Mavic 3 Multiespectral'],
+  ['UAS 11', 'DJI Matrice 4 Enterprise', 'M4E', '1581F7FVC251700C3V46', 'Multirrotor', 'DJI Matrice 4 Enterprise'],
+  ['UAS 12', 'DJI Matrice 4 Thermal', 'M4T1', '1581F7K3C263X00DCHSU', 'Multirrotor', 'DJI Matrice 4 Thermal 01 | DJI Matrice 4 Thermal'],
+  ['UAS 13', 'DJI Matrice 4 Thermal', 'M4T2', '1581F7K3C263X00DT3NS', 'Multirrotor', 'DJI Matrice 4 Thermal 02'],
+];
+const LB_CABECERA_FLOTA = ['ID', 'Fabricante y modelo', 'Acrónimo', 'S/N', 'Configuración', 'Nombre en el Form'];
+
+const LB_COLUMNAS = {
+  nombre: ['NOMBRE DE LA MISION'],
+  fecha: ['FECHA'],
+  localidad: ['LOCALIDAD'],
+  departamento: ['DEPARTAMENTO'],
+  piloto: ['PILOTO'],
+  aeronave: ['AERONAVE', 'DRONE', 'DRON'],
+  fotos: ['NUMERO DE IMAGENES'],
+  lat: ['LATITUD'],
+  lon: ['LONGITUD'],
+  horas: ['HORAS DE VUELO'],
+};
+
+// ===================================================================== entrada pública
+
+/** Crea FLOTA y el activador diario, comprueba la instalación y genera los libros. */
+function instalarLibros() {
+  const ss = SpreadsheetApp.openById(LB.SHEET_ID);
+  lbFlotaHoja_(ss);
+  const ya = ScriptApp.getProjectTriggers().some(function (t) {
+    return t.getHandlerFunction() === 'generarLibros';
+  });
+  if (!ya) ScriptApp.newTrigger('generarLibros').timeBased().everyDays(1).atHour(3).inTimezone(LB.ZONA).create();
+  revisarLibros();
+  generarLibros();
+}
+
+/** Diagnóstico de la instalación (Registro de ejecución). */
+function revisarLibros() {
+  const ss = SpreadsheetApp.openById(LB.SHEET_ID);
+  const hoja = ss.getSheetByName(LB.PESTANA);
+  if (!hoja) throw new Error('No encuentro la pestaña «' + LB.PESTANA + '» en ' + ss.getName());
+  const cab = hoja.getRange(1, 1, 1, hoja.getLastColumn()).getValues()[0];
+  const ix = lbIndices_(cab);
+  Object.keys(LB_COLUMNAS).forEach(function (k) {
+    console.log((ix[k] === undefined ? '✗ falta ' : '✓ ') + LB_COLUMNAS[k][0]);
+  });
+  console.log('Tabla: ' + ss.getName() + (LB.SHEET_ID === '1Vy5PuzBZwBlg4r4mIK98eX0_NfDpTTRVkxvXL_tVGuw' ? ' (REAL)' : ' (prueba)'));
+  console.log('Flota: ' + lbFlota_(ss).filas.length + ' aeronaves');
+  const disparadores = ScriptApp.getProjectTriggers().filter(function (t) {
+    return t.getHandlerFunction() === 'generarLibros';
+  }).length;
+  console.log((disparadores ? '✓ ' : '✗ ') + 'activador diario de generarLibros: ' + disparadores);
+}
+
+/** Rellena las horas automáticas, escribe los avisos y genera los libros y sus PDF. */
+function generarLibros() {
+  const cerrojo = LockService.getScriptLock();
+  if (!cerrojo.tryLock(30000)) throw new Error('Ya hay una generación de libros en marcha.');
+  try {
+    const ss = SpreadsheetApp.openById(LB.SHEET_ID);
+    const hoja = ss.getSheetByName(LB.PESTANA);
+    if (!hoja) throw new Error('No encuentro la pestaña «' + LB.PESTANA + '».');
+    const flota = lbFlota_(ss);
+    const nf = hoja.getLastRow() - 1;
+    const nc = hoja.getLastColumn();
+    const cab = hoja.getRange(1, 1, 1, nc).getValues()[0];
+    const ix = lbIndices_(cab);
+    if (ix.horas === undefined) {
+      throw new Error('Falta la columna HORAS DE VUELO. Añade al Form la pregunta HORAS DE VUELO (respuesta corta, número, no obligatoria).');
+    }
+    ['nombre', 'fecha', 'piloto', 'aeronave'].forEach(function (k) {
+      if (ix[k] === undefined) throw new Error('Falta la columna ' + LB_COLUMNAS[k][0]);
+    });
+    if (nf < 1) { lbEscribirAvisos_(ss, []); return; }
+    const datos = hoja.getRange(2, 1, nf, nc).getValues();
+    const celdas = hoja.getRange(2, ix.horas + 1, nf, 1);
+    const notas = celdas.getNotes();
+
+    const res = lbProcesar_(datos, notas, ix, flota);
+
+    celdas.setValues(res.columna.valores);
+    celdas.setNotes(res.columna.notas);
+    celdas.setBackgrounds(res.columna.fondos);
+    celdas.setFontStyles(res.columna.estilos);
+    celdas.setFontColors(res.columna.colores);
+    lbEscribirAvisos_(ss, res.avisos);
+    SpreadsheetApp.flush();
+
+    const raiz = lbCarpeta_(DriveApp.getRootFolder(), LB.CARPETA);
+    Object.keys(res.porPiloto).sort().forEach(function (piloto) {
+      lbLibroPiloto_(raiz, piloto, res.porPiloto[piloto]);
+    });
+    console.log('Libros: ' + Object.keys(res.porPiloto).length + ' · avisos: ' + res.avisos.length);
+  } finally {
+    cerrojo.releaseLock();
+  }
+}
+
+// ===================================================================== reglas (puras)
+
+/**
+ * Calcula horas, horarios y avisos de todas las filas.
+ * datos: filas sin cabecera; notas: notas de la columna HORAS DE VUELO ([[nota], …]).
+ */
+function lbProcesar_(datos, notas, ix, flota) {
+  const col = { valores: [], notas: [], fondos: [], estilos: [], colores: [] };
+  const avisos = [];
+  const misiones = [];
+  const grupos = {};
+
+  datos.forEach(function (fila, i) {
+    const valorHoras = fila[ix.horas];
+    const nota = String((notas[i] && notas[i][0]) || '');
+    const manual = lbEsManual_(valorHoras, nota);
+    const m = {
+      fila: i + 2,
+      nombre: lbTexto_(fila[ix.nombre]),
+      fecha: lbFecha_(fila[ix.fecha]),
+      lugar: ix.localidad === undefined ? '' : lbTexto_(fila[ix.localidad]),
+      departamento: ix.departamento === undefined ? '' : lbTexto_(fila[ix.departamento]),
+      piloto: lbTexto_(fila[ix.piloto]),
+      aeronave: lbTexto_(fila[ix.aeronave]),
+      fotos: ix.fotos === undefined ? null : lbNumero_(fila[ix.fotos]),
+      lat: ix.lat === undefined ? null : lbNumero_(fila[ix.lat]),
+      lon: ix.lon === undefined ? null : lbNumero_(fila[ix.lon]),
+      horas: manual ? lbHoras_(valorHoras) : null,
+      valorOriginal: valorHoras,
+      notaOriginal: nota,
+      manual: manual,
+      avisos: [],
+    };
+    misiones.push(m);
+    if (!m.nombre && !m.fecha && !m.piloto) return;  // fila vacía
+    if (manual && m.horas === null) m.avisos.push('No entiendo las horas «' + valorHoras + '». Escribe un número (p. ej. 2,5)');
+    if (!m.fecha) { m.avisos.push('Sin fecha válida: no entra en el libro'); return; }
+    if (!m.piloto) { m.avisos.push('Sin piloto: no entra en ningún libro'); return; }
+    if (!lbPuntoValido_(m.lat, m.lon)) {
+      m.avisos.push('Sin LATITUD/LONGITUD válidas: orto y ocaso calculados para Sevilla');
+      m.lat = LB.LAT_DEFECTO; m.lon = LB.LON_DEFECTO;
+    }
+    m.uas = lbUas_(m.aeronave, m.departamento, flota);
+    if (!m.uas) m.avisos.push('Aeronave «' + m.aeronave + '» fuera de la pestaña FLOTA: el libro la deja sin registro');
+    const clave = m.piloto + '|' + m.fecha.y + '-' + m.fecha.m + '-' + m.fecha.d;
+    (grupos[clave] = grupos[clave] || []).push(m);
+  });
+
+  Object.keys(grupos).forEach(function (k) { lbPlanificarDia_(grupos[k]); });
+
+  const porPiloto = {};
+  misiones.forEach(function (m) {
+    // Columna HORAS DE VUELO: valor, nota, color.
+    let valor = m.valorOriginal, nota = '', estilo = 'normal', color = '#000000';
+    if (m.planificada && !m.manual) {
+      valor = m.horas;
+      nota = LB.NOTA_AUTO + ': ' + lbNumeroTexto_(m.horas) + ' h (regla por defecto). Cámbialo si conoces las horas reales.';
+      estilo = 'italic'; color = LB.GRIS;
+    } else if (!m.manual && !m.planificada) {
+      valor = m.valorOriginal === undefined ? '' : m.valorOriginal;  // fila no válida: no se rellena
+    }
+    if (m.avisos.length) {
+      nota = (nota ? nota + '\n' : '') + m.avisos.map(function (a) { return '⚠ ' + a; }).join('\n');
+      m.avisos.forEach(function (a) {
+        avisos.push([m.fecha ? lbFechaTexto_(m.fecha) : '', m.piloto, m.fila, m.nombre, m.horas === null ? '' : m.horas, a]);
+      });
+    }
+    col.valores.push([valor]);
+    col.notas.push([nota]);
+    col.fondos.push([m.avisos.length ? LB.ROJO : null]);
+    col.estilos.push([estilo]);
+    col.colores.push([color]);
+    if (m.planificada) (porPiloto[m.piloto] = porPiloto[m.piloto] || []).push(lbOperacion_(m, flota));
+  });
+  Object.keys(porPiloto).forEach(function (p) { porPiloto[p].sort(lbOrdenOperaciones_); });
+  return { columna: col, avisos: avisos, porPiloto: porPiloto, misiones: misiones };
+}
+
+/** Manual si la celda tiene dato y no es un valor automático intacto. */
+function lbEsManual_(valor, nota) {
+  if (valor === '' || valor === null || valor === undefined) return false;
+  const auto = nota.match(new RegExp('^' + LB.NOTA_AUTO + ': ([0-9]+(?:[.,][0-9]+)?) h'));
+  if (!auto) return true;
+  const h = lbHoras_(valor);
+  return h === null || Math.abs(h - Number(auto[1].replace(',', '.'))) > 1e-9;
+}
+
+/** Horas, salida y llegada de los vuelos de un piloto en un día (en el orden de la tabla). */
+function lbPlanificarDia_(grupo) {
+  const n = grupo.length;
+  const hayAuto = grupo.some(function (m) { return m.horas === null; });
+  grupo.forEach(function (m, i) {
+    if (m.horas === null) m.horas = n === 1 ? LB.HORAS_UN_VUELO : (i === 0 ? LB.HORAS_PRIMERO : LB.HORAS_SIGUIENTES);
+  });
+  const total = grupo.reduce(function (s, m) { return s + m.horas; }, 0);
+  const f = grupo[0].fecha, p = grupo[0];
+  const orto = lbRedondearMinuto_(lbSol_(f, p.lat, p.lon, true), 1);
+  const ocaso = lbRedondearMinuto_(lbSol_(f, p.lat, p.lon, false), -1);
+  const base = Date.UTC(f.y, f.m - 1, f.d, total > 6 ? 8 : 9) - lbDesfase_(f) * 3600000;
+  const totalMs = Math.round(total * 3600000);
+  let ini = Math.max(base, orto);
+  if (ini + totalMs > ocaso) ini = Math.max(orto, ocaso - totalMs);
+  if (totalMs > ocaso - orto) {
+    grupo.forEach(function (m) {
+      m.avisos.push('Las horas del día (' + lbNumeroTexto_(total) + ' h) no caben entre el orto (' + lbHoraLocal_(orto, f) +
+        ') y el ocaso (' + lbHoraLocal_(ocaso, f) + '): corrige las horas');
+    });
+  }
+  if (n > 1 && hayAuto) {
+    grupo.forEach(function (m) {
+      m.avisos.push(n + ' vuelos el mismo día con horas por defecto: revisa las horas');
+    });
+  }
+  let t = ini;
+  grupo.forEach(function (m) {
+    const fin = Math.min(t + Math.round(m.horas * 3600000), ocaso);
+    m.salida = t; m.llegada = Math.max(fin, t); m.minutos = Math.round((m.llegada - t) / 60000);
+    m.aterrizajes = Math.round(LB.ATERRIZAJES_POR_HORA * m.minutos / 60);
+    m.recortada = m.minutos < Math.round(m.horas * 60);
+    if (m.fotos && m.fotos > 0) {
+      const minimo = Math.ceil(m.fotos * LB.SEGUNDOS_POR_FOTO / 60);
+      if (minimo > m.horas * 60) {
+        m.avisos.push(m.fotos + ' fotos piden al menos ' + lbDuracion_(minimo) + ' en el aire y hay ' +
+          lbDuracion_(Math.round(m.horas * 60)) + ': corrige las horas');
+      }
+    }
+    m.planificada = true;
+    t = m.llegada;
+  });
+}
+
+/** Fila del libro (columnas del Apéndice M) a partir de una misión planificada. */
+function lbOperacion_(m, flota) {
+  const a = m.uas ? flota.porId[m.uas] : null;
+  const obs = [m.nombre];
+  if (!a) obs.push('Registro pendiente (' + m.aeronave + ')');
+  if (m.recortada) obs.push('Tiempo recortado al ocaso');
+  return {
+    orden: m.salida,
+    fecha: lbFechaTexto_(m.fecha),
+    lugar: m.lugar || m.nombre,
+    salida: lbHoraUTC_(m.salida),
+    llegada: lbHoraUTC_(m.llegada),
+    rpas: a ? a.configuracion + ' · ' + a.modelo : m.aeronave,
+    registro: a ? a.id + ' · ' + a.sn : '',
+    minutos: m.minutos,
+    diurnos: m.aterrizajes,
+    nocturnos: 0,
+    actividad: 'VLOS',
+    funcion: 'PIC',
+    observaciones: obs.join(' · '),
+    origen: m.manual ? 'Piloto' : 'Automático',
+  };
+}
+
+function lbOrdenOperaciones_(a, b) { return a.orden - b.orden; }
+
+/** Páginas de FILAS_POR_PAGINA con totales de página, anteriores y acumulado. */
+function lbPaginas_(ops) {
+  const FUNCIONES = ['PIC', 'COPILOTO', 'SPIC', 'SP', 'INSTRUCTOR'];
+  const cero = function () { return { minutos: 0, diurnos: 0, nocturnos: 0, funcion: [0, 0, 0, 0, 0] }; };
+  const paginas = [];
+  let antes = cero();
+  for (let i = 0; i < Math.max(ops.length, 1); i += LB.FILAS_POR_PAGINA) {
+    const filas = ops.slice(i, i + LB.FILAS_POR_PAGINA);
+    const pag = cero();
+    filas.forEach(function (o) {
+      pag.minutos += o.minutos; pag.diurnos += o.diurnos; pag.nocturnos += o.nocturnos;
+      const k = FUNCIONES.indexOf(o.funcion);
+      pag.funcion[k < 0 ? 0 : k] += o.minutos;
+    });
+    const acum = {
+      minutos: antes.minutos + pag.minutos, diurnos: antes.diurnos + pag.diurnos, nocturnos: antes.nocturnos + pag.nocturnos,
+      funcion: antes.funcion.map(function (v, k) { return v + pag.funcion[k]; }),
+    };
+    paginas.push({ filas: filas, pagina: pag, anteriores: antes, acumulado: acum });
+    antes = acum;
+  }
+  return paginas;
+}
+
+// ===================================================================== sol y horas
+
+/** Orto (salida=true) u ocaso del día f en (lat, lon), en ms UTC. Algoritmo NOAA, cenit 90,833º. */
+function lbSol_(f, lat, lon, salida) {
+  const rad = Math.PI / 180;
+  const n = Math.round((Date.UTC(f.y, f.m - 1, f.d) - Date.UTC(f.y, 0, 0)) / 86400000);
+  const lng = lon / 15;
+  const t = n + ((salida ? 6 : 18) - lng) / 24;
+  const M = 0.9856 * t - 3.289;
+  const L = lbMod_(M + 1.916 * Math.sin(M * rad) + 0.020 * Math.sin(2 * M * rad) + 282.634, 360);
+  let RA = lbMod_(Math.atan(0.91764 * Math.tan(L * rad)) / rad, 360);
+  RA = (RA + Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90) / 15;
+  const sd = 0.39782 * Math.sin(L * rad), cd = Math.cos(Math.asin(sd));
+  const ch = (Math.cos(90.833 * rad) - sd * Math.sin(lat * rad)) / (cd * Math.cos(lat * rad));
+  const H = (salida ? 360 - Math.acos(ch) / rad : Math.acos(ch) / rad) / 15;
+  const ut = lbMod_(H + RA - 0.06571 * t - 6.622 - lng, 24);
+  return Date.UTC(f.y, f.m - 1, f.d) + ut * 3600000;
+}
+
+/** Horas de diferencia de la hora oficial peninsular con UTC (+1 invierno, +2 verano, normas UE). */
+function lbDesfase_(f) {
+  const ultimoDomingo = function (mes) {  // mes 1-12
+    const d = new Date(Date.UTC(f.y, mes, 0));
+    return d.getUTCDate() - d.getUTCDay();
+  };
+  const t = Date.UTC(f.y, f.m - 1, f.d, 12);
+  const inicio = Date.UTC(f.y, 2, ultimoDomingo(3), 1);
+  const fin = Date.UTC(f.y, 9, ultimoDomingo(10), 1);
+  return t >= inicio && t < fin ? 2 : 1;
+}
+
+function lbRedondearMinuto_(ms, sentido) {
+  const m = ms / 60000;
+  return (sentido > 0 ? Math.ceil(m - 1e-9) : Math.floor(m + 1e-9)) * 60000;
+}
+
+function lbMod_(a, b) { return ((a % b) + b) % b; }
+
+// ===================================================================== lectura de valores
+
+function lbIndices_(cabecera) {
+  const ix = {};
+  const norm = cabecera.map(lbNormal_);
+  Object.keys(LB_COLUMNAS).forEach(function (k) {
+    for (let j = 0; j < LB_COLUMNAS[k].length; j++) {
+      const p = norm.indexOf(LB_COLUMNAS[k][j]);
+      if (p >= 0) { ix[k] = p; break; }
+    }
+  });
+  return ix;
+}
+
+function lbNormal_(t) {
+  return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
+}
+
+function lbTexto_(v) { return String(v === null || v === undefined ? '' : v).replace(/\s+/g, ' ').trim(); }
+
+function lbNumero_(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  const t = lbTexto_(v).replace(',', '.');
+  if (!/^-?\d+(\.\d+)?$/.test(t)) return null;
+  return Number(t);
+}
+
+/** Horas en decimal: 2 · 2,5 · 2.5 · 2:30 · 2 h · 2h30. null si no se entiende o no es positivo. */
+function lbHoras_(v) {
+  if (lbEsFecha_(v)) return null;
+  if (typeof v === 'number') return v > 0 && v <= 24 ? v : null;
+  const t = lbTexto_(v).toLowerCase().replace(/\s/g, '');
+  let m = t.match(/^(\d+)(?::|h)(\d{1,2})(?:min|m)?$/);
+  if (m && Number(m[2]) < 60) { const h = Number(m[1]) + Number(m[2]) / 60; return h > 0 && h <= 24 ? h : null; }
+  m = t.match(/^(\d+(?:[.,]\d+)?)(?:h|horas?)?$/);
+  if (m) { const h = Number(m[1].replace(',', '.')); return h > 0 && h <= 24 ? h : null; }
+  return null;
+}
+
+/** {y, m, d} desde una fecha de la Sheet (Date, «d/m/aaaa» o «aaaa-mm-dd»). */
+function lbFecha_(v) {
+  if (lbEsFecha_(v) && !isNaN(v.getTime())) {
+    const s = Utilities.formatDate(v, LB.ZONA, 'yyyy-MM-dd').split('-');
+    return { y: Number(s[0]), m: Number(s[1]), d: Number(s[2]) };
+  }
+  const t = lbTexto_(v);
+  let m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) return lbFechaValida_(Number(m[3]), Number(m[2]), Number(m[1]));
+  m = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return lbFechaValida_(Number(m[1]), Number(m[2]), Number(m[3]));
+  return null;
+}
+
+function lbEsFecha_(v) { return Object.prototype.toString.call(v) === '[object Date]'; }
+
+function lbFechaValida_(y, m, d) {
+  const x = new Date(Date.UTC(y, m - 1, d));
+  return x.getUTCFullYear() === y && x.getUTCMonth() === m - 1 && x.getUTCDate() === d ? { y: y, m: m, d: d } : null;
+}
+
+function lbPuntoValido_(lat, lon) {
+  return lat !== null && lon !== null && lat > 35 && lat < 39.5 && lon > -8 && lon < -1;
+}
+
+// ===================================================================== flota
+
+function lbFlotaHoja_(ss) {
+  let h = ss.getSheetByName(LB.PESTANA_FLOTA);
+  if (!h) {
+    h = ss.insertSheet(LB.PESTANA_FLOTA);
+    h.getRange(1, 1, 1, LB_CABECERA_FLOTA.length).setValues([LB_CABECERA_FLOTA]).setFontWeight('bold');
+    h.getRange(2, 1, LB_FLOTA_INICIAL.length, LB_CABECERA_FLOTA.length).setValues(LB_FLOTA_INICIAL);
+    h.setFrozenRows(1);
+    h.getRange(LB_FLOTA_INICIAL.length + 3, 1).setValue(
+      'Columna F: nombres del Form que corresponden a cada aeronave, separados por «|». El «DJI Mavic 3 Enterprise» va al UAS 09 si el departamento es de Cauces.');
+  }
+  return h;
+}
+
+/** Flota desde la pestaña FLOTA (o la inicial si aún no existe). */
+function lbFlota_(ss) {
+  const h = ss ? ss.getSheetByName(LB.PESTANA_FLOTA) : null;
+  const filas = h && h.getLastRow() > 1 ?
+    h.getRange(2, 1, h.getLastRow() - 1, 6).getValues().filter(function (f) { return /^UAS \d+/.test(lbTexto_(f[0])); }) :
+    LB_FLOTA_INICIAL;
+  return lbIndiceFlota_(filas);
+}
+
+function lbIndiceFlota_(filas) {
+  const porId = {}, porNombre = {};
+  filas.forEach(function (f) {
+    const a = { id: lbTexto_(f[0]), modelo: lbTexto_(f[1]), sn: lbTexto_(f[3]), configuracion: lbTexto_(f[4]) || 'Multirrotor' };
+    porId[a.id] = a;
+    lbTexto_(f[5]).split('|').forEach(function (nombre) {
+      const k = lbNormal_(nombre);
+      if (k && !porNombre[k]) porNombre[k] = a.id;
+    });
+  });
+  return { filas: filas, porId: porId, porNombre: porNombre };
+}
+
+function lbUas_(aeronave, departamento, flota) {
+  const k = lbNormal_(aeronave);
+  if (!k) return null;
+  if (k === 'DJI MAVIC 3 ENTERPRISE' && /CAUCE/.test(lbNormal_(departamento))) {
+    return flota.porNombre['DJI MAVIC 3 ENTERPRISE · CAUCES'] || null;
+  }
+  return flota.porNombre[k] || null;
+}
+
+// ===================================================================== escritura
+
+function lbEscribirAvisos_(ss, avisos) {
+  let h = ss.getSheetByName(LB.PESTANA_AVISOS);
+  if (!h) h = ss.insertSheet(LB.PESTANA_AVISOS);
+  h.clear();
+  const ahora = Utilities.formatDate(new Date(), LB.ZONA, 'dd/MM/yyyy HH:mm');
+  h.getRange(1, 1).setValue('Avisos del libro de piloto · ' + ahora + ' · corrige las horas en «' + LB.PESTANA +
+    '» (columna HORAS DE VUELO) y ejecuta generarLibros').setFontWeight('bold');
+  const cab = ['Fecha', 'Piloto', 'Fila', 'Misión', 'Horas', 'Aviso'];
+  h.getRange(2, 1, 1, cab.length).setValues([cab]).setFontWeight('bold').setBackground('#ececec');
+  if (avisos.length) h.getRange(3, 1, avisos.length, cab.length).setValues(avisos);
+  else h.getRange(3, 1).setValue('Sin avisos');
+  h.setFrozenRows(2);
+}
+
+function lbCarpeta_(padre, nombre) {
+  const it = padre.getFoldersByName(nombre);
+  return it.hasNext() ? it.next() : padre.createFolder(nombre);
+}
+
+/** Libro (Sheet) y PDF de un piloto dentro de su carpeta. */
+function lbLibroPiloto_(raiz, piloto, opsAuto) {
+  const carpeta = lbCarpeta_(raiz, piloto);
+  const nombre = 'Libro de vuelo · ' + piloto;
+  const it = carpeta.getFilesByName(nombre);
+  let libro;
+  if (it.hasNext()) libro = SpreadsheetApp.openById(it.next().getId());
+  else {
+    libro = SpreadsheetApp.create(nombre);
+    DriveApp.getFileById(libro.getId()).moveTo(carpeta);
+  }
+  const ops = opsAuto.concat(lbOperacionesManuales_(libro)).sort(lbOrdenOperaciones_);
+  lbHojaRegistro_(libro, opsAuto);
+  const paginas = lbPaginas_(ops);
+  // Imprimir y el PDF solo se rehacen si cambia el contenido (más rápido y sin llenar la papelera).
+  const huella = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(paginas)));
+  const props = PropertiesService.getScriptProperties();
+  const claveHuella = 'PDF_' + lbNormal_(piloto).replace(/[^A-Z0-9]/g, '_');
+  if (props.getProperty(claveHuella) === huella && carpeta.getFilesByName(nombre + '.pdf').hasNext() &&
+      libro.getSheetByName('Imprimir')) return;
+  const hojaImprimir = lbHoja_(libro, 'Imprimir', 2);
+  hojaImprimir.clear();
+  hojaImprimir.getRange(1, 1, hojaImprimir.getMaxRows(), hojaImprimir.getMaxColumns()).breakApart();
+  const filasNecesarias = paginas.length * 23;
+  if (hojaImprimir.getMaxRows() < filasNecesarias) {
+    hojaImprimir.insertRowsAfter(hojaImprimir.getMaxRows(), filasNecesarias - hojaImprimir.getMaxRows());
+  }
+  paginas.forEach(function (p, k) { lbDibujarPagina_(hojaImprimir, 1 + k * 23, p, k + 1, paginas.length, piloto); });
+  const sobrante = libro.getSheetByName('Hoja 1') || libro.getSheetByName('Sheet1');
+  if (sobrante && libro.getSheets().length > 1) libro.deleteSheet(sobrante);
+  SpreadsheetApp.flush();
+  lbPdf_(carpeta, piloto, paginas, nombre);
+  props.setProperty(claveHuella, huella);
+}
+
+function lbHoja_(libro, nombre, posicion) {
+  return libro.getSheetByName(nombre) || libro.insertSheet(nombre, Math.min(posicion, libro.getSheets().length));
+}
+
+const LB_CAB_REGISTRO = ['Fecha', 'Lugar de operación', 'Salida (UTC)', 'Llegada (UTC)', 'RPAS', 'Registro', 'Tiempo de vuelo',
+  'Aterrizajes día', 'Aterrizajes noche', 'Actividad', 'Función', 'Observaciones', 'Horas indicadas por'];
+
+function lbHojaRegistro_(libro, ops) {
+  const h = lbHoja_(libro, 'Registro', 0);
+  h.clear();
+  h.getRange(1, 1, 1, LB_CAB_REGISTRO.length).setValues([LB_CAB_REGISTRO]).setFontWeight('bold').setBackground('#ececec');
+  h.setFrozenRows(1);
+  if (ops.length) {
+    h.getRange(2, 1, ops.length, LB_CAB_REGISTRO.length).setNumberFormat('@').setValues(ops.map(function (o) {
+      return [o.fecha, o.lugar, o.salida, o.llegada, o.rpas, o.registro, lbDuracion_(o.minutos), String(o.diurnos),
+        String(o.nocturnos), o.actividad, o.funcion, o.observaciones, o.origen];
+    }));
+  }
+  h.getRange(ops.length + 3, 1).setValue('Esta pestaña se rehace sola desde la tabla DATOS. Para operaciones que no estén en el geoportal usa «Añadidas a mano».');
+  const manual = libro.getSheetByName('Añadidas a mano') || libro.insertSheet('Añadidas a mano');
+  if (manual.getLastRow() === 0) {
+    manual.getRange(1, 1, 1, 12).setValues([['Fecha (dd/mm/aaaa)', 'Lugar de operación', 'Salida UTC (hh:mm)', 'Llegada UTC (hh:mm)',
+      'RPAS', 'Registro', 'Tiempo (h:mm)', 'Aterrizajes día', 'Aterrizajes noche', 'Actividad (VLOS…)',
+      'Función (PIC, COPILOTO, SPIC, SP, INSTRUCTOR)', 'Observaciones']]).setFontWeight('bold').setBackground('#ececec');
+    manual.setFrozenRows(1);
+    manual.getRange(2, 1, 999, 12).setNumberFormat('@');
+  }
+}
+
+/** Filas que el piloto escribe a mano en «Añadidas a mano». El script nunca las borra. */
+function lbOperacionesManuales_(libro) {
+  const h = libro.getSheetByName('Añadidas a mano');
+  if (!h || h.getLastRow() < 2) return [];
+  return h.getRange(2, 1, h.getLastRow() - 1, 12).getDisplayValues().map(function (f) {
+    const fecha = lbFecha_(f[0]);
+    if (!fecha) return null;
+    const min = lbMinutos_(f[6]);
+    const sal = /^\d{1,2}:\d{2}$/.test(f[2]) ? f[2].padStart(5, '0') : '';
+    return {
+      orden: Date.UTC(fecha.y, fecha.m - 1, fecha.d) + (sal ? lbMinutos_(sal) * 60000 : 0),
+      fecha: lbFechaTexto_(fecha), lugar: f[1], salida: sal, llegada: f[3], rpas: f[4], registro: f[5],
+      minutos: min, diurnos: Number(f[7]) || 0, nocturnos: Number(f[8]) || 0, actividad: f[9] || 'VLOS',
+      funcion: lbNormal_(f[10]) || 'PIC', observaciones: f[11], origen: 'A mano',
+    };
+  }).filter(function (o) { return o; });
+}
+
+function lbMinutos_(t) {
+  const m = String(t || '').trim().match(/^(\d+):(\d{2})$/);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : 0;
+}
+
+// ===================================================================== página AESA
+
+const LB_ANCHOS = [72, 200, 46, 50, 140, 128, 52, 40, 40, 84, 50, 50, 52, 50, 50, 120];
+
+/** Una página del libro (23 filas) a partir de la fila r0. */
+function lbDibujarPagina_(h, r0, p, num, total, piloto) {
+  LB_ANCHOS.forEach(function (w, i) { h.setColumnWidth(i + 1, w); });
+  const R = function (fila, col, nf, nc) { return h.getRange(r0 + fila - 1, col, nf || 1, nc || 1); };
+  const t = function (m) { return lbDuracion_(m); };
+  const fuente = R(1, 1, 23, 16).setFontFamily('Arial').setFontSize(7).setVerticalAlignment('middle').setWrap(true);
+  void fuente;
+  R(1, 1, 1, 10).merge().setValue('LIBRO DE VUELO DEL PILOTO REMOTO · RPAS').setFontSize(12).setFontWeight('bold');
+  R(1, 11, 1, 6).merge().setValue('Titular: ' + piloto + ' · Volumen 1').setHorizontalAlignment('right').setFontSize(9);
+  R(2, 1, 1, 10).merge().setValue('Formato del Apéndice M (rev. 2) de AESA · ' + LB.OPERADOR).setFontColor('#333333');
+  R(2, 11, 1, 6).merge().setValue('Página ' + num + ' de ' + total).setHorizontalAlignment('right').setFontSize(9);
+  const cab = R(3, 1, 2, 16).setFontWeight('bold').setHorizontalAlignment('center').setBackground('#ececec').setFontSize(6.5);
+  void cab;
+  [[1, 'FECHA (dd/mm/aaaa)'], [2, 'LUGAR DE OPERACIÓN o desde / hacia'], [7, 'TIEMPO DE VUELO (hh:mm)'],
+    [10, 'ACTIVIDAD Y CONDICIONES OPERACIONALES'], [16, 'OBSERVACIONES Y ANOTACIONES']].forEach(function (c) {
+    R(3, c[0], 2, 1).merge().setValue(c[1]);
+  });
+  R(3, 3, 1, 2).merge().setValue('HORAS (UTC)');
+  R(3, 5, 1, 2).merge().setValue('RPAS');
+  R(3, 8, 1, 2).merge().setValue('ATERRIZAJES');
+  R(3, 11, 1, 5).merge().setValue('FUNCIÓN DEL PILOTO · HORAS');
+  R(4, 3, 1, 2).setValues([['SALIDA', 'LLEGADA']]);
+  R(4, 5, 1, 2).setValues([['CATEGORÍA, MARCA, MODELO', 'REGISTRO']]);
+  R(4, 8, 1, 2).setValues([['DÍA', 'NOCHE']]);
+  R(4, 11, 1, 5).setValues([['PILOTO AL MANDO', 'COPILOTO', 'ALUMNO PILOTO AL MANDO', 'ALUMNO PILOTO', 'INSTRUCTOR / EXAMINADOR']]);
+  const FUNCIONES = ['PIC', 'COPILOTO', 'SPIC', 'SP', 'INSTRUCTOR'];
+  const filas = [];
+  for (let i = 0; i < LB.FILAS_POR_PAGINA; i++) {
+    const o = p.filas[i];
+    if (!o) { filas.push(['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']); continue; }
+    const fn = ['', '', '', '', ''];
+    const k = FUNCIONES.indexOf(o.funcion);
+    fn[k < 0 ? 0 : k] = t(o.minutos);
+    filas.push([o.fecha, o.lugar, o.salida, o.llegada, o.rpas, o.registro, t(o.minutos), String(o.diurnos), String(o.nocturnos),
+      o.actividad].concat(fn, [o.observaciones]));
+  }
+  R(5, 1, LB.FILAS_POR_PAGINA, 16).setNumberFormat('@').setValues(filas);
+  R(5, 3, LB.FILAS_POR_PAGINA, 2).setHorizontalAlignment('center');
+  R(5, 7, LB.FILAS_POR_PAGINA, 3).setHorizontalAlignment('right');
+  R(5, 10, LB.FILAS_POR_PAGINA, 1).setHorizontalAlignment('center');
+  R(5, 11, LB.FILAS_POR_PAGINA, 5).setHorizontalAlignment('right');
+  R(5, 5, LB.FILAS_POR_PAGINA, 2).setFontSize(6);
+  R(5, 16, LB.FILAS_POR_PAGINA, 1).setFontSize(6);
+  [['TOTAL DE ESTA PÁGINA', p.pagina], ['TOTAL DESDE PÁGINAS ANTERIORES', p.anteriores], ['TOTAL ACUMULADO', p.acumulado]].forEach(function (x, j) {
+    const f = 5 + LB.FILAS_POR_PAGINA + j;
+    R(f, 1, 1, 6).merge().setValue(x[0]).setHorizontalAlignment('right');
+    R(f, 7, 1, 3).setNumberFormat('@').setValues([[t(x[1].minutos), String(x[1].diurnos), String(x[1].nocturnos)]]).setHorizontalAlignment('right');
+    R(f, 11, 1, 5).setNumberFormat('@').setValues([x[1].funcion.map(t)]).setHorizontalAlignment('right');
+    R(f, 1, 1, 16).setFontWeight('bold').setBackground('#f6f6f6');
+    R(f, 10).setBackground('#dddddd');
+    R(f, 16).setBackground('#dddddd');
+  });
+  const pie = 5 + LB.FILAS_POR_PAGINA + 3;
+  R(pie, 1, 1, 10).merge().setValue('Actividad: VLOS visual · EVLOS visual extendido · BVLOS más allá del alcance visual · N nocturno · ' +
+    'EU entorno urbano · EAC espacio aéreo controlado · FIZ zona de información de vuelo · EV entrenamiento en vuelo · ' +
+    'ES entrenador sintético. Funciones: SPIC alumno piloto al mando · SP alumno piloto. Horas en UTC (hh:mm).').setFontSize(6);
+  R(pie, 11, 1, 6).merge().setValue('Certifico que todo lo anotado es verdad\n\nFirma del piloto: ______________________')
+    .setHorizontalAlignment('center').setFontSize(7.5);
+  R(3, 1, 2 + LB.FILAS_POR_PAGINA + 3, 16).setBorder(true, true, true, true, true, true, '#333333', SpreadsheetApp.BorderStyle.SOLID);
+  h.setRowHeight(r0, 26);
+  h.setRowHeights(r0 + 2, 2, 30);
+  h.setRowHeights(r0 + 4, LB.FILAS_POR_PAGINA, 30);
+  h.setRowHeights(r0 + 4 + LB.FILAS_POR_PAGINA, 3, 20);
+  h.setRowHeight(pie + r0 - 1, 52);
+  if (r0 + 22 <= h.getMaxRows()) h.setRowHeight(r0 + 22, 14);
+}
+
+/** PDF del libro: una hoja temporal por página, exportada en A4 apaisado, ajustada al ancho. */
+function lbPdf_(carpeta, piloto, paginas, nombre) {
+  const tmp = SpreadsheetApp.create('tmp · ' + nombre);
+  try {
+    const primera = tmp.getSheets()[0];
+    paginas.forEach(function (p, k) {
+      const h = k === 0 ? primera.setName('Pág. 1') : tmp.insertSheet('Pág. ' + (k + 1));
+      lbDibujarPagina_(h, 1, p, k + 1, paginas.length, piloto);
+      const sobraF = h.getMaxRows() - 22, sobraC = h.getMaxColumns() - 16;
+      if (sobraF > 0) h.deleteRows(23, sobraF);
+      if (sobraC > 0) h.deleteColumns(17, sobraC);
+    });
+    SpreadsheetApp.flush();
+    const url = 'https://docs.google.com/spreadsheets/d/' + tmp.getId() + '/export?format=pdf&size=A4&portrait=false' +
+      '&fitw=true&gridlines=false&printtitle=false&sheetnames=false&pagenum=UNDEFINED&fzr=false' +
+      '&top_margin=0.35&bottom_margin=0.3&left_margin=0.35&right_margin=0.35&horizontal_alignment=CENTER&vertical_alignment=TOP';
+    const resp = UrlFetchApp.fetch(url, { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });
+    if (resp.getResponseCode() !== 200) throw new Error('No se pudo exportar el PDF de ' + piloto + ': HTTP ' + resp.getResponseCode());
+    const nombrePdf = nombre + '.pdf';
+    const viejos = carpeta.getFilesByName(nombrePdf);
+    while (viejos.hasNext()) viejos.next().setTrashed(true);
+    carpeta.createFile(resp.getBlob().setName(nombrePdf));
+  } finally {
+    DriveApp.getFileById(tmp.getId()).setTrashed(true);
+  }
+}
+
+// ===================================================================== formato
+
+function lbDuracion_(min) { return Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0'); }
+
+function lbHoraUTC_(ms) {
+  const d = new Date(ms);
+  return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
+}
+
+function lbHoraLocal_(ms, f) { return lbHoraUTC_(ms + lbDesfase_(f) * 3600000) + ' hora local'; }
+
+function lbFechaTexto_(f) { return String(f.d).padStart(2, '0') + '/' + String(f.m).padStart(2, '0') + '/' + f.y; }
+
+function lbNumeroTexto_(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
