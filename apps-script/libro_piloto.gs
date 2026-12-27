@@ -663,7 +663,7 @@ function lbMinutos_(t) {
 
 // ===================================================================== página AESA
 
-const LB_ANCHOS = [72, 200, 46, 50, 140, 128, 52, 40, 40, 84, 50, 50, 52, 50, 50, 120];
+const LB_ANCHOS = [72, 190, 46, 50, 140, 128, 52, 40, 40, 84, 50, 50, 52, 50, 62, 118];
 
 /** Una página del libro (23 filas) a partir de la fila r0. */
 function lbDibujarPagina_(h, r0, p, num, total, piloto) {
@@ -689,7 +689,7 @@ function lbDibujarPagina_(h, r0, p, num, total, piloto) {
   R(4, 3, 1, 2).setValues([['SALIDA', 'LLEGADA']]);
   R(4, 5, 1, 2).setValues([['CATEGORÍA, MARCA, MODELO', 'REGISTRO']]);
   R(4, 8, 1, 2).setValues([['DÍA', 'NOCHE']]);
-  R(4, 11, 1, 5).setValues([['PILOTO AL MANDO', 'COPILOTO', 'ALUMNO PILOTO AL MANDO', 'ALUMNO PILOTO', 'INSTRUCTOR / EXAMINADOR']]);
+  R(4, 11, 1, 5).setValues([['PILOTO AL MANDO', 'COPILOTO', 'ALUMNO PILOTO AL MANDO', 'ALUMNO PILOTO', 'INSTRUCTOR /\nEXAMINADOR']]);
   const FUNCIONES = ['PIC', 'COPILOTO', 'SPIC', 'SP', 'INSTRUCTOR'];
   const filas = [];
   for (let i = 0; i < LB.FILAS_POR_PAGINA; i++) {
