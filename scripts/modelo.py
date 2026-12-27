@@ -229,9 +229,10 @@ def id_drive(url: str | None) -> str | None:
 
 def imagen_drive(url: str | None, ancho: int) -> str | None:
     """Enlace directo a la imagen, del ancho pedido, que un <img> puede mostrar
-    (el archivo debe estar compartido como "Cualquier persona con el enlace")."""
+    (el archivo debe estar compartido como "Cualquier persona con el enlace").
+    El sufijo -rj pide JPEG: pesa 4-5 veces menos que el PNG original."""
     i = id_drive(url)
-    return f"https://lh3.googleusercontent.com/d/{i}=w{ancho}" if i else None
+    return f"https://lh3.googleusercontent.com/d/{i}=w{ancho}-rj" if i else None
 
 
 def miniatura_drive(url: str | None) -> str | None:
