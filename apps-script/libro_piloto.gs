@@ -2,9 +2,10 @@
  * Geoportal RPAS AMAYA · Libro de vuelo de cada piloto (formato Apéndice M rev. 2 de AESA).
  *
  * Lee la tabla DATOS (las respuestas del Form) y, para cada piloto:
- *   - crea o actualiza su libro (una Google Sheet) en «Libros de piloto/<Piloto>» de tu Drive;
+ *   - crea o actualiza su libro (una Google Sheet) en la carpeta LB.CARPETA_ID, subcarpeta <Piloto>;
  *   - genera el PDF listo para imprimir (A4 apaisado, 14 operaciones por página, totales y firma).
- * Nada se comparte: compartes tú la carpeta de cada piloto (una vez; el PDF nuevo hereda el permiso).
+ * Nada se comparte: compartes tú la subcarpeta de cada piloto (una vez; el PDF nuevo hereda el permiso).
+ * Ejecútalo con la cuenta dto.idi.amaya: los libros quedan en su Drive y los correos salen de ella.
  *
  * Reglas (acordadas el 25 y 26-dic-2026):
  *   - El piloto del Form es el piloto al mando (PIC). Siempre VLOS y de día.
@@ -56,7 +57,8 @@ const LB = {
   PESTANA: 'Respuestas de formulario 1',
   PESTANA_FLOTA: 'FLOTA',
   PESTANA_AVISOS: 'Avisos libro',
-  CARPETA: 'Libros de piloto',
+  // Carpeta de los libros (04_Libros_Vuelo_Pilotos, de dto.idi.amaya). Debe tener el acceso general «Restringido».
+  CARPETA_ID: '1WZGvsfYxAXkvdaxM0quhrTr8dTCG2jjh',
   OPERADOR: 'Operador UAS AMAYA',
   ZONA: 'Europe/Madrid',
   HORAS_UN_VUELO: 3,
@@ -145,6 +147,12 @@ function revisarLibros() {
   const correos = lbCorreosPilotos_(ss);
   console.log('Correos de pilotos válidos: ' + Object.keys(correos.validos).length +
     (correos.descartados.length ? ' · descartados (no son ' + LB.DOMINIO + '): ' + correos.descartados.join(', ') : ''));
+  try {
+    console.log('✓ Carpeta de libros: ' + lbCarpetaLibros_().getName() + ' (restringida)');
+  } catch (err) {
+    console.log('✗ ' + err.message);
+  }
+  console.log('Cuenta que ejecuta (dueña de los libros y remitente de los correos): ' + Session.getEffectiveUser().getEmail());
   const idForm = PropertiesService.getScriptProperties().getProperty('FORM_CORRECCION');
   console.log((idForm ? '✓ Form de corrección: ' + FormApp.openById(idForm).getPublishedUrl() : '✗ falta el Form de corrección') +
     ' · correos ' + (LB.CORREOS ? 'activados' : 'desactivados'));
@@ -155,6 +163,7 @@ function generarLibros() {
   const cerrojo = LockService.getScriptLock();
   if (!cerrojo.tryLock(30000)) throw new Error('Ya hay una generación de libros en marcha.');
   try {
+    const raiz = lbCarpetaLibros_();  // primero: si la carpeta es pública, no se toca nada
     const ss = SpreadsheetApp.openById(LB.SHEET_ID);
     const hoja = ss.getSheetByName(LB.PESTANA);
     if (!hoja) throw new Error('No encuentro la pestaña «' + LB.PESTANA + '».');
@@ -189,7 +198,6 @@ function generarLibros() {
       console.log('No se pudieron enviar los avisos por correo: ' + err.message);
     }
 
-    const raiz = lbCarpeta_(DriveApp.getRootFolder(), LB.CARPETA);
     Object.keys(res.porPiloto).sort().forEach(function (piloto) {
       lbLibroPiloto_(raiz, piloto, res.porPiloto[piloto]);
     });
@@ -553,6 +561,17 @@ function lbEscribirAvisos_(ss, avisos) {
 function lbCarpeta_(padre, nombre) {
   const it = padre.getFoldersByName(nombre);
   return it.hasNext() ? it.next() : padre.createFolder(nombre);
+}
+
+/** Carpeta de los libros. Se niega a usarla si cualquiera con el enlace puede abrirla. */
+function lbCarpetaLibros_() {
+  const c = DriveApp.getFolderById(LB.CARPETA_ID);
+  const acceso = c.getSharingAccess();
+  if (acceso === DriveApp.Access.ANYONE || acceso === DriveApp.Access.ANYONE_WITH_LINK) {
+    throw new Error('La carpeta «' + c.getName() + '» es pública (' + acceso + '). Todo lo que hay dentro lo vería cualquiera con el enlace. ' +
+      'Cámbiala a «Restringido» en Compartir → Acceso general y vuelve a ejecutar. No se ha creado ningún libro.');
+  }
+  return c;
 }
 
 /** Libro (Sheet) y PDF de un piloto dentro de su carpeta. */

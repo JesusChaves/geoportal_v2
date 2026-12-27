@@ -93,7 +93,9 @@ function crearEntorno() {
   function Iter(lista) { this.l = lista; this.i = 0; }
   Iter.prototype.hasNext = function () { return this.i < this.l.length; };
   Iter.prototype.next = function () { return this.l[this.i++]; };
-  function Carpeta(nombre, padre) { this.nombre = nombre; this.padre = padre; }
+  function Carpeta(nombre, padre) { this.nombre = nombre; this.padre = padre; this.acceso = 'PRIVATE'; }
+  Carpeta.prototype.getName = function () { return this.nombre; };
+  Carpeta.prototype.getSharingAccess = function () { return this.acceso; };
   const carpetas = [];
   Carpeta.prototype.getFoldersByName = function (n) { return new Iter(carpetas.filter(c => c.padre === this && c.nombre === n)); };
   Carpeta.prototype.createFolder = function (n) { const c = new Carpeta(n, this); carpetas.push(c); return c; };
@@ -140,7 +142,10 @@ function crearEntorno() {
       create: n => { const l = new Libro(n, 's' + (siguienteId++)); libros[l.id] = l; const a = new Archivo(n, raiz, 'sheet'); a.id = l.id; registro.archivos.push(a); registro.creados.push(n); return l; },
       flush: () => {},
     },
+    Session: { getEffectiveUser: () => ({ getEmail: () => 'dto.idi.amaya@gmail.com' }) },
     DriveApp: {
+      Access: { ANYONE: 'ANYONE', ANYONE_WITH_LINK: 'ANYONE_WITH_LINK', PRIVATE: 'PRIVATE' },
+      getFolderById: id => { if (id !== '1WZGvsfYxAXkvdaxM0quhrTr8dTCG2jjh') throw new Error('Carpeta inexistente ' + id); return raiz; },
       getRootFolder: () => raiz,
       getFileById: id => registro.archivos.find(a => a.id === id),
     },
@@ -268,6 +273,11 @@ vm2("LB.SHEET_ID = '" + ID + "'");
 const nf = valores.length - 1;
 const ixHoras = valores[0].map(G.lbNormal_).indexOf('HORAS DE VUELO') + 1;
 const antes = JSON.stringify(valores);
+E.raiz.acceso = 'ANYONE_WITH_LINK';
+let errorPublica = '';
+try { G.generarLibros(); } catch (err) { errorPublica = err.message; }
+ok(/es pública/.test(errorPublica) && E.registro.creados.filter(n => /^Libro/.test(n)).length === 0 && !(E.registro.escrituras || []).length && !E.registro.correos.length, 'carpeta pública: se niega antes de escribir, crear libros o enviar correos');
+E.raiz.acceso = 'PRIVATE';
 G.instalarLibros();
 const hojaDatos = tabla.getSheetByName('Respuestas de formulario 1');
 const esc = E.registro.escrituras.filter(w => w.libro === 'DATOS' && w.hoja === 'Respuestas de formulario 1');
