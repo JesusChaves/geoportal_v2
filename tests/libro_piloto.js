@@ -155,13 +155,13 @@ function crearEntorno() {
       newTrigger: h => { const b = { timeBased: () => b, everyDays: () => b, atHour: () => b, inTimezone: () => b, forForm: () => b, onFormSubmit: () => b, create: () => registro.disparadores.push(h) }; return b; },
     },
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock: () => {} }) },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; }, deleteProperty: k => { delete props[k]; } }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; }, deleteProperty: k => { delete props[k]; }, getProperties: () => Object.assign({}, props) }) },
     FormApp: {
       create: t => { const f = new Form(t); formularios[f.id] = f; registro.formularios = (registro.formularios || 0) + 1; return f; },
       openById: id => { if (!formularios[id]) throw new Error('No existe'); return formularios[id]; },
       createTextValidation: () => { const v = { requireNumberBetween: () => v, setHelpText: () => v, build: () => ({}) }; return v; },
     },
-    MailApp: { sendEmail: o => { registro.correos.push(o); } },
+    MailApp: { sendEmail: o => { registro.correos.push(o); }, getRemainingDailyQuota: () => 99 },
     UrlFetchApp: {
       fetch: (url, opc) => {
         registro.pdf++;
@@ -357,6 +357,25 @@ if (!archivo) {
   const libroUno2 = Object.values(E.libros).find(l => l.nombre === 'Libro de vuelo · Piloto Uno');
   ok(libroUno2.getSheetByName('Registro').celda(3, 7).v === '0:45', 'el libro se rehace con la corrección (0:45)');
   ok(!hojaDatos.getRange(2, ixHoras, 2, 1).getNotes().some(r => /mismo día/.test(r[0])), 'con las dos horas puestas a mano, desaparece el aviso de varios vuelos');
+  const hc = tabla.getSheetByName('Correos libro');
+  ok(hc && hc.getLastRow() >= 2 && /Aviso: 1 misiones/.test(hc.celda(2, 4).v), 'cada envío queda en la pestaña Correos libro');
+  const nCorreos = E.registro.correos.length;
+  G.diagnosticarCorreo();
+  ok(E.registro.correos.length === nCorreos + 1 && !/href/.test(E.registro.correos[nCorreos].body || '') && E.registro.correos[nCorreos].to === 'uno.piloto@juntadeandalucia.es',
+    'diagnosticarCorreo: un correo de prueba sin enlaces a cada piloto');
+  // 20250505_B vuelve a automático: nuevo aviso con enlace nuevo; reenviarAvisos anula ese enlace y manda otro.
+  hojaDatos.celda(3, ixHoras).v = ''; hojaDatos.celda(3, ixHoras).nota = '';
+  G.generarLibros();
+  const llaveDe = c => new URL([...c.htmlBody.matchAll(/href="([^"]+)"/g)][0][1].replace(/&amp;/g, '&')).searchParams.get('LLAVE');
+  const avisosUno = () => E.registro.correos.filter(c => c.htmlBody && c.to === 'uno.piloto@juntadeandalucia.es');
+  const l1 = llaveDe(avisosUno().pop());
+  G.reenviarAvisos();
+  const l2 = llaveDe(avisosUno().pop());
+  ok(l1 !== l2 && avisosUno().length === 3, 'reenviarAvisos: manda un enlace nuevo');
+  enviar('20250505_B', l1, '2');
+  ok(/llave no válida/.test(log().pop()), 'reenviarAvisos: el enlace anterior deja de valer');
+  enviar('20250505_B', l2, '2');
+  ok(log().pop() === 'Aplicada', 'el enlace nuevo funciona');
 }
 const pdfs = E.registro.archivos.filter(a => a.tipo === 'pdf' && !a.borrado);
 const pilotos = new Set(valores.slice(1).map(r => String(r[valores[0].indexOf('PILOTO')] || '').trim()).filter(Boolean));

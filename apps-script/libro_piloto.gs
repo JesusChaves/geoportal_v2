@@ -867,7 +867,48 @@ function lbEnviarAvisos_(ss, misiones) {
       filas + '</table><p style="color:#555;font-size:12px">Cada enlace es personal y sirve una sola vez. No lo reenvíes. ' +
       'Si la corrección se acepta, te llegará una confirmación.<br>Geoportal RPAS AMAYA · libro de vuelo del piloto</p>';
     MailApp.sendEmail({ to: correo, subject: 'Libro de vuelo: ' + p.filas.length + ' misiones por revisar', htmlBody: html, name: 'Geoportal RPAS AMAYA' });
+    lbRegistrarCorreo_(ss, p.piloto, correo, 'Aviso: ' + p.filas.length + ' misiones con enlace');
+    console.log('Correo de avisos enviado a ' + correo + ' (' + p.filas.length + ' misiones)');
   });
+}
+
+/** MailApp no guarda copia en «Enviados»: cada envío queda en la pestaña «Correos libro». */
+function lbRegistrarCorreo_(ss, piloto, correo, que) {
+  let h = ss.getSheetByName('Correos libro');
+  if (!h) {
+    h = ss.insertSheet('Correos libro');
+    h.getRange(1, 1, 1, 4).setValues([['Fecha', 'Piloto', 'Correo', 'Contenido']]).setFontWeight('bold');
+    h.setFrozenRows(1);
+  }
+  h.appendRow([Utilities.formatDate(new Date(), LB.ZONA, 'dd/MM/yyyy HH:mm'), piloto, correo, que]);
+}
+
+/** Comprueba el envío: cupo diario, enlaces pendientes y un correo de prueba sin enlaces a cada piloto de PILOTOS. */
+function diagnosticarCorreo() {
+  const ss = SpreadsheetApp.openById(LB.SHEET_ID);
+  const props = PropertiesService.getScriptProperties().getProperties();
+  const pendientes = Object.keys(props).filter(function (k) { return /^LLAVE_/.test(k); }).length;
+  console.log('Cuenta que envía: ' + Session.getEffectiveUser().getEmail());
+  console.log('Correos que quedan hoy: ' + MailApp.getRemainingDailyQuota());
+  console.log('Enlaces de corrección pendientes (ya enviados, sin usar): ' + pendientes);
+  const correos = lbCorreosPilotos_(ss).validos;
+  Object.keys(correos).forEach(function (k) {
+    MailApp.sendEmail({ to: correos[k], subject: 'Prueba · Libro de vuelo AMAYA', name: 'Geoportal RPAS AMAYA',
+      body: 'Correo de prueba del libro de vuelo del Geoportal RPAS AMAYA. Si lo recibes, los avisos te pueden llegar.' });
+    lbRegistrarCorreo_(ss, k, correos[k], 'Prueba sin enlaces');
+    console.log('Prueba enviada a ' + correos[k]);
+  });
+}
+
+/** Anula todos los enlaces pendientes y vuelve a enviar los avisos con enlaces nuevos. */
+function reenviarAvisos() {
+  const props = PropertiesService.getScriptProperties();
+  let n = 0;
+  Object.keys(props.getProperties()).forEach(function (k) {
+    if (/^(LLAVE_|MISION_)/.test(k)) { props.deleteProperty(k); if (/^LLAVE_/.test(k)) n++; }
+  });
+  console.log('Enlaces anulados: ' + n);
+  generarLibros();
 }
 
 /** Activador del Form de corrección. */
