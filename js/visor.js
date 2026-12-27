@@ -345,7 +345,7 @@
   }
   // Estilos por defecto elegidos para departamentos concretos (sobrescriben el estilo genérico).
   var DEFECTOS = {
-    imagen: { IDi: { borde: '#ffffff', relleno: '#ffffff', opacidad: 0, textura: 'ninguno', grosor: 2.4, trazo: 'discontinuo' } },
+    imagen: { IDi: { borde: '#1002cf', relleno: '#1002cf', opacidad: 100, textura: 'rayado', grosor: 3.6, trazo: 'discontinuo' } },
     claro: { IDi: { borde: '#2c2c2c', relleno: '#2c2c2c', opacidad: 0, textura: 'ninguno', grosor: 2.4, trazo: 'discontinuo' } }
   };
   function simbDefecto(d, fondo) {
@@ -642,15 +642,24 @@
     var m = /^https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)\/view$/.exec(p.imagen_url || '');
     return m ? m[1] : null;
   }
+  /** Imagen de Drive en JPEG (-rj): pesa 4-5 veces menos que el PNG original. */
+  function urlLh3(id, ancho) { return 'https://lh3.googleusercontent.com/d/' + id + '=w' + ancho + '-rj'; }
   /** Direcciones para mostrar la imagen, de la preferida a la de reserva. */
   function fuentesImagen(p, ancho) {
     var id = idDrive(p), lista = [];
     if (!id) return lista;
     if (ancho > 480 && esUrlSegura(p.imagen_grande_url)) lista.push(p.imagen_grande_url);
     if (ancho <= 480 && esUrlSegura(p.miniatura_url)) lista.push(p.miniatura_url);
-    lista.push('https://lh3.googleusercontent.com/d/' + id + '=w' + ancho);
+    lista.push(urlLh3(id, ancho));
     lista.push('https://drive.google.com/thumbnail?id=' + id + '&sz=w' + ancho);
     return lista.filter(function (u, i) { return lista.indexOf(u) === i; });
+  }
+  /** Descarga en segundo plano la imagen grande para que «Ampliar» la abra al momento. */
+  function precargar(url) {
+    if (!url) return;
+    var previa = new Image();
+    previa.referrerPolicy = 'no-referrer';
+    previa.src = url;
   }
   /** Prueba las fuentes en orden hasta que una carga. */
   function cargarImagen(img, fuentes, alCargar, alFallar) {
@@ -714,7 +723,7 @@
     if (!e || zoom.alta !== null) return;
     var id = idDrive(e.f.properties);
     if (!id) return;
-    var url = 'https://lh3.googleusercontent.com/d/' + id + '=w4000', turno = img._turno, previa = new Image();
+    var url = urlLh3(id, 4000), turno = img._turno, previa = new Image();
     zoom.alta = url;
     previa.referrerPolicy = 'no-referrer';
     previa.onload = function () {
@@ -984,7 +993,7 @@
     var fig = $('ficha-figura'), img = $('ficha-img');
     fig.hidden = true;
     img.alt = 'Captura del ortomosaico de ' + p.nombre;
-    cargarImagen(img, fuentesImagen(p, 480), function () { fig.hidden = false; }, function () { fig.hidden = true; });
+    cargarImagen(img, fuentesImagen(p, 480), function () { fig.hidden = false; precargar(fuentesImagen(p, 1600)[0]); }, function () { fig.hidden = true; });
 
     var dl = $('ficha-datos');
     dl.replaceChildren();
