@@ -156,6 +156,39 @@ function avisarGitHub_() {
   }
 }
 
+/**
+ * Añade a las listas del Form los valores que ya están en la tabla de respuestas y aún no son
+ * opción (p. ej., misiones cargadas a mano en la Sheet). No quita ninguna opción ni duplica las que
+ * solo cambian en tildes, mayúsculas, espacios o signos. Seguro de ejecutar varias veces.
+ * Sin argumentos lee la Sheet de respuestas del Form; para probar desde otra hoja:
+ * sincronizarListas('ID_DE_LA_HOJA', 'NOMBRE_DE_LA_PESTAÑA').
+ */
+function sincronizarListas(idHoja, pestana) {
+  const form = formulario_();
+  const ss = SpreadsheetApp.openById(idHoja || form.getDestinationId());
+  const hoja = pestana ? ss.getSheetByName(pestana) : ss.getSheets()[0];
+  if (!hoja) throw new Error('No encuentro la pestaña «' + pestana + '»');
+  const valores = hoja.getDataRange().getValues();
+  const cabecera = valores[0].map(clave_);
+  PREGUNTAS.forEach(function (p) {
+    const item = pregunta_(form, p);
+    if (!item) { Logger.log(p.titulo + ': no es de opción múltiple, se salta'); return; }
+    const titulos = [p.titulo].concat(p.alias || []).map(clave_);
+    const col = cabecera.findIndex(function (c) { return titulos.indexOf(c) >= 0; });
+    if (col < 0) { Logger.log(p.titulo + ': no hay columna en la tabla'); return; }
+    const mc = item.asMultipleChoiceItem();
+    const actuales = mc.getChoices().map(function (c) { return c.getValue(); });
+    const claves = actuales.map(clave_);
+    const nuevos = unir_(valores.slice(1).map(function (f) { return String(f[col] || '').replace(/[\s,;.]+$/, ''); }))
+      .filter(function (v) { return claves.indexOf(clave_(v)) < 0; });
+    const fuera = (p.quitar || []).map(clave_);
+    const anadir = nuevos.filter(function (v) { return fuera.indexOf(clave_(v)) < 0; });
+    if (!anadir.length) { Logger.log(p.titulo + ': sin opciones nuevas'); return; }
+    fijarOpciones_(mc, sinQuitadas_(p, unir_(actuales.concat(anadir))), p.alFinal);
+    Logger.log(p.titulo + ': ' + anadir.length + ' opciones nuevas: ' + anadir.join(' | '));
+  });
+}
+
 /** Para cada pregunta, si la respuesta no está entre las opciones, la añade. */
 function ampliarListas_(e) {
   if (!e || !e.response) return;
