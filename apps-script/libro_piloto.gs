@@ -153,6 +153,9 @@ function revisarLibros() {
     console.log('✗ ' + err.message);
   }
   console.log('Cuenta que ejecuta (dueña de los libros y remitente de los correos): ' + Session.getEffectiveUser().getEmail());
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    console.log('Activador: ' + t.getHandlerFunction() + ' · ' + t.getEventType() + ' · origen ' + (t.getTriggerSourceId() || '-'));
+  });
   const idForm = PropertiesService.getScriptProperties().getProperty('FORM_CORRECCION');
   console.log((idForm ? '✓ Form de corrección: ' + FormApp.openById(idForm).getPublishedUrl() : '✗ falta el Form de corrección') +
     ' · correos ' + (LB.CORREOS ? 'activados' : 'desactivados'));
@@ -501,7 +504,7 @@ function lbPuntoValido_(lat, lon) {
 function lbFlotaHoja_(ss) {
   let h = ss.getSheetByName(LB.PESTANA_FLOTA);
   if (!h) {
-    h = ss.insertSheet(LB.PESTANA_FLOTA);
+    h = lbPestanaNueva_(ss, LB.PESTANA_FLOTA);
     h.getRange(1, 1, 1, LB_CABECERA_FLOTA.length).setValues([LB_CABECERA_FLOTA]).setFontWeight('bold');
     h.getRange(2, 1, LB_FLOTA_INICIAL.length, LB_CABECERA_FLOTA.length).setValues(LB_FLOTA_INICIAL);
     h.setFrozenRows(1);
@@ -546,7 +549,7 @@ function lbUas_(aeronave, departamento, flota) {
 
 function lbEscribirAvisos_(ss, avisos) {
   let h = ss.getSheetByName(LB.PESTANA_AVISOS);
-  if (!h) h = ss.insertSheet(LB.PESTANA_AVISOS);
+  if (!h) h = lbPestanaNueva_(ss, LB.PESTANA_AVISOS);
   h.clear();
   const ahora = Utilities.formatDate(new Date(), LB.ZONA, 'dd/MM/yyyy HH:mm');
   h.getRange(1, 1).setValue('Avisos del libro de piloto · ' + ahora + ' · corrige las horas en «' + LB.PESTANA +
@@ -556,6 +559,11 @@ function lbEscribirAvisos_(ss, avisos) {
   if (avisos.length) h.getRange(3, 1, avisos.length, cab.length).setValues(avisos);
   else h.getRange(3, 1).setValue('Sin avisos');
   h.setFrozenRows(2);
+}
+
+/** Pestaña nueva SIEMPRE al final: el geoportal publica la primera pestaña de la tabla DATOS. */
+function lbPestanaNueva_(ss, nombre) {
+  return ss.insertSheet(nombre, ss.getSheets().length);
 }
 
 function lbCarpeta_(padre, nombre) {
@@ -770,7 +778,7 @@ function lbClaveMision_(marca, nombre) {
 function lbPilotosHoja_(ss) {
   let h = ss.getSheetByName(LB.PESTANA_PILOTOS);
   if (!h) {
-    h = ss.insertSheet(LB.PESTANA_PILOTOS);
+    h = lbPestanaNueva_(ss, LB.PESTANA_PILOTOS);
     h.getRange(1, 1, 1, 3).setValues([['PILOTO (como en el Form)', 'CORREO OFICIAL (' + LB.DOMINIO + ')', 'AVISOS POR CORREO (Sí/No)']])
       .setFontWeight('bold');
     h.setFrozenRows(1);
@@ -806,7 +814,7 @@ function lbFormCorreccion_() {
   form.setCollectEmail(false);
   form.setAllowResponseEdits(false);
   form.setShowLinkToRespondAgain(false);
-  form.setConfirmationMessage('Recibido. Si la llave es válida, el libro se actualiza en unos minutos y te llega un correo de confirmación.');
+  form.setConfirmationMessage('Recibido. En unos minutos te llega un correo: «horas corregidas» si el enlace era válido, o «enlace ya usado» si ya se había usado.');
   form.addTextItem().setTitle('MISIÓN').setHelpText('No la cambies.').setRequired(true);
   form.addTextItem().setTitle('LLAVE').setHelpText('No la cambies.').setRequired(true);
   form.addTextItem().setTitle('HORAS DE VUELO').setHelpText('Horas reales de vuelo de esta misión. Ej.: 2,5').setRequired(true)
@@ -814,8 +822,38 @@ function lbFormCorreccion_() {
       .setHelpText('Escribe un número entre 0,1 y 24').build());
   form.addParagraphTextItem().setTitle('COMENTARIO').setRequired(false);
   props.setProperty('FORM_CORRECCION', form.getId());
-  ScriptApp.newTrigger('lbAlCorregir').forForm(form).onFormSubmit().create();
+  lbActivadorCorreccion_(form);
   return form;
+}
+
+/** Deja exactamente un activador «lbAlCorregir» enlazado al Form de corrección. */
+function lbActivadorCorreccion_(form) {
+  const propios = ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === 'lbAlCorregir'; });
+  const buenos = propios.filter(function (t) { return t.getTriggerSourceId() === form.getId(); });
+  propios.forEach(function (t, i) { if (t.getTriggerSourceId() !== form.getId() || t !== buenos[0]) ScriptApp.deleteTrigger(t); });
+  if (!buenos.length) {
+    ScriptApp.newTrigger('lbAlCorregir').forForm(form).onFormSubmit().create();
+    console.log('Activador de correcciones creado para el Form ' + form.getId());
+  }
+}
+
+/**
+ * Comprueba el activador de correcciones y aplica las respuestas del Form de corrección que aún no
+ * se han procesado (por ejemplo, si el activador no saltó). Se puede ejecutar a mano las veces que haga falta.
+ */
+function procesarCorrecciones() {
+  const form = lbFormCorreccion_();
+  lbActivadorCorreccion_(form);
+  const props = PropertiesService.getScriptProperties();
+  const respuestas = form.getResponses();
+  let nuevas = 0, aplicadas = 0;
+  respuestas.forEach(function (resp) {
+    if (props.getProperty('RESP_' + resp.getId())) return;
+    nuevas++;
+    if (lbProcesarRespuesta_(resp).ok) aplicadas++;
+  });
+  console.log('Respuestas en el Form de corrección: ' + respuestas.length + ' · sin procesar: ' + nuevas + ' · aplicadas ahora: ' + aplicadas);
+  if (aplicadas) generarLibros();
 }
 
 function lbHash_(texto) {
@@ -876,7 +914,7 @@ function lbEnviarAvisos_(ss, misiones) {
 function lbRegistrarCorreo_(ss, piloto, correo, que) {
   let h = ss.getSheetByName('Correos libro');
   if (!h) {
-    h = ss.insertSheet('Correos libro');
+    h = lbPestanaNueva_(ss, 'Correos libro');
     h.getRange(1, 1, 1, 4).setValues([['Fecha', 'Piloto', 'Correo', 'Contenido']]).setFontWeight('bold');
     h.setFrozenRows(1);
   }
@@ -913,13 +951,23 @@ function reenviarAvisos() {
 
 /** Activador del Form de corrección. */
 function lbAlCorregir(e) {
-  const r = {};
-  e.response.getItemResponses().forEach(function (ir) { r[ir.getItem().getTitle()] = ir.getResponse(); });
-  const res = lbAplicarCorreccion_(lbTexto_(r['MISIÓN']), lbTexto_(r['LLAVE']), r['HORAS DE VUELO'], lbTexto_(r['COMENTARIO']));
-  console.log(res.mensaje);
+  const res = lbProcesarRespuesta_(e.response);
   if (res.ok) {
     try { generarLibros(); } catch (err) { console.log('Corrección guardada; el libro se rehará en la próxima ejecución: ' + err.message); }
   }
+}
+
+/** Aplica una respuesta del Form de corrección una sola vez (la marca como procesada). */
+function lbProcesarRespuesta_(resp) {
+  const props = PropertiesService.getScriptProperties();
+  const id = resp.getId();
+  if (id && props.getProperty('RESP_' + id)) return { ok: false, mensaje: 'Respuesta ya procesada' };
+  const r = {};
+  resp.getItemResponses().forEach(function (ir) { r[ir.getItem().getTitle()] = ir.getResponse(); });
+  const res = lbAplicarCorreccion_(lbTexto_(r['MISIÓN']), lbTexto_(r['LLAVE']), r['HORAS DE VUELO'], lbTexto_(r['COMENTARIO']));
+  if (id) props.setProperty('RESP_' + id, res.ok ? 'aplicada' : 'rechazada');
+  console.log(res.mensaje);
+  return res;
 }
 
 /** Comprueba la llave y, si cuadra, escribe las horas. {ok, mensaje}. */
@@ -932,14 +980,29 @@ function lbAplicarCorreccion_(nombre, llave, horasTexto, comentario) {
     const registrar = function (piloto, antes, despues, resultado) {
       let h = ss.getSheetByName(LB.PESTANA_CORRECCIONES);
       if (!h) {
-        h = ss.insertSheet(LB.PESTANA_CORRECCIONES);
+        h = lbPestanaNueva_(ss, LB.PESTANA_CORRECCIONES);
         h.getRange(1, 1, 1, 7).setValues([['Fecha', 'Piloto', 'Misión', 'Horas antes', 'Horas nuevas', 'Comentario', 'Resultado']]).setFontWeight('bold');
         h.setFrozenRows(1);
       }
       h.appendRow([Utilities.formatDate(new Date(), LB.ZONA, 'dd/MM/yyyy HH:mm'), piloto, nombre, antes, despues, comentario, resultado]);
     };
     const datosLlave = props.getProperty('LLAVE_' + lbHash_(llave));
-    if (!llave || !datosLlave) { registrar('', '', horasTexto, 'Rechazada: llave no válida o ya usada'); return { ok: false, mensaje: 'Llave no válida' }; }
+    if (!llave || !datosLlave) {
+      const usada = llave ? props.getProperty('USADA_' + lbHash_(llave)) : null;
+      if (usada) {
+        const u = JSON.parse(usada);
+        registrar(u.piloto, '', horasTexto, 'Rechazada: enlace ya usado el ' + u.fecha);
+        const c = lbCorreosPilotos_(ss).validos[lbNormal_(u.piloto)];
+        if (c && LB.CORREOS) {
+          MailApp.sendEmail({ to: c, subject: 'Libro de vuelo: enlace ya usado · ' + u.nombre, name: 'Geoportal RPAS AMAYA',
+            body: 'Hola, ' + u.piloto + ':\n\nEl enlace para corregir «' + u.nombre + '» ya se usó el ' + u.fecha + ' y no se ha aplicado ningún cambio. ' +
+              'Si hay que corregir otra vez, pídelo al responsable de operaciones.\n\nGeoportal RPAS AMAYA' });
+        }
+        return { ok: false, mensaje: 'Enlace ya usado' };
+      }
+      registrar('', '', horasTexto, 'Rechazada: llave no válida');
+      return { ok: false, mensaje: 'Llave no válida' };
+    }
     const info = JSON.parse(datosLlave);
     if (lbNormal_(info.nombre) !== lbNormal_(nombre)) {
       registrar(info.piloto, '', horasTexto, 'Rechazada: la misión no corresponde a la llave');
@@ -965,6 +1028,8 @@ function lbAplicarCorreccion_(nombre, llave, horasTexto, comentario) {
       .setNote('Corregido por ' + info.piloto + ' con su enlace el ' + Utilities.formatDate(new Date(), LB.ZONA, 'dd/MM/yyyy HH:mm') + '.')
       .setFontStyle('normal').setFontColor('#000000').setBackground(null);
     props.deleteProperty('LLAVE_' + lbHash_(llave));
+    props.setProperty('USADA_' + lbHash_(llave), JSON.stringify({ piloto: info.piloto, nombre: info.nombre,
+      fecha: Utilities.formatDate(new Date(), LB.ZONA, 'dd/MM/yyyy HH:mm') }));
     props.deleteProperty('MISION_' + lbHash_(info.clave).slice(0, 40));
     registrar(info.piloto, antes, horas, 'Aplicada');
     const correo = lbCorreosPilotos_(ss).validos[lbNormal_(info.piloto)];

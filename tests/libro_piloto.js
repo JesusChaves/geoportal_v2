@@ -81,7 +81,7 @@ function crearEntorno() {
   Libro.prototype.getSheetByName = function (n) { return this.hojas.find(h => h.nombre === n) || null; };
   Libro.prototype.insertSheet = function (n, pos) {
     if (this.getSheetByName(n)) throw new Error('Ya existe la hoja ' + n);
-    const h = new Hoja(n, this); this.hojas.splice(pos === undefined ? this.hojas.length : pos, 0, h); return h;
+    const h = new Hoja(n, this); this.hojas.splice(pos === undefined ? 0 : pos, 0, h); return h;
   };
   Libro.prototype.deleteSheet = function (h) { this.hojas = this.hojas.filter(x => x !== h); };
 
@@ -119,6 +119,7 @@ function crearEntorno() {
   Form.prototype.getPublishedUrl = function () { return 'https://docs.google.com/forms/d/' + this.id + '/viewform'; };
   Form.prototype.addTextItem = function () { const i = new Item('texto'); this.items.push(i); return i; };
   Form.prototype.addParagraphTextItem = function () { const i = new Item('parrafo'); this.items.push(i); return i; };
+  Form.prototype.getResponses = function () { return (this.respuestas || []).slice(); };
   Form.prototype.createResponse = function () {
     const rs = [], self = this;
     return { withItemResponse(r) { rs.push(r); return this; }, toPrefilledUrl() { return self.getPublishedUrl() + '?' + rs.map(r => encodeURIComponent(r.item.titulo) + '=' + encodeURIComponent(r.v)).join('&'); } };
@@ -151,8 +152,10 @@ function crearEntorno() {
     },
     ScriptApp: {
       getOAuthToken: () => 'token-de-prueba',
-      getProjectTriggers: () => registro.disparadores.map(h => ({ getHandlerFunction: () => h })),
-      newTrigger: h => { const b = { timeBased: () => b, everyDays: () => b, atHour: () => b, inTimezone: () => b, forForm: () => b, onFormSubmit: () => b, create: () => registro.disparadores.push(h) }; return b; },
+      getProjectTriggers: () => registro.disparadores.map(d => ({ getHandlerFunction: () => d.h, getTriggerSourceId: () => d.origen || null, getEventType: () => d.tipo, _d: d })),
+      deleteTrigger: t => { registro.disparadores = registro.disparadores.filter(d => d !== t._d); },
+      newTrigger: h => { const d = { h, tipo: 'CLOCK' }; const b = { timeBased: () => b, everyDays: () => b, atHour: () => b, inTimezone: () => b,
+        forForm: f => { d.origen = typeof f === 'string' ? f : f.getId(); d.tipo = 'ON_FORM_SUBMIT'; return b; }, onFormSubmit: () => b, create: () => registro.disparadores.push(d) }; return b; },
     },
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock: () => {} }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; }, deleteProperty: k => { delete props[k]; }, getProperties: () => Object.assign({}, props) }) },
@@ -289,7 +292,7 @@ for (let i = 0; i < valores.length; i++) for (let j = 0; j < valores[0].length; 
 }
 ok(otras.length === 0 && JSON.stringify(valores) === antes, 'ninguna otra celda de DATOS cambia');
 ok(tabla.getSheetByName('FLOTA') && tabla.getSheetByName('Avisos libro') && tabla.hojas[0].nombre === 'Respuestas de formulario 1', 'crea FLOTA y Avisos libro al final: la primera pestaña sigue siendo la de respuestas');
-ok(E.registro.disparadores.filter(h => h === 'generarLibros').length === 1, 'activador diario creado una vez');
+ok(E.registro.disparadores.filter(d => d.h === 'generarLibros').length === 1, 'activador diario creado una vez');
 
 const horas = hojaDatos.getRange(2, ixHoras, nf, 1).getValues().map(r => r[0]);
 const notasH = hojaDatos.getRange(2, ixHoras, nf, 1).getNotes().map(r => r[0]);
@@ -325,7 +328,8 @@ if (!archivo) {
   ok(E.registro.pdf === pdfAntes + 1, 'sin cambios: no se rehace ningún PDF');
 }
 if (!archivo) {
-  ok(tabla.getSheetByName('PILOTOS') && E.registro.formularios === 1 && E.registro.disparadores.includes('lbAlCorregir'), 'crea PILOTOS, el Form de corrección y su activador');
+  ok(tabla.getSheetByName('PILOTOS') && E.registro.formularios === 1 && E.registro.disparadores.filter(d => d.h === 'lbAlCorregir' && d.origen).length === 1, 'crea PILOTOS, el Form de corrección y su activador enlazado a él');
+  ok(tabla.hojas[0].nombre === 'Respuestas de formulario 1', 'todas las pestañas nuevas quedan detrás de la de respuestas');
   ok(E.registro.correos.length === 0, 'sin correos en PILOTOS: no se envía nada');
   const hp = tabla.getSheetByName('PILOTOS');
   [['Piloto Uno', 'uno.piloto@juntadeandalucia.es', 'Sí'], ['Piloto Dos', 'dos@gmail.com', '']].forEach((r, i) => r.forEach((v, j) => { hp.celda(2 + i, j + 1).v = v; }));
@@ -340,8 +344,16 @@ if (!archivo) {
   ok(!JSON.stringify(E.registro.props).includes(llave), 'la llave no se guarda en claro');
   G.generarLibros();
   ok(E.registro.correos.length === 1, 'segunda ejecución: no repite el correo');
-  const enviar = (mision, ll, horas) => G.lbAlCorregir({ response: { getItemResponses: () => [['MISIÓN', mision], ['LLAVE', ll], ['HORAS DE VUELO', horas], ['COMENTARIO', '']]
-    .map(([t, v]) => ({ getItem: () => ({ getTitle: () => t }), getResponse: () => v })) } });
+  let nResp = 0;
+  const respuesta = (mision, ll, horas) => {
+    const id = 'resp' + (++nResp);
+    const r = { getId: () => id, getItemResponses: () => [['MISIÓN', mision], ['LLAVE', ll], ['HORAS DE VUELO', horas], ['COMENTARIO', '']]
+      .map(([t, v]) => ({ getItem: () => ({ getTitle: () => t }), getResponse: () => v })) };
+    const f = vm2("FormApp.openById(PropertiesService.getScriptProperties().getProperty('FORM_CORRECCION'))");
+    (f.respuestas = f.respuestas || []).push(r);
+    return r;
+  };
+  const enviar = (mision, ll, horas) => G.lbAlCorregir({ response: respuesta(mision, ll, horas) });
   const log = () => { const h = tabla.getSheetByName('Correcciones libro'); return h ? h.getRange(2, 7, h.getLastRow() - 1, 1).getValues().map(r => r[0]) : []; };
   enviar('20250505_B', 'f'.repeat(64), '2');
   ok(/llave no válida/.test(log().pop()) && hojaDatos.celda(3, ixHoras).v === 1, 'llave inventada: rechazada, no cambia nada');
@@ -353,7 +365,8 @@ if (!archivo) {
   ok(log().pop() === 'Aplicada' && hojaDatos.celda(3, ixHoras).v === 0.75 && /^Corregido por Piloto Uno/.test(hojaDatos.celda(3, ixHoras).nota), 'llave buena: aplica 0,75 h y anota quién corrigió');
   ok(E.registro.correos.some(c => /horas corregidas/.test(c.subject) && c.to === 'uno.piloto@juntadeandalucia.es'), 'correo de confirmación al piloto');
   enviar('20250505_B', llave, '3');
-  ok(/llave no válida o ya usada/.test(log().pop()) && hojaDatos.celda(3, ixHoras).v === 0.75, 'la misma llave otra vez: rechazada (un solo uso)');
+  ok(/enlace ya usado/.test(log().pop()) && hojaDatos.celda(3, ixHoras).v === 0.75, 'la misma llave otra vez: rechazada (un solo uso)');
+  ok(/enlace ya usado/.test(E.registro.correos[E.registro.correos.length - 1].subject), 'correo al piloto: el enlace ya se usó');
   const libroUno2 = Object.values(E.libros).find(l => l.nombre === 'Libro de vuelo · Piloto Uno');
   ok(libroUno2.getSheetByName('Registro').celda(3, 7).v === '0:45', 'el libro se rehace con la corrección (0:45)');
   ok(!hojaDatos.getRange(2, ixHoras, 2, 1).getNotes().some(r => /mismo día/.test(r[0])), 'con las dos horas puestas a mano, desaparece el aviso de varios vuelos');
@@ -374,8 +387,16 @@ if (!archivo) {
   ok(l1 !== l2 && avisosUno().length === 3, 'reenviarAvisos: manda un enlace nuevo');
   enviar('20250505_B', l1, '2');
   ok(/llave no válida/.test(log().pop()), 'reenviarAvisos: el enlace anterior deja de valer');
-  enviar('20250505_B', l2, '2');
-  ok(log().pop() === 'Aplicada', 'el enlace nuevo funciona');
+  // Si el activador no salta, procesarCorrecciones aplica las respuestas pendientes y lo vuelve a crear.
+  vm2("ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === 'lbAlCorregir'; }).forEach(function (t) { ScriptApp.deleteTrigger(t); })");
+  const pendiente = respuesta('20250505_B', l2, '2,25');  // enviada sin activador: nadie la procesa
+  ok(hojaDatos.celda(3, ixHoras).v !== 2.25, 'sin activador, la respuesta queda pendiente');
+  G.procesarCorrecciones();
+  ok(hojaDatos.celda(3, ixHoras).v === 2.25 && E.registro.disparadores.filter(d => d.h === 'lbAlCorregir').length === 1, 'procesarCorrecciones: aplica la pendiente y recrea el activador');
+  G.procesarCorrecciones();
+  ok(log().filter(x => x === 'Aplicada').length === 2, 'procesarCorrecciones no repite respuestas ya procesadas');
+  void pendiente;
+
 }
 const pdfs = E.registro.archivos.filter(a => a.tipo === 'pdf' && !a.borrado);
 const pilotos = new Set(valores.slice(1).map(r => String(r[valores[0].indexOf('PILOTO')] || '').trim()).filter(Boolean));
