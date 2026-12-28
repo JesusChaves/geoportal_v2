@@ -273,6 +273,9 @@ if (archivo) {
 const ID = 'datos-prueba';
 const tabla = E.crearTabla(valores, ID);
 vm2("LB.SHEET_ID = '" + ID + "'");
+// Las pruebas cubren el envío de correos aunque el script se publique con LB.CORREOS = false.
+const correosPublicado = vm2('LB.CORREOS');
+vm2('LB.CORREOS = true');
 const nf = valores.length - 1;
 const ixHoras = valores[0].map(G.lbNormal_).indexOf('HORAS DE VUELO') + 1;
 const antes = JSON.stringify(valores);
@@ -412,5 +415,7 @@ if (archivo) {
   filasAv.forEach(r => { const k = String(r[5]).replace(/\d+/g, 'N').replace(/«[^»]*»/g, '«…»').slice(0, 70); motivo[k] = (motivo[k] || 0) + 1; });
   console.log('INFO  ' + JSON.stringify(motivo, null, 1));
 }
+// El script se publica apuntando a la tabla real con los correos apagados (primera ejecución sin avisos).
+ok(correosPublicado === false, 'el script publicado no envía correos (LB.CORREOS = false)');
 console.log(fallos ? fallos + ' FALLOS' : 'TODO OK');
 process.exit(fallos ? 1 : 0);

@@ -53,7 +53,7 @@
 const LB = {
   // Copia de prueba. Cuando la prueba sea correcta, pon el id de la tabla DATOS real:
   // 1Vy5PuzBZwBlg4r4mIK98eX0_NfDpTTRVkxvXL_tVGuw
-  SHEET_ID: '1qvY5JjvfrIzkXTO94HRPznlQw78gbPIJeF0SMSU_5pI',
+  SHEET_ID: '1Vy5PuzBZwBlg4r4mIK98eX0_NfDpTTRVkxvXL_tVGuw',   // tabla DATOS real
   PESTANA: 'Respuestas de formulario 1',
   PESTANA_FLOTA: 'FLOTA',
   PESTANA_AVISOS: 'Avisos libro',
@@ -73,7 +73,7 @@ const LB = {
   GRIS: '#6b7280',
   NOTA_AUTO: 'Automático',
   // Avisos por correo y corrección con enlace de un solo uso (26-dic-2026).
-  CORREOS: true,                       // false: no se envía ningún correo
+  CORREOS: false,                      // false: no se envía ningún correo
   DOMINIO: '@juntadeandalucia.es',     // solo se escribe a cuentas oficiales
   PESTANA_PILOTOS: 'PILOTOS',
   PESTANA_CORRECCIONES: 'Correcciones libro',
