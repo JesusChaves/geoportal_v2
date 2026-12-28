@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-28T13:47:43+01:00",
-  "n_misiones": 219,
+  "actualizado": "2026-12-28T13:52:31+01:00",
+  "n_misiones": 220,
   "crs": "EPSG:4326",
-  "huella": "08be9a2a97bd85ec672ae14844a1c42c16e01c33a8232ecaf89e2039746bb536"
+  "huella": "e99f79f7e214e15fd5fbbdf4a30fb2b56d8fbf5dcb02a78919370424328b0517"
  },
  "features": [
   {
@@ -43892,7 +43892,7 @@
     "pix4d_url": null,
     "zona_id": "z-las-navas-berrocal-jabali",
     "zona_nombre": "Las Navas - Berrocal (Jabalí)",
-    "zona_n": 3
+    "zona_n": 4
    }
   },
   {
@@ -44303,7 +44303,7 @@
     "pix4d_url": null,
     "zona_id": "z-las-navas-berrocal-jabali",
     "zona_nombre": "Las Navas - Berrocal (Jabalí)",
-    "zona_n": 3
+    "zona_n": 4
    }
   },
   {
@@ -44801,7 +44801,418 @@
     "pix4d_url": null,
     "zona_id": "z-las-navas-berrocal-jabali",
     "zona_nombre": "Las Navas - Berrocal (Jabalí)",
-    "zona_n": 3
+    "zona_n": 4
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261228T135202",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -5.967947,
+       37.806883
+      ],
+      [
+       -5.96755,
+       37.806872
+      ],
+      [
+       -5.967156,
+       37.80684
+      ],
+      [
+       -5.966765,
+       37.806785
+      ],
+      [
+       -5.96638,
+       37.806709
+      ],
+      [
+       -5.966003,
+       37.806613
+      ],
+      [
+       -5.965635,
+       37.806495
+      ],
+      [
+       -5.965278,
+       37.806358
+      ],
+      [
+       -5.964934,
+       37.806201
+      ],
+      [
+       -5.964606,
+       37.806026
+      ],
+      [
+       -5.964293,
+       37.805833
+      ],
+      [
+       -5.963998,
+       37.805623
+      ],
+      [
+       -5.963722,
+       37.805397
+      ],
+      [
+       -5.963467,
+       37.805157
+      ],
+      [
+       -5.963234,
+       37.804903
+      ],
+      [
+       -5.963024,
+       37.804638
+      ],
+      [
+       -5.962838,
+       37.804361
+      ],
+      [
+       -5.962676,
+       37.804074
+      ],
+      [
+       -5.962541,
+       37.80378
+      ],
+      [
+       -5.962431,
+       37.803478
+      ],
+      [
+       -5.962349,
+       37.803172
+      ],
+      [
+       -5.962294,
+       37.802861
+      ],
+      [
+       -5.962266,
+       37.802548
+      ],
+      [
+       -5.962266,
+       37.802235
+      ],
+      [
+       -5.962294,
+       37.801922
+      ],
+      [
+       -5.962349,
+       37.801612
+      ],
+      [
+       -5.962431,
+       37.801305
+      ],
+      [
+       -5.962541,
+       37.801004
+      ],
+      [
+       -5.962676,
+       37.800709
+      ],
+      [
+       -5.962838,
+       37.800423
+      ],
+      [
+       -5.963024,
+       37.800146
+      ],
+      [
+       -5.963234,
+       37.79988
+      ],
+      [
+       -5.963468,
+       37.799626
+      ],
+      [
+       -5.963723,
+       37.799386
+      ],
+      [
+       -5.963998,
+       37.799161
+      ],
+      [
+       -5.964293,
+       37.798951
+      ],
+      [
+       -5.964606,
+       37.798758
+      ],
+      [
+       -5.964935,
+       37.798583
+      ],
+      [
+       -5.965278,
+       37.798426
+      ],
+      [
+       -5.965635,
+       37.798289
+      ],
+      [
+       -5.966003,
+       37.798171
+      ],
+      [
+       -5.96638,
+       37.798074
+      ],
+      [
+       -5.966765,
+       37.797998
+      ],
+      [
+       -5.967156,
+       37.797944
+      ],
+      [
+       -5.967551,
+       37.797911
+      ],
+      [
+       -5.967947,
+       37.7979
+      ],
+      [
+       -5.968344,
+       37.797911
+      ],
+      [
+       -5.968738,
+       37.797944
+      ],
+      [
+       -5.969129,
+       37.797998
+      ],
+      [
+       -5.969514,
+       37.798074
+      ],
+      [
+       -5.969891,
+       37.798171
+      ],
+      [
+       -5.970259,
+       37.798289
+      ],
+      [
+       -5.970616,
+       37.798426
+      ],
+      [
+       -5.970959,
+       37.798583
+      ],
+      [
+       -5.971288,
+       37.798758
+      ],
+      [
+       -5.971601,
+       37.798951
+      ],
+      [
+       -5.971896,
+       37.799161
+      ],
+      [
+       -5.972171,
+       37.799386
+      ],
+      [
+       -5.972426,
+       37.799626
+      ],
+      [
+       -5.97266,
+       37.79988
+      ],
+      [
+       -5.97287,
+       37.800146
+      ],
+      [
+       -5.973056,
+       37.800423
+      ],
+      [
+       -5.973218,
+       37.800709
+      ],
+      [
+       -5.973353,
+       37.801004
+      ],
+      [
+       -5.973463,
+       37.801305
+      ],
+      [
+       -5.973545,
+       37.801612
+      ],
+      [
+       -5.9736,
+       37.801922
+      ],
+      [
+       -5.973628,
+       37.802235
+      ],
+      [
+       -5.973628,
+       37.802548
+      ],
+      [
+       -5.973601,
+       37.802861
+      ],
+      [
+       -5.973545,
+       37.803172
+      ],
+      [
+       -5.973463,
+       37.803478
+      ],
+      [
+       -5.973354,
+       37.80378
+      ],
+      [
+       -5.973218,
+       37.804074
+      ],
+      [
+       -5.973056,
+       37.804361
+      ],
+      [
+       -5.97287,
+       37.804638
+      ],
+      [
+       -5.97266,
+       37.804903
+      ],
+      [
+       -5.972427,
+       37.805157
+      ],
+      [
+       -5.972172,
+       37.805397
+      ],
+      [
+       -5.971896,
+       37.805623
+      ],
+      [
+       -5.971601,
+       37.805833
+      ],
+      [
+       -5.971289,
+       37.806026
+      ],
+      [
+       -5.97096,
+       37.806201
+      ],
+      [
+       -5.970616,
+       37.806358
+      ],
+      [
+       -5.970259,
+       37.806495
+      ],
+      [
+       -5.969891,
+       37.806613
+      ],
+      [
+       -5.969514,
+       37.806709
+      ],
+      [
+       -5.969129,
+       37.806785
+      ],
+      [
+       -5.968738,
+       37.80684
+      ],
+      [
+       -5.968344,
+       37.806872
+      ],
+      [
+       -5.967947,
+       37.806883
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261228T135202",
+    "nombre": "20261022_M07-T03_MANV",
+    "fecha": "2026-10-22",
+    "registrado": "2026-12-28T13:52:02+01:00",
+    "localidad": "Parcela M07 (Cinegeticas IR). Las Navas el Berrocal",
+    "municipio": "Almadén de la Plata",
+    "provincia": "Sevilla",
+    "descripcion": "Vuelo para la valoración de densidad de Jabalí en la Finca de las Navas - Berrocal con cámara IR. El muestreo incluye 20 parcelas de 78 ha para cubrir toda la finca (7.500 ha). Los vuelos se enmarcan en el proyecto FAUNET con el IREC y el equipo de cinegéticas de AMAYA, para la elaboración de un protocolo nacional para la localización de jabalíes para el control de sus poblaciones y posibles incidencias de peste porcina africana. Este vuelo corresponde a la cuadrícula M07.",
+    "taxon": "Jabalí (Sus scrofa)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Miguel Angel Navarro",
+    "dron": "DJI Matrice 4 Thermal 02",
+    "sensor": "IR + RGB",
+    "altura_m": 80.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 8.0,
+    "n_imagenes": 993,
+    "centroide": [
+     -5.967947,
+     37.802392
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 77.95,
+    "imagen_url": "https://drive.google.com/file/d/14rZUCSm87f9rKEL5Dzrd6oin6IKMyVR7/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/14rZUCSm87f9rKEL5Dzrd6oin6IKMyVR7=w480-rj",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/14rZUCSm87f9rKEL5Dzrd6oin6IKMyVR7=w1600-rj",
+    "pix4d_url": null,
+    "zona_id": "z-las-navas-berrocal-jabali",
+    "zona_nombre": "Las Navas - Berrocal (Jabalí)",
+    "zona_n": 4
    }
   },
   {

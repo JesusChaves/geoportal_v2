@@ -8,7 +8,7 @@ Repositorio de misiones aéreas con dron del operador **AMAYA** (departamento ID
 
 | Misiones | Superficie volada (suma) | Periodo | Última actualización |
 |---:|---:|---|---|
-| **219** | 16.641,4 ha | 15/09/2022 – 10/12/2026 | 28/12/2026 13:47 |
+| **220** | 16.719,3 ha | 15/09/2022 – 10/12/2026 | 28/12/2026 13:52 |
 
 ## Cómo funciona
 
@@ -35,15 +35,15 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 |---|---|---|
 | 10/12/2026 | [20261210](https://jesuschaves.github.io/geoportal_v2/#m=m20261224T002800) | Itálica |
 | 22/10/2026 | [Presa de Rules](https://jesuschaves.github.io/geoportal_v2/#m=m20261223T144509) | Presa pantano de Rules |
+| 22/10/2026 | [20261022_M07-T03_MANV](https://jesuschaves.github.io/geoportal_v2/#m=m20261228T135202) | Parcela M07 (Cinegeticas IR). Las Navas el Berrocal |
 | 21/10/2026 | [20261021_K05_T03_MANV](https://jesuschaves.github.io/geoportal_v2/#m=m20261228T132035) | Parcela K05 (Cinegeticas IR). Las Navas el Berrocal |
 | 20/10/2026 | [20261020_IR_Navas_B05](https://jesuschaves.github.io/geoportal_v2/#m=m20261215T103926) | Las Navas Berrocal |
-| 19/10/2026 | [20261019_G09-T03_MANV](https://jesuschaves.github.io/geoportal_v2/#m=m20261228T131600) | Parcela G09 (Cinegeticas IR). Las Navas el Berrocal |
 
 ### Por departamento
 
 | Departamento | Misiones |
 |---|---:|
-| IDi | 161 |
+| IDi | 162 |
 | UGC | 48 |
 | Cauces | 5 |
 | Oficina Proyectos | 3 |
@@ -53,7 +53,7 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 
 | Tipo de vuelo | Misiones |
 |---|---:|
-| Fotogrametria | 125 |
+| Fotogrametria | 126 |
 | Fotogrametria e inspeccion | 79 |
 | Inspeccion | 7 |
 | Fotogrametria y audiovisual | 4 |
@@ -66,7 +66,7 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 
 | Año | Misiones |
 |---|---:|
-| 2026 | 32 |
+| 2026 | 33 |
 | 2025 | 32 |
 | 2024 | 27 |
 | 2023 | 80 |
