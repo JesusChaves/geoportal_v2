@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-28T13:16:40+01:00",
+  "actualizado": "2026-12-28T13:21:17+01:00",
   "n_misiones": 218,
   "crs": "EPSG:4326",
-  "huella": "8984a5b4c7adc1e0f77d80f2440559859c909d4944bbd2151e6a387ed9290d75"
+  "huella": "eabc713ae9ff7587edaf61518d12ee3d83377901ab63b1c00e242ac64fa3b57c"
  },
  "features": [
   {
@@ -43984,7 +43984,7 @@
   },
   {
    "type": "Feature",
-   "id": "m20261228T125734",
+   "id": "m20261228T132035",
    "geometry": {
     "type": "Polygon",
     "coordinates": [
@@ -44357,10 +44357,10 @@
     ]
    },
    "properties": {
-    "id": "m20261228T125734",
+    "id": "m20261228T132035",
     "nombre": "20261021_K05_T03_MANV",
     "fecha": "2026-10-21",
-    "registrado": "2026-12-28T12:57:34+01:00",
+    "registrado": "2026-12-28T13:20:35+01:00",
     "localidad": "Parcela K05 (Cinegeticas IR). Las Navas el Berrocal",
     "municipio": "Almadén de la Plata",
     "provincia": "Sevilla",
@@ -44372,11 +44372,11 @@
     "piloto": "Miguel Angel Navarro",
     "dron": "DJI Matrice 4 Thermal 02",
     "sensor": "IR + RGB",
-    "altura_m": 100.0,
+    "altura_m": 80.0,
     "altura_min_m": null,
     "altura_max_m": null,
     "altura_nota": null,
-    "gsd_cm_px": 10.0,
+    "gsd_cm_px": 8.0,
     "n_imagenes": 1031,
     "centroide": [
      -5.993248,
@@ -44384,9 +44384,9 @@
     ],
     "centroide_origen": "hoja",
     "area_ha": 77.95,
-    "imagen_url": null,
-    "miniatura_url": null,
-    "imagen_grande_url": null,
+    "imagen_url": "https://drive.google.com/file/d/1y-J7yuimIYJEv-Xat2DJGZ7eFHaq84qU/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1y-J7yuimIYJEv-Xat2DJGZ7eFHaq84qU=w480-rj",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1y-J7yuimIYJEv-Xat2DJGZ7eFHaq84qU=w1600-rj",
     "pix4d_url": null,
     "zona_id": "z-las-navas-berrocal-jabali",
     "zona_nombre": "Las Navas - Berrocal (Jabalí)",
