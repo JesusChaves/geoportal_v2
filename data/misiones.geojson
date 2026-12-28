@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-28T00:24:18+01:00",
+  "actualizado": "2026-12-28T02:13:01+01:00",
   "n_misiones": 216,
   "crs": "EPSG:4326",
-  "huella": "0d68dfe3f7fbe3272d8e7ef1a750a82d5901efa41c83b381e998734f787609ab"
+  "huella": "7fe109a962b6c4f6acbb5aeda3bd415472d566ee1ba80e26d8624d733b161a4e"
  },
  "features": [
   {
@@ -12853,9 +12853,9 @@
     "miniatura_url": "https://lh3.googleusercontent.com/d/1wmCF9KhUPAAUJ8biQW2F2pAHIFJOQl2J=w480-rj",
     "imagen_grande_url": "https://lh3.googleusercontent.com/d/1wmCF9KhUPAAUJ8biQW2F2pAHIFJOQl2J=w1600-rj",
     "pix4d_url": "https://cloud.pix4d.com/dataset/1486246/map?shareToken=2a2c93bd-c1de-4d39-b58d-a3b8140f0980",
-    "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
-    "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
@@ -13363,7 +13363,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1505375/map?shareToken=948704bb-4eb1-4c63-9394-1a6747b2c8a6",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -15268,7 +15268,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1530435/map?shareToken=9dc914ab-dfb1-4c2d-813e-bd65a5c17129",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -17221,7 +17221,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1555025/map?shareToken=f64c03e3-4f2a-4a88-9273-875b68f4d55d",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -26520,7 +26520,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1790508/map?shareToken=e16ecb0f-d912-4b2b-8538-ac9d604ae6c9",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -26791,7 +26791,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1809232/map?shareToken=afe98ac5-e18b-423a-bc9d-769a058f7284",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -28280,7 +28280,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1837900/map?shareToken=85d90b86-23e1-411d-8271-7887cfbd615c",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -28794,7 +28794,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1852440/map?shareToken=50f2d4a3-b72a-4d22-8aa5-a9186e8f9045",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -29455,7 +29455,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/1875449/map?shareToken=ff4e1377-5b3f-49ec-a0f1-fd161c312ea7",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -30243,7 +30243,7 @@
     "pix4d_url": null,
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -30310,7 +30310,7 @@
     "pix4d_url": null,
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -32379,7 +32379,7 @@
     "pix4d_url": null,
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -32876,7 +32876,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/2226907/map?shareToken=a66d7663-2e72-4162-9ab5-5398808bf101",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -37953,7 +37953,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/2597779/map?shareToken=d6961742-bb03-4656-8352-d407a40b183b",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -38523,7 +38523,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/2609690/map?shareToken=fb734d92-6421-4f6b-93a6-aaf26d512cd9",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -40221,7 +40221,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/2651628/map?shareToken=9b39711a-d8db-4b86-951d-b2bb0a021871",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -40954,7 +40954,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/2701999/map?shareToken=4c56781a-5bb1-4b88-a438-dc55b4da6c76",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -43194,7 +43194,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/2773172/map?shareToken=3be841b0-e27e-4093-9f3c-e8dbfee19eb2",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
@@ -43481,7 +43481,7 @@
     "pix4d_url": "https://cloud.pix4d.com/dataset/2790349/map?shareToken=ab1c56f5-3412-4872-b997-14ca900ba85a",
     "zona_id": "z-isla-de-la-liebre-flamencos-mdo",
     "zona_nombre": "Isla de la Liebre (Flamencos) MDO",
-    "zona_n": 19
+    "zona_n": 18
    }
   },
   {
