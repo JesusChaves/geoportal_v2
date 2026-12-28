@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-28T13:21:17+01:00",
-  "n_misiones": 218,
+  "actualizado": "2026-12-28T13:47:43+01:00",
+  "n_misiones": 219,
   "crs": "EPSG:4326",
-  "huella": "eabc713ae9ff7587edaf61518d12ee3d83377901ab63b1c00e242ac64fa3b57c"
+  "huella": "08be9a2a97bd85ec672ae14844a1c42c16e01c33a8232ecaf89e2039746bb536"
  },
  "features": [
   {
@@ -43486,6 +43486,417 @@
   },
   {
    "type": "Feature",
+   "id": "m20261228T134713",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.059328,
+       37.801387
+      ],
+      [
+       -6.058931,
+       37.801376
+      ],
+      [
+       -6.058536,
+       37.801343
+      ],
+      [
+       -6.058146,
+       37.801289
+      ],
+      [
+       -6.057761,
+       37.801213
+      ],
+      [
+       -6.057383,
+       37.801116
+      ],
+      [
+       -6.057015,
+       37.800999
+      ],
+      [
+       -6.056659,
+       37.800861
+      ],
+      [
+       -6.056315,
+       37.800705
+      ],
+      [
+       -6.055986,
+       37.800529
+      ],
+      [
+       -6.055674,
+       37.800336
+      ],
+      [
+       -6.055379,
+       37.800126
+      ],
+      [
+       -6.055103,
+       37.799901
+      ],
+      [
+       -6.054848,
+       37.799661
+      ],
+      [
+       -6.054615,
+       37.799407
+      ],
+      [
+       -6.054405,
+       37.799141
+      ],
+      [
+       -6.054219,
+       37.798864
+      ],
+      [
+       -6.054057,
+       37.798578
+      ],
+      [
+       -6.053921,
+       37.798283
+      ],
+      [
+       -6.053812,
+       37.797982
+      ],
+      [
+       -6.05373,
+       37.797675
+      ],
+      [
+       -6.053674,
+       37.797365
+      ],
+      [
+       -6.053647,
+       37.797052
+      ],
+      [
+       -6.053647,
+       37.796739
+      ],
+      [
+       -6.053675,
+       37.796426
+      ],
+      [
+       -6.05373,
+       37.796115
+      ],
+      [
+       -6.053812,
+       37.795809
+      ],
+      [
+       -6.053922,
+       37.795507
+      ],
+      [
+       -6.054057,
+       37.795213
+      ],
+      [
+       -6.054219,
+       37.794926
+      ],
+      [
+       -6.054405,
+       37.79465
+      ],
+      [
+       -6.054615,
+       37.794384
+      ],
+      [
+       -6.054849,
+       37.79413
+      ],
+      [
+       -6.055104,
+       37.79389
+      ],
+      [
+       -6.055379,
+       37.793664
+      ],
+      [
+       -6.055674,
+       37.793455
+      ],
+      [
+       -6.055987,
+       37.793262
+      ],
+      [
+       -6.056316,
+       37.793086
+      ],
+      [
+       -6.056659,
+       37.79293
+      ],
+      [
+       -6.057016,
+       37.792792
+      ],
+      [
+       -6.057384,
+       37.792675
+      ],
+      [
+       -6.057761,
+       37.792578
+      ],
+      [
+       -6.058146,
+       37.792502
+      ],
+      [
+       -6.058537,
+       37.792448
+      ],
+      [
+       -6.058931,
+       37.792415
+      ],
+      [
+       -6.059328,
+       37.792404
+      ],
+      [
+       -6.059724,
+       37.792415
+      ],
+      [
+       -6.060119,
+       37.792448
+      ],
+      [
+       -6.060509,
+       37.792502
+      ],
+      [
+       -6.060894,
+       37.792578
+      ],
+      [
+       -6.061272,
+       37.792675
+      ],
+      [
+       -6.061639,
+       37.792792
+      ],
+      [
+       -6.061996,
+       37.79293
+      ],
+      [
+       -6.06234,
+       37.793086
+      ],
+      [
+       -6.062668,
+       37.793262
+      ],
+      [
+       -6.062981,
+       37.793455
+      ],
+      [
+       -6.063276,
+       37.793664
+      ],
+      [
+       -6.063552,
+       37.79389
+      ],
+      [
+       -6.063807,
+       37.79413
+      ],
+      [
+       -6.06404,
+       37.794384
+      ],
+      [
+       -6.06425,
+       37.79465
+      ],
+      [
+       -6.064436,
+       37.794926
+      ],
+      [
+       -6.064598,
+       37.795213
+      ],
+      [
+       -6.064733,
+       37.795507
+      ],
+      [
+       -6.064843,
+       37.795809
+      ],
+      [
+       -6.064925,
+       37.796115
+      ],
+      [
+       -6.064981,
+       37.796426
+      ],
+      [
+       -6.065008,
+       37.796739
+      ],
+      [
+       -6.065008,
+       37.797052
+      ],
+      [
+       -6.064981,
+       37.797365
+      ],
+      [
+       -6.064925,
+       37.797675
+      ],
+      [
+       -6.064843,
+       37.797982
+      ],
+      [
+       -6.064734,
+       37.798283
+      ],
+      [
+       -6.064598,
+       37.798578
+      ],
+      [
+       -6.064437,
+       37.798864
+      ],
+      [
+       -6.06425,
+       37.799141
+      ],
+      [
+       -6.06404,
+       37.799407
+      ],
+      [
+       -6.063807,
+       37.799661
+      ],
+      [
+       -6.063552,
+       37.799901
+      ],
+      [
+       -6.063276,
+       37.800126
+      ],
+      [
+       -6.062981,
+       37.800336
+      ],
+      [
+       -6.062669,
+       37.800529
+      ],
+      [
+       -6.06234,
+       37.800705
+      ],
+      [
+       -6.061996,
+       37.800861
+      ],
+      [
+       -6.06164,
+       37.800999
+      ],
+      [
+       -6.061272,
+       37.801116
+      ],
+      [
+       -6.060894,
+       37.801213
+      ],
+      [
+       -6.060509,
+       37.801289
+      ],
+      [
+       -6.060119,
+       37.801343
+      ],
+      [
+       -6.059724,
+       37.801376
+      ],
+      [
+       -6.059328,
+       37.801387
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261228T134713",
+    "nombre": "20261019_E08-T03_MANV",
+    "fecha": "2026-10-19",
+    "registrado": "2026-12-28T13:47:13+01:00",
+    "localidad": "Parcela E08 (Cinegeticas IR). Las Navas el Berrocal",
+    "municipio": "Almadén de la Plata",
+    "provincia": "Sevilla",
+    "descripcion": "Vuelo para la valoración de densidad de Jabalí en la Finca de las Navas - Berrocal con cámara IR. El muestreo incluye 20 parcelas de 78 ha para cubrir toda la finca (7.500 ha). Los vuelos se enmarcan en el proyecto FAUNET con el IREC y el equipo de cinegéticas de AMAYA, para la elaboración de un protocolo nacional para la localización de jabalíes para el control de sus poblaciones y posibles incidencias de peste porcina africana. Este vuelo corresponde a la cuadrícula E08.",
+    "taxon": "Jabalí (Sus scrofa)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Miguel Angel Navarro",
+    "dron": "DJI Matrice 4 Thermal 02",
+    "sensor": "IR + RGB",
+    "altura_m": 80.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 8.0,
+    "n_imagenes": 1005,
+    "centroide": [
+     -6.059328,
+     37.796896
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 77.95,
+    "imagen_url": "https://drive.google.com/file/d/1y2wCj2Uft4HPKu6BJqehI-Ustu49JXNU/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1y2wCj2Uft4HPKu6BJqehI-Ustu49JXNU=w480-rj",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1y2wCj2Uft4HPKu6BJqehI-Ustu49JXNU=w1600-rj",
+    "pix4d_url": null,
+    "zona_id": "z-las-navas-berrocal-jabali",
+    "zona_nombre": "Las Navas - Berrocal (Jabalí)",
+    "zona_n": 3
+   }
+  },
+  {
+   "type": "Feature",
    "id": "m20261228T131600",
    "geometry": {
     "type": "Polygon",
@@ -43892,7 +44303,7 @@
     "pix4d_url": null,
     "zona_id": "z-las-navas-berrocal-jabali",
     "zona_nombre": "Las Navas - Berrocal (Jabalí)",
-    "zona_n": 2
+    "zona_n": 3
    }
   },
   {
@@ -44390,7 +44801,7 @@
     "pix4d_url": null,
     "zona_id": "z-las-navas-berrocal-jabali",
     "zona_nombre": "Las Navas - Berrocal (Jabalí)",
-    "zona_n": 2
+    "zona_n": 3
    }
   },
   {
