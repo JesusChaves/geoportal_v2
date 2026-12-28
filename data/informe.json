@@ -1,38 +1,7 @@
 {
- "actualizado": "2026-12-28T02:13:01+01:00",
+ "actualizado": "2026-12-28T12:40:35+01:00",
  "filas": 216,
  "publicadas": 216,
  "rechazadas": [],
- "avisos": [
-  {
-   "fila": 189,
-   "nombre": "20230706_Guadalfeo_10",
-   "aviso": "el nombre lleva la fecha 20230706 pero FECHA es 2023-07-05"
-  },
-  {
-   "fila": 192,
-   "nombre": "01_Albuñuel_20230922",
-   "aviso": "el nombre lleva la fecha 20230922 pero FECHA es 2023-09-01"
-  },
-  {
-   "fila": 193,
-   "nombre": "02_Albuñuel_20230922",
-   "aviso": "el nombre lleva la fecha 20230922 pero FECHA es 2023-09-01"
-  },
-  {
-   "fila": 194,
-   "nombre": "03_Albuñuel_20230922",
-   "aviso": "el nombre lleva la fecha 20230922 pero FECHA es 2023-09-01"
-  },
-  {
-   "fila": 195,
-   "nombre": "04_Albuñol_20230922",
-   "aviso": "el nombre lleva la fecha 20230922 pero FECHA es 2023-09-01"
-  },
-  {
-   "fila": 211,
-   "nombre": "20230322_Primera_Palos_50m",
-   "aviso": "el nombre lleva la fecha 20230322 pero FECHA es 2023-06-22"
-  }
- ]
+ "avisos": []
 }

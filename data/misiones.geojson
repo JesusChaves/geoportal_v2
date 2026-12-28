@@ -3,10 +3,10 @@
  "metadata": {
   "titulo": "Misiones RPAS · Operador AMAYA",
   "contacto": "jesus.chaves.posadillo@juntadeandalucia.es",
-  "actualizado": "2026-12-28T02:13:01+01:00",
+  "actualizado": "2026-12-28T12:40:35+01:00",
   "n_misiones": 216,
   "crs": "EPSG:4326",
-  "huella": "7fe109a962b6c4f6acbb5aeda3bd415472d566ee1ba80e26d8624d733b161a4e"
+  "huella": "0d7217e1a2e76ceaa2ae122be516f18f38b7ba80804be7f111f97e1169a418af"
  },
  "features": [
   {
@@ -12097,6 +12097,165 @@
   },
   {
    "type": "Feature",
+   "id": "m20261223T180136",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.894957,
+       37.173592
+      ],
+      [
+       -6.895044,
+       37.173558
+      ],
+      [
+       -6.895139,
+       37.173475
+      ],
+      [
+       -6.89617,
+       37.172399
+      ],
+      [
+       -6.896473,
+       37.171992
+      ],
+      [
+       -6.896455,
+       37.171875
+      ],
+      [
+       -6.896378,
+       37.171744
+      ],
+      [
+       -6.895876,
+       37.171282
+      ],
+      [
+       -6.895616,
+       37.171089
+      ],
+      [
+       -6.895183,
+       37.170909
+      ],
+      [
+       -6.894976,
+       37.170868
+      ],
+      [
+       -6.894855,
+       37.170895
+      ],
+      [
+       -6.893946,
+       37.170971
+      ],
+      [
+       -6.893876,
+       37.171012
+      ],
+      [
+       -6.893859,
+       37.171433
+      ],
+      [
+       -6.893798,
+       37.171461
+      ],
+      [
+       -6.893435,
+       37.171454
+      ],
+      [
+       -6.893262,
+       37.171605
+      ],
+      [
+       -6.893175,
+       37.17175
+      ],
+      [
+       -6.892985,
+       37.171736
+      ],
+      [
+       -6.892967,
+       37.172109
+      ],
+      [
+       -6.892898,
+       37.17215
+      ],
+      [
+       -6.892751,
+       37.172164
+      ],
+      [
+       -6.892725,
+       37.17224
+      ],
+      [
+       -6.892699,
+       37.172812
+      ],
+      [
+       -6.893028,
+       37.173095
+      ],
+      [
+       -6.894066,
+       37.173516
+      ],
+      [
+       -6.894957,
+       37.173592
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T180136",
+    "nombre": "20230322_Primera_Palos_50m",
+    "fecha": "2023-03-22",
+    "registrado": "2026-12-23T18:01:36+01:00",
+    "localidad": "Laguna Primera de Palos",
+    "municipio": "Palos de la Frontera",
+    "provincia": "Huelva",
+    "descripcion": "Seguimiento de reproduccion de colonia mixta de garceras con especial atencion a la garcilla cangrejera.",
+    "taxon": "Garcilla cangrejera (Ardeola ralloides)",
+    "operador": "AMAYA",
+    "departamento": "IDi",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Jesus Chaves",
+    "dron": "DJI Mavic 3 Enterprise",
+    "sensor": "RGB",
+    "altura_m": 50.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 1.56,
+    "n_imagenes": 233,
+    "centroide": [
+     -6.894548,
+     37.17223
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 6.89,
+    "imagen_url": "https://drive.google.com/file/d/17EOClON4CrpCDZsNSGrD6R7J9KKpsin1/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/17EOClON4CrpCDZsNSGrD6R7J9KKpsin1=w480-rj",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/17EOClON4CrpCDZsNSGrD6R7J9KKpsin1=w1600-rj",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1555036/map?shareToken=8e75ec50-08ac-4a14-81f7-90a780286192",
+    "zona_id": "z-laguna-primera-de-palos",
+    "zona_nombre": "Laguna Primera de Palos",
+    "zona_n": 3
+   }
+  },
+  {
+   "type": "Feature",
    "id": "m20261222T112127",
    "geometry": {
     "type": "Polygon",
@@ -16952,165 +17111,6 @@
   },
   {
    "type": "Feature",
-   "id": "m20261223T180136",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -6.894957,
-       37.173592
-      ],
-      [
-       -6.895044,
-       37.173558
-      ],
-      [
-       -6.895139,
-       37.173475
-      ],
-      [
-       -6.89617,
-       37.172399
-      ],
-      [
-       -6.896473,
-       37.171992
-      ],
-      [
-       -6.896455,
-       37.171875
-      ],
-      [
-       -6.896378,
-       37.171744
-      ],
-      [
-       -6.895876,
-       37.171282
-      ],
-      [
-       -6.895616,
-       37.171089
-      ],
-      [
-       -6.895183,
-       37.170909
-      ],
-      [
-       -6.894976,
-       37.170868
-      ],
-      [
-       -6.894855,
-       37.170895
-      ],
-      [
-       -6.893946,
-       37.170971
-      ],
-      [
-       -6.893876,
-       37.171012
-      ],
-      [
-       -6.893859,
-       37.171433
-      ],
-      [
-       -6.893798,
-       37.171461
-      ],
-      [
-       -6.893435,
-       37.171454
-      ],
-      [
-       -6.893262,
-       37.171605
-      ],
-      [
-       -6.893175,
-       37.17175
-      ],
-      [
-       -6.892985,
-       37.171736
-      ],
-      [
-       -6.892967,
-       37.172109
-      ],
-      [
-       -6.892898,
-       37.17215
-      ],
-      [
-       -6.892751,
-       37.172164
-      ],
-      [
-       -6.892725,
-       37.17224
-      ],
-      [
-       -6.892699,
-       37.172812
-      ],
-      [
-       -6.893028,
-       37.173095
-      ],
-      [
-       -6.894066,
-       37.173516
-      ],
-      [
-       -6.894957,
-       37.173592
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "m20261223T180136",
-    "nombre": "20230322_Primera_Palos_50m",
-    "fecha": "2023-06-22",
-    "registrado": "2026-12-23T18:01:36+01:00",
-    "localidad": "Laguna Primera de Palos",
-    "municipio": "Palos de la Frontera",
-    "provincia": "Huelva",
-    "descripcion": "Seguimiento de reproduccion de colonia mixta de garceras con especial atencion a la garcilla cangrejera.",
-    "taxon": "Garcilla cangrejera (Ardeola ralloides)",
-    "operador": "AMAYA",
-    "departamento": "IDi",
-    "tipo_vuelo": "Fotogrametria",
-    "piloto": "Jesus Chaves",
-    "dron": "DJI Mavic 3 Enterprise",
-    "sensor": "RGB",
-    "altura_m": 50.0,
-    "altura_min_m": null,
-    "altura_max_m": null,
-    "altura_nota": null,
-    "gsd_cm_px": 1.56,
-    "n_imagenes": 233,
-    "centroide": [
-     -6.894548,
-     37.17223
-    ],
-    "centroide_origen": "hoja",
-    "area_ha": 6.89,
-    "imagen_url": "https://drive.google.com/file/d/17EOClON4CrpCDZsNSGrD6R7J9KKpsin1/view",
-    "miniatura_url": "https://lh3.googleusercontent.com/d/17EOClON4CrpCDZsNSGrD6R7J9KKpsin1=w480-rj",
-    "imagen_grande_url": "https://lh3.googleusercontent.com/d/17EOClON4CrpCDZsNSGrD6R7J9KKpsin1=w1600-rj",
-    "pix4d_url": "https://cloud.pix4d.com/dataset/1555036/map?shareToken=8e75ec50-08ac-4a14-81f7-90a780286192",
-    "zona_id": "z-laguna-primera-de-palos",
-    "zona_nombre": "Laguna Primera de Palos",
-    "zona_n": 3
-   }
-  },
-  {
-   "type": "Feature",
    "id": "m20261223T180137",
    "geometry": {
     "type": "Polygon",
@@ -18966,7 +18966,7 @@
    "properties": {
     "id": "m20261223T180045",
     "nombre": "20230706_Guadalfeo_10",
-    "fecha": "2023-07-05",
+    "fecha": "2023-07-06",
     "registrado": "2026-12-23T18:00:45+01:00",
     "localidad": "Rio Guadalfeo. Tramo 10",
     "municipio": "Vélez de Benaudalla",
@@ -23511,934 +23511,6 @@
   },
   {
    "type": "Feature",
-   "id": "m20261223T180048",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -3.202635,
-       36.788665
-      ],
-      [
-       -3.203002,
-       36.788509
-      ],
-      [
-       -3.203348,
-       36.788492
-      ],
-      [
-       -3.20337,
-       36.788371
-      ],
-      [
-       -3.203521,
-       36.78825
-      ],
-      [
-       -3.203586,
-       36.788094
-      ],
-      [
-       -3.203283,
-       36.787697
-      ],
-      [
-       -3.201578,
-       36.786451
-      ],
-      [
-       -3.199268,
-       36.785171
-      ],
-      [
-       -3.198641,
-       36.784738
-      ],
-      [
-       -3.197583,
-       36.784133
-      ],
-      [
-       -3.197368,
-       36.784063
-      ],
-      [
-       -3.195252,
-       36.7828
-      ],
-      [
-       -3.194129,
-       36.782177
-      ],
-      [
-       -3.193891,
-       36.782108
-      ],
-      [
-       -3.193481,
-       36.781831
-      ],
-      [
-       -3.1932,
-       36.78171
-      ],
-      [
-       -3.193071,
-       36.78171
-      ],
-      [
-       -3.192358,
-       36.782021
-      ],
-      [
-       -3.192293,
-       36.782281
-      ],
-      [
-       -3.192487,
-       36.782765
-      ],
-      [
-       -3.19307,
-       36.783301
-      ],
-      [
-       -3.193567,
-       36.783526
-      ],
-      [
-       -3.193912,
-       36.78382
-      ],
-      [
-       -3.194279,
-       36.783959
-      ],
-      [
-       -3.194452,
-       36.784132
-      ],
-      [
-       -3.195186,
-       36.784443
-      ],
-      [
-       -3.195791,
-       36.784893
-      ],
-      [
-       -3.196201,
-       36.785083
-      ],
-      [
-       -3.196568,
-       36.785395
-      ],
-      [
-       -3.196914,
-       36.785551
-      ],
-      [
-       -3.197453,
-       36.78607
-      ],
-      [
-       -3.19836,
-       36.786606
-      ],
-      [
-       -3.198792,
-       36.786606
-      ],
-      [
-       -3.199958,
-       36.787246
-      ],
-      [
-       -3.200433,
-       36.787315
-      ],
-      [
-       -3.200498,
-       36.787385
-      ],
-      [
-       -3.200476,
-       36.787558
-      ],
-      [
-       -3.200562,
-       36.787661
-      ],
-      [
-       -3.201059,
-       36.787852
-      ],
-      [
-       -3.20134,
-       36.788129
-      ],
-      [
-       -3.201772,
-       36.788336
-      ],
-      [
-       -3.201987,
-       36.788526
-      ],
-      [
-       -3.20229,
-       36.78863
-      ],
-      [
-       -3.202635,
-       36.788665
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "m20261223T180048",
-    "nombre": "01_Albuñuel_20230922",
-    "fecha": "2023-09-01",
-    "registrado": "2026-12-23T18:00:48+01:00",
-    "localidad": "Rambla de Albuñol",
-    "municipio": "Albuñol",
-    "provincia": "Granada",
-    "descripcion": "Vuelo fotogrametrico para verificacion de FFEE en la obra de limpieza de cauces de la rambla del Albuñol por parte de la UGC de AMAYA",
-    "taxon": null,
-    "operador": "AMAYA",
-    "departamento": "UGC",
-    "tipo_vuelo": "Fotogrametria",
-    "piloto": "Mar Martínez",
-    "dron": "DJI Phantom 4 RTK",
-    "sensor": "RGB",
-    "altura_m": 120.0,
-    "altura_min_m": null,
-    "altura_max_m": null,
-    "altura_nota": null,
-    "gsd_cm_px": 4.4,
-    "n_imagenes": 343,
-    "centroide": [
-     -3.197862,
-     36.785215
-    ],
-    "centroide_origen": "hoja",
-    "area_ha": 18.15,
-    "imagen_url": "https://drive.google.com/file/d/1M-ayleXdyDeneLYDdH2j6Z3eQQfztL7d/view",
-    "miniatura_url": "https://lh3.googleusercontent.com/d/1M-ayleXdyDeneLYDdH2j6Z3eQQfztL7d=w480-rj",
-    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1M-ayleXdyDeneLYDdH2j6Z3eQQfztL7d=w1600-rj",
-    "pix4d_url": "https://cloud.pix4d.com/dataset/1641293/map?shareToken=d69fe8ba-f482-41ab-a199-860f4ac702aa",
-    "zona_id": null,
-    "zona_nombre": null,
-    "zona_n": null
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "m20261223T180049",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -3.192824,
-       36.78304
-      ],
-      [
-       -3.193335,
-       36.78258
-      ],
-      [
-       -3.193377,
-       36.78246
-      ],
-      [
-       -3.193144,
-       36.781727
-      ],
-      [
-       -3.19291,
-       36.78154
-      ],
-      [
-       -3.192676,
-       36.781455
-      ],
-      [
-       -3.192505,
-       36.781233
-      ],
-      [
-       -3.192186,
-       36.780977
-      ],
-      [
-       -3.191867,
-       36.780858
-      ],
-      [
-       -3.191505,
-       36.780602
-      ],
-      [
-       -3.190952,
-       36.78038
-      ],
-      [
-       -3.190292,
-       36.77992
-      ],
-      [
-       -3.189888,
-       36.779749
-      ],
-      [
-       -3.189484,
-       36.779443
-      ],
-      [
-       -3.188952,
-       36.779187
-      ],
-      [
-       -3.188569,
-       36.778795
-      ],
-      [
-       -3.188314,
-       36.778641
-      ],
-      [
-       -3.188101,
-       36.778368
-      ],
-      [
-       -3.187569,
-       36.777959
-      ],
-      [
-       -3.187399,
-       36.777652
-      ],
-      [
-       -3.187186,
-       36.777465
-      ],
-      [
-       -3.187144,
-       36.777328
-      ],
-      [
-       -3.186676,
-       36.776919
-      ],
-      [
-       -3.186484,
-       36.776527
-      ],
-      [
-       -3.186144,
-       36.776237
-      ],
-      [
-       -3.18591,
-       36.776203
-      ],
-      [
-       -3.185207,
-       36.77639
-      ],
-      [
-       -3.185101,
-       36.776493
-      ],
-      [
-       -3.185101,
-       36.776697
-      ],
-      [
-       -3.185314,
-       36.777294
-      ],
-      [
-       -3.185462,
-       36.777464
-      ],
-      [
-       -3.185441,
-       36.777652
-      ],
-      [
-       -3.185781,
-       36.778112
-      ],
-      [
-       -3.186037,
-       36.77859
-      ],
-      [
-       -3.186292,
-       36.778862
-      ],
-      [
-       -3.186547,
-       36.779033
-      ],
-      [
-       -3.186654,
-       36.779254
-      ],
-      [
-       -3.187058,
-       36.779681
-      ],
-      [
-       -3.187271,
-       36.779766
-      ],
-      [
-       -3.187654,
-       36.78009
-      ],
-      [
-       -3.187696,
-       36.780192
-      ],
-      [
-       -3.187994,
-       36.780277
-      ],
-      [
-       -3.188271,
-       36.780533
-      ],
-      [
-       -3.188717,
-       36.780738
-      ],
-      [
-       -3.189909,
-       36.781488
-      ],
-      [
-       -3.190122,
-       36.781556
-      ],
-      [
-       -3.191015,
-       36.78217
-      ],
-      [
-       -3.191441,
-       36.782358
-      ],
-      [
-       -3.192505,
-       36.782989
-      ],
-      [
-       -3.192824,
-       36.78304
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "m20261223T180049",
-    "nombre": "02_Albuñuel_20230922",
-    "fecha": "2023-09-01",
-    "registrado": "2026-12-23T18:00:49+01:00",
-    "localidad": "Rambla de Albuñol",
-    "municipio": "Albuñol",
-    "provincia": "Granada",
-    "descripcion": "Vuelo fotogrametrico para verificacion de FFEE en la obra de limpieza de cauces de la rambla del Albuñol por parte de la UGC de AMAYA",
-    "taxon": null,
-    "operador": "AMAYA",
-    "departamento": "UGC",
-    "tipo_vuelo": "Fotogrametria",
-    "piloto": "Mar Martínez",
-    "dron": "DJI Phantom 4 RTK",
-    "sensor": "RGB",
-    "altura_m": 120.0,
-    "altura_min_m": null,
-    "altura_max_m": null,
-    "altura_nota": null,
-    "gsd_cm_px": 4.4,
-    "n_imagenes": 254,
-    "centroide": [
-     -3.189027,
-     36.779812
-    ],
-    "centroide_origen": "hoja",
-    "area_ha": 14.73,
-    "imagen_url": "https://drive.google.com/file/d/1h7ATSBz5wZ57KfxT6Lhf9-SI6Ru08UiQ/view",
-    "miniatura_url": "https://lh3.googleusercontent.com/d/1h7ATSBz5wZ57KfxT6Lhf9-SI6Ru08UiQ=w480-rj",
-    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1h7ATSBz5wZ57KfxT6Lhf9-SI6Ru08UiQ=w1600-rj",
-    "pix4d_url": "https://cloud.pix4d.com/dataset/1642196/map?shareToken=c7742053-e3d5-4d3f-8554-79c135233c73",
-    "zona_id": null,
-    "zona_nombre": null,
-    "zona_n": null
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "m20261223T180050",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -3.185702,
-       36.777864
-      ],
-      [
-       -3.186,
-       36.777785
-      ],
-      [
-       -3.186372,
-       36.777576
-      ],
-      [
-       -3.186421,
-       36.777527
-      ],
-      [
-       -3.186421,
-       36.777358
-      ],
-      [
-       -3.186161,
-       36.77704
-      ],
-      [
-       -3.186074,
-       36.776841
-      ],
-      [
-       -3.185988,
-       36.776434
-      ],
-      [
-       -3.186013,
-       36.776275
-      ],
-      [
-       -3.185839,
-       36.775808
-      ],
-      [
-       -3.18569,
-       36.77557
-      ],
-      [
-       -3.18569,
-       36.775272
-      ],
-      [
-       -3.185492,
-       36.775192
-      ],
-      [
-       -3.185331,
-       36.774963
-      ],
-      [
-       -3.185182,
-       36.774963
-      ],
-      [
-       -3.185095,
-       36.774924
-      ],
-      [
-       -3.184922,
-       36.774506
-      ],
-      [
-       -3.184624,
-       36.774089
-      ],
-      [
-       -3.184351,
-       36.77393
-      ],
-      [
-       -3.184091,
-       36.773712
-      ],
-      [
-       -3.183955,
-       36.773711
-      ],
-      [
-       -3.183905,
-       36.773731
-      ],
-      [
-       -3.183893,
-       36.773831
-      ],
-      [
-       -3.183843,
-       36.77388
-      ],
-      [
-       -3.183446,
-       36.774019
-      ],
-      [
-       -3.183186,
-       36.774248
-      ],
-      [
-       -3.183185,
-       36.774446
-      ],
-      [
-       -3.18326,
-       36.774814
-      ],
-      [
-       -3.183421,
-       36.77541
-      ],
-      [
-       -3.183644,
-       36.775639
-      ],
-      [
-       -3.183669,
-       36.775738
-      ],
-      [
-       -3.183904,
-       36.776036
-      ],
-      [
-       -3.18409,
-       36.776106
-      ],
-      [
-       -3.184152,
-       36.776344
-      ],
-      [
-       -3.184239,
-       36.776453
-      ],
-      [
-       -3.184388,
-       36.776543
-      ],
-      [
-       -3.18471,
-       36.77704
-      ],
-      [
-       -3.184809,
-       36.777119
-      ],
-      [
-       -3.185032,
-       36.777189
-      ],
-      [
-       -3.185057,
-       36.777308
-      ],
-      [
-       -3.185293,
-       36.777616
-      ],
-      [
-       -3.18559,
-       36.777834
-      ],
-      [
-       -3.185702,
-       36.777864
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "m20261223T180050",
-    "nombre": "03_Albuñuel_20230922",
-    "fecha": "2023-09-01",
-    "registrado": "2026-12-23T18:00:50+01:00",
-    "localidad": "Rambla de Albuñol",
-    "municipio": "Albuñol",
-    "provincia": "Granada",
-    "descripcion": "Vuelo fotogrametrico para verificacion de FFEE en la obra de limpieza de cauces de la rambla del Albuñol por parte de la UGC de AMAYA",
-    "taxon": null,
-    "operador": "AMAYA",
-    "departamento": "UGC",
-    "tipo_vuelo": "Fotogrametria",
-    "piloto": "Mar Martínez",
-    "dron": "DJI Phantom 4 RTK",
-    "sensor": "RGB",
-    "altura_m": 120.0,
-    "altura_min_m": null,
-    "altura_max_m": null,
-    "altura_nota": null,
-    "gsd_cm_px": 4.4,
-    "n_imagenes": 98,
-    "centroide": [
-     -3.184763,
-     36.775745
-    ],
-    "centroide_origen": "hoja",
-    "area_ha": 6.46,
-    "imagen_url": "https://drive.google.com/file/d/1MrrSo4eFkhnRzkR2E5I3ON7ocTVcekt6/view",
-    "miniatura_url": "https://lh3.googleusercontent.com/d/1MrrSo4eFkhnRzkR2E5I3ON7ocTVcekt6=w480-rj",
-    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1MrrSo4eFkhnRzkR2E5I3ON7ocTVcekt6=w1600-rj",
-    "pix4d_url": "https://cloud.pix4d.com/dataset/1642263/map?shareToken=a986c3e3-3a61-4e82-be33-eb5932ecbbda",
-    "zona_id": null,
-    "zona_nombre": null,
-    "zona_n": null
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "m20261223T180051",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -3.183644,
-       36.774636
-      ],
-      [
-       -3.18395,
-       36.774544
-      ],
-      [
-       -3.184371,
-       36.774207
-      ],
-      [
-       -3.184371,
-       36.773993
-      ],
-      [
-       -3.184065,
-       36.773565
-      ],
-      [
-       -3.184218,
-       36.773075
-      ],
-      [
-       -3.18418,
-       36.771697
-      ],
-      [
-       -3.184524,
-       36.771085
-      ],
-      [
-       -3.184563,
-       36.770381
-      ],
-      [
-       -3.184907,
-       36.769677
-      ],
-      [
-       -3.184869,
-       36.769156
-      ],
-      [
-       -3.18506,
-       36.768911
-      ],
-      [
-       -3.185061,
-       36.76784
-      ],
-      [
-       -3.185519,
-       36.767411
-      ],
-      [
-       -3.185672,
-       36.76686
-      ],
-      [
-       -3.18594,
-       36.766524
-      ],
-      [
-       -3.186055,
-       36.766126
-      ],
-      [
-       -3.186017,
-       36.765544
-      ],
-      [
-       -3.18617,
-       36.76533
-      ],
-      [
-       -3.186132,
-       36.76484
-      ],
-      [
-       -3.185903,
-       36.764381
-      ],
-      [
-       -3.185903,
-       36.763584
-      ],
-      [
-       -3.185292,
-       36.762788
-      ],
-      [
-       -3.184566,
-       36.762298
-      ],
-      [
-       -3.184069,
-       36.762359
-      ],
-      [
-       -3.18361,
-       36.762696
-      ],
-      [
-       -3.18361,
-       36.763155
-      ],
-      [
-       -3.184145,
-       36.763798
-      ],
-      [
-       -3.184221,
-       36.764135
-      ],
-      [
-       -3.184603,
-       36.764717
-      ],
-      [
-       -3.18445,
-       36.765084
-      ],
-      [
-       -3.184564,
-       36.765697
-      ],
-      [
-       -3.184067,
-       36.766309
-      ],
-      [
-       -3.183876,
-       36.766982
-      ],
-      [
-       -3.183532,
-       36.767564
-      ],
-      [
-       -3.183455,
-       36.768299
-      ],
-      [
-       -3.183188,
-       36.768789
-      ],
-      [
-       -3.183149,
-       36.769493
-      ],
-      [
-       -3.18292,
-       36.769829
-      ],
-      [
-       -3.182805,
-       36.770319
-      ],
-      [
-       -3.182805,
-       36.771023
-      ],
-      [
-       -3.182537,
-       36.771329
-      ],
-      [
-       -3.182499,
-       36.771666
-      ],
-      [
-       -3.182498,
-       36.772585
-      ],
-      [
-       -3.182842,
-       36.77433
-      ],
-      [
-       -3.183147,
-       36.774575
-      ],
-      [
-       -3.183644,
-       36.774636
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "m20261223T180051",
-    "nombre": "04_Albuñol_20230922",
-    "fecha": "2023-09-01",
-    "registrado": "2026-12-23T18:00:51+01:00",
-    "localidad": "Rambla de Albuñol",
-    "municipio": "Albuñol",
-    "provincia": "Granada",
-    "descripcion": "Vuelo fotogrametrico para verificacion de FFEE en la obra de limpieza de cauces de la rambla del Albuñol por parte de la UGC de AMAYA",
-    "taxon": null,
-    "operador": "AMAYA",
-    "departamento": "UGC",
-    "tipo_vuelo": "Fotogrametria",
-    "piloto": "Mar Martínez",
-    "dron": "DJI Phantom 4 RTK",
-    "sensor": "RGB",
-    "altura_m": 120.0,
-    "altura_min_m": null,
-    "altura_max_m": null,
-    "altura_nota": null,
-    "gsd_cm_px": 4.4,
-    "n_imagenes": 364,
-    "centroide": [
-     -3.184246,
-     36.768413
-    ],
-    "centroide_origen": "hoja",
-    "area_ha": 20.29,
-    "imagen_url": "https://drive.google.com/file/d/1PlU-IEzmw6heW5qdKCjddk0w38K4-WjM/view",
-    "miniatura_url": "https://lh3.googleusercontent.com/d/1PlU-IEzmw6heW5qdKCjddk0w38K4-WjM=w480-rj",
-    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1PlU-IEzmw6heW5qdKCjddk0w38K4-WjM=w1600-rj",
-    "pix4d_url": "https://cloud.pix4d.com/dataset/1642288/map?shareToken=0333b400-7145-4ada-ba34-a210b613b126",
-    "zona_id": null,
-    "zona_nombre": null,
-    "zona_n": null
-   }
-  },
-  {
-   "type": "Feature",
    "id": "m20261223T180141",
    "geometry": {
     "type": "Polygon",
@@ -25303,6 +24375,934 @@
     "zona_id": "z-sierra-nevada-flora-altas-cumbres",
     "zona_nombre": "Sierra Nevada. Flora Altas Cumbres",
     "zona_n": 7
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T180048",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.202635,
+       36.788665
+      ],
+      [
+       -3.203002,
+       36.788509
+      ],
+      [
+       -3.203348,
+       36.788492
+      ],
+      [
+       -3.20337,
+       36.788371
+      ],
+      [
+       -3.203521,
+       36.78825
+      ],
+      [
+       -3.203586,
+       36.788094
+      ],
+      [
+       -3.203283,
+       36.787697
+      ],
+      [
+       -3.201578,
+       36.786451
+      ],
+      [
+       -3.199268,
+       36.785171
+      ],
+      [
+       -3.198641,
+       36.784738
+      ],
+      [
+       -3.197583,
+       36.784133
+      ],
+      [
+       -3.197368,
+       36.784063
+      ],
+      [
+       -3.195252,
+       36.7828
+      ],
+      [
+       -3.194129,
+       36.782177
+      ],
+      [
+       -3.193891,
+       36.782108
+      ],
+      [
+       -3.193481,
+       36.781831
+      ],
+      [
+       -3.1932,
+       36.78171
+      ],
+      [
+       -3.193071,
+       36.78171
+      ],
+      [
+       -3.192358,
+       36.782021
+      ],
+      [
+       -3.192293,
+       36.782281
+      ],
+      [
+       -3.192487,
+       36.782765
+      ],
+      [
+       -3.19307,
+       36.783301
+      ],
+      [
+       -3.193567,
+       36.783526
+      ],
+      [
+       -3.193912,
+       36.78382
+      ],
+      [
+       -3.194279,
+       36.783959
+      ],
+      [
+       -3.194452,
+       36.784132
+      ],
+      [
+       -3.195186,
+       36.784443
+      ],
+      [
+       -3.195791,
+       36.784893
+      ],
+      [
+       -3.196201,
+       36.785083
+      ],
+      [
+       -3.196568,
+       36.785395
+      ],
+      [
+       -3.196914,
+       36.785551
+      ],
+      [
+       -3.197453,
+       36.78607
+      ],
+      [
+       -3.19836,
+       36.786606
+      ],
+      [
+       -3.198792,
+       36.786606
+      ],
+      [
+       -3.199958,
+       36.787246
+      ],
+      [
+       -3.200433,
+       36.787315
+      ],
+      [
+       -3.200498,
+       36.787385
+      ],
+      [
+       -3.200476,
+       36.787558
+      ],
+      [
+       -3.200562,
+       36.787661
+      ],
+      [
+       -3.201059,
+       36.787852
+      ],
+      [
+       -3.20134,
+       36.788129
+      ],
+      [
+       -3.201772,
+       36.788336
+      ],
+      [
+       -3.201987,
+       36.788526
+      ],
+      [
+       -3.20229,
+       36.78863
+      ],
+      [
+       -3.202635,
+       36.788665
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T180048",
+    "nombre": "01_Albuñuel_20230922",
+    "fecha": "2023-09-22",
+    "registrado": "2026-12-23T18:00:48+01:00",
+    "localidad": "Rambla de Albuñol",
+    "municipio": "Albuñol",
+    "provincia": "Granada",
+    "descripcion": "Vuelo fotogrametrico para verificacion de FFEE en la obra de limpieza de cauces de la rambla del Albuñol por parte de la UGC de AMAYA",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Phantom 4 RTK",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 4.4,
+    "n_imagenes": 343,
+    "centroide": [
+     -3.197862,
+     36.785215
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 18.15,
+    "imagen_url": "https://drive.google.com/file/d/1M-ayleXdyDeneLYDdH2j6Z3eQQfztL7d/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1M-ayleXdyDeneLYDdH2j6Z3eQQfztL7d=w480-rj",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1M-ayleXdyDeneLYDdH2j6Z3eQQfztL7d=w1600-rj",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1641293/map?shareToken=d69fe8ba-f482-41ab-a199-860f4ac702aa",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T180049",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.192824,
+       36.78304
+      ],
+      [
+       -3.193335,
+       36.78258
+      ],
+      [
+       -3.193377,
+       36.78246
+      ],
+      [
+       -3.193144,
+       36.781727
+      ],
+      [
+       -3.19291,
+       36.78154
+      ],
+      [
+       -3.192676,
+       36.781455
+      ],
+      [
+       -3.192505,
+       36.781233
+      ],
+      [
+       -3.192186,
+       36.780977
+      ],
+      [
+       -3.191867,
+       36.780858
+      ],
+      [
+       -3.191505,
+       36.780602
+      ],
+      [
+       -3.190952,
+       36.78038
+      ],
+      [
+       -3.190292,
+       36.77992
+      ],
+      [
+       -3.189888,
+       36.779749
+      ],
+      [
+       -3.189484,
+       36.779443
+      ],
+      [
+       -3.188952,
+       36.779187
+      ],
+      [
+       -3.188569,
+       36.778795
+      ],
+      [
+       -3.188314,
+       36.778641
+      ],
+      [
+       -3.188101,
+       36.778368
+      ],
+      [
+       -3.187569,
+       36.777959
+      ],
+      [
+       -3.187399,
+       36.777652
+      ],
+      [
+       -3.187186,
+       36.777465
+      ],
+      [
+       -3.187144,
+       36.777328
+      ],
+      [
+       -3.186676,
+       36.776919
+      ],
+      [
+       -3.186484,
+       36.776527
+      ],
+      [
+       -3.186144,
+       36.776237
+      ],
+      [
+       -3.18591,
+       36.776203
+      ],
+      [
+       -3.185207,
+       36.77639
+      ],
+      [
+       -3.185101,
+       36.776493
+      ],
+      [
+       -3.185101,
+       36.776697
+      ],
+      [
+       -3.185314,
+       36.777294
+      ],
+      [
+       -3.185462,
+       36.777464
+      ],
+      [
+       -3.185441,
+       36.777652
+      ],
+      [
+       -3.185781,
+       36.778112
+      ],
+      [
+       -3.186037,
+       36.77859
+      ],
+      [
+       -3.186292,
+       36.778862
+      ],
+      [
+       -3.186547,
+       36.779033
+      ],
+      [
+       -3.186654,
+       36.779254
+      ],
+      [
+       -3.187058,
+       36.779681
+      ],
+      [
+       -3.187271,
+       36.779766
+      ],
+      [
+       -3.187654,
+       36.78009
+      ],
+      [
+       -3.187696,
+       36.780192
+      ],
+      [
+       -3.187994,
+       36.780277
+      ],
+      [
+       -3.188271,
+       36.780533
+      ],
+      [
+       -3.188717,
+       36.780738
+      ],
+      [
+       -3.189909,
+       36.781488
+      ],
+      [
+       -3.190122,
+       36.781556
+      ],
+      [
+       -3.191015,
+       36.78217
+      ],
+      [
+       -3.191441,
+       36.782358
+      ],
+      [
+       -3.192505,
+       36.782989
+      ],
+      [
+       -3.192824,
+       36.78304
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T180049",
+    "nombre": "02_Albuñuel_20230922",
+    "fecha": "2023-09-22",
+    "registrado": "2026-12-23T18:00:49+01:00",
+    "localidad": "Rambla de Albuñol",
+    "municipio": "Albuñol",
+    "provincia": "Granada",
+    "descripcion": "Vuelo fotogrametrico para verificacion de FFEE en la obra de limpieza de cauces de la rambla del Albuñol por parte de la UGC de AMAYA",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Phantom 4 RTK",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 4.4,
+    "n_imagenes": 254,
+    "centroide": [
+     -3.189027,
+     36.779812
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 14.73,
+    "imagen_url": "https://drive.google.com/file/d/1h7ATSBz5wZ57KfxT6Lhf9-SI6Ru08UiQ/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1h7ATSBz5wZ57KfxT6Lhf9-SI6Ru08UiQ=w480-rj",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1h7ATSBz5wZ57KfxT6Lhf9-SI6Ru08UiQ=w1600-rj",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1642196/map?shareToken=c7742053-e3d5-4d3f-8554-79c135233c73",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T180050",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.185702,
+       36.777864
+      ],
+      [
+       -3.186,
+       36.777785
+      ],
+      [
+       -3.186372,
+       36.777576
+      ],
+      [
+       -3.186421,
+       36.777527
+      ],
+      [
+       -3.186421,
+       36.777358
+      ],
+      [
+       -3.186161,
+       36.77704
+      ],
+      [
+       -3.186074,
+       36.776841
+      ],
+      [
+       -3.185988,
+       36.776434
+      ],
+      [
+       -3.186013,
+       36.776275
+      ],
+      [
+       -3.185839,
+       36.775808
+      ],
+      [
+       -3.18569,
+       36.77557
+      ],
+      [
+       -3.18569,
+       36.775272
+      ],
+      [
+       -3.185492,
+       36.775192
+      ],
+      [
+       -3.185331,
+       36.774963
+      ],
+      [
+       -3.185182,
+       36.774963
+      ],
+      [
+       -3.185095,
+       36.774924
+      ],
+      [
+       -3.184922,
+       36.774506
+      ],
+      [
+       -3.184624,
+       36.774089
+      ],
+      [
+       -3.184351,
+       36.77393
+      ],
+      [
+       -3.184091,
+       36.773712
+      ],
+      [
+       -3.183955,
+       36.773711
+      ],
+      [
+       -3.183905,
+       36.773731
+      ],
+      [
+       -3.183893,
+       36.773831
+      ],
+      [
+       -3.183843,
+       36.77388
+      ],
+      [
+       -3.183446,
+       36.774019
+      ],
+      [
+       -3.183186,
+       36.774248
+      ],
+      [
+       -3.183185,
+       36.774446
+      ],
+      [
+       -3.18326,
+       36.774814
+      ],
+      [
+       -3.183421,
+       36.77541
+      ],
+      [
+       -3.183644,
+       36.775639
+      ],
+      [
+       -3.183669,
+       36.775738
+      ],
+      [
+       -3.183904,
+       36.776036
+      ],
+      [
+       -3.18409,
+       36.776106
+      ],
+      [
+       -3.184152,
+       36.776344
+      ],
+      [
+       -3.184239,
+       36.776453
+      ],
+      [
+       -3.184388,
+       36.776543
+      ],
+      [
+       -3.18471,
+       36.77704
+      ],
+      [
+       -3.184809,
+       36.777119
+      ],
+      [
+       -3.185032,
+       36.777189
+      ],
+      [
+       -3.185057,
+       36.777308
+      ],
+      [
+       -3.185293,
+       36.777616
+      ],
+      [
+       -3.18559,
+       36.777834
+      ],
+      [
+       -3.185702,
+       36.777864
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T180050",
+    "nombre": "03_Albuñuel_20230922",
+    "fecha": "2023-09-22",
+    "registrado": "2026-12-23T18:00:50+01:00",
+    "localidad": "Rambla de Albuñol",
+    "municipio": "Albuñol",
+    "provincia": "Granada",
+    "descripcion": "Vuelo fotogrametrico para verificacion de FFEE en la obra de limpieza de cauces de la rambla del Albuñol por parte de la UGC de AMAYA",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Phantom 4 RTK",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 4.4,
+    "n_imagenes": 98,
+    "centroide": [
+     -3.184763,
+     36.775745
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 6.46,
+    "imagen_url": "https://drive.google.com/file/d/1MrrSo4eFkhnRzkR2E5I3ON7ocTVcekt6/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1MrrSo4eFkhnRzkR2E5I3ON7ocTVcekt6=w480-rj",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1MrrSo4eFkhnRzkR2E5I3ON7ocTVcekt6=w1600-rj",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1642263/map?shareToken=a986c3e3-3a61-4e82-be33-eb5932ecbbda",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m20261223T180051",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.183644,
+       36.774636
+      ],
+      [
+       -3.18395,
+       36.774544
+      ],
+      [
+       -3.184371,
+       36.774207
+      ],
+      [
+       -3.184371,
+       36.773993
+      ],
+      [
+       -3.184065,
+       36.773565
+      ],
+      [
+       -3.184218,
+       36.773075
+      ],
+      [
+       -3.18418,
+       36.771697
+      ],
+      [
+       -3.184524,
+       36.771085
+      ],
+      [
+       -3.184563,
+       36.770381
+      ],
+      [
+       -3.184907,
+       36.769677
+      ],
+      [
+       -3.184869,
+       36.769156
+      ],
+      [
+       -3.18506,
+       36.768911
+      ],
+      [
+       -3.185061,
+       36.76784
+      ],
+      [
+       -3.185519,
+       36.767411
+      ],
+      [
+       -3.185672,
+       36.76686
+      ],
+      [
+       -3.18594,
+       36.766524
+      ],
+      [
+       -3.186055,
+       36.766126
+      ],
+      [
+       -3.186017,
+       36.765544
+      ],
+      [
+       -3.18617,
+       36.76533
+      ],
+      [
+       -3.186132,
+       36.76484
+      ],
+      [
+       -3.185903,
+       36.764381
+      ],
+      [
+       -3.185903,
+       36.763584
+      ],
+      [
+       -3.185292,
+       36.762788
+      ],
+      [
+       -3.184566,
+       36.762298
+      ],
+      [
+       -3.184069,
+       36.762359
+      ],
+      [
+       -3.18361,
+       36.762696
+      ],
+      [
+       -3.18361,
+       36.763155
+      ],
+      [
+       -3.184145,
+       36.763798
+      ],
+      [
+       -3.184221,
+       36.764135
+      ],
+      [
+       -3.184603,
+       36.764717
+      ],
+      [
+       -3.18445,
+       36.765084
+      ],
+      [
+       -3.184564,
+       36.765697
+      ],
+      [
+       -3.184067,
+       36.766309
+      ],
+      [
+       -3.183876,
+       36.766982
+      ],
+      [
+       -3.183532,
+       36.767564
+      ],
+      [
+       -3.183455,
+       36.768299
+      ],
+      [
+       -3.183188,
+       36.768789
+      ],
+      [
+       -3.183149,
+       36.769493
+      ],
+      [
+       -3.18292,
+       36.769829
+      ],
+      [
+       -3.182805,
+       36.770319
+      ],
+      [
+       -3.182805,
+       36.771023
+      ],
+      [
+       -3.182537,
+       36.771329
+      ],
+      [
+       -3.182499,
+       36.771666
+      ],
+      [
+       -3.182498,
+       36.772585
+      ],
+      [
+       -3.182842,
+       36.77433
+      ],
+      [
+       -3.183147,
+       36.774575
+      ],
+      [
+       -3.183644,
+       36.774636
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "m20261223T180051",
+    "nombre": "04_Albuñol_20230922",
+    "fecha": "2023-09-22",
+    "registrado": "2026-12-23T18:00:51+01:00",
+    "localidad": "Rambla de Albuñol",
+    "municipio": "Albuñol",
+    "provincia": "Granada",
+    "descripcion": "Vuelo fotogrametrico para verificacion de FFEE en la obra de limpieza de cauces de la rambla del Albuñol por parte de la UGC de AMAYA",
+    "taxon": null,
+    "operador": "AMAYA",
+    "departamento": "UGC",
+    "tipo_vuelo": "Fotogrametria",
+    "piloto": "Mar Martínez",
+    "dron": "DJI Phantom 4 RTK",
+    "sensor": "RGB",
+    "altura_m": 120.0,
+    "altura_min_m": null,
+    "altura_max_m": null,
+    "altura_nota": null,
+    "gsd_cm_px": 4.4,
+    "n_imagenes": 364,
+    "centroide": [
+     -3.184246,
+     36.768413
+    ],
+    "centroide_origen": "hoja",
+    "area_ha": 20.29,
+    "imagen_url": "https://drive.google.com/file/d/1PlU-IEzmw6heW5qdKCjddk0w38K4-WjM/view",
+    "miniatura_url": "https://lh3.googleusercontent.com/d/1PlU-IEzmw6heW5qdKCjddk0w38K4-WjM=w480-rj",
+    "imagen_grande_url": "https://lh3.googleusercontent.com/d/1PlU-IEzmw6heW5qdKCjddk0w38K4-WjM=w1600-rj",
+    "pix4d_url": "https://cloud.pix4d.com/dataset/1642288/map?shareToken=0333b400-7145-4ada-ba34-a210b613b126",
+    "zona_id": null,
+    "zona_nombre": null,
+    "zona_n": null
    }
   },
   {
