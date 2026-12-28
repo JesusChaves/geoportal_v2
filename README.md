@@ -8,7 +8,7 @@ Repositorio de misiones aéreas con dron del operador **AMAYA** (departamento ID
 
 | Misiones | Superficie volada (suma) | Periodo | Última actualización |
 |---:|---:|---|---|
-| **103** | 9.709,3 ha | 15/09/2022 – 20/10/2026 | 24/12/2026 00:36 |
+| **216** | 16.407,5 ha | 15/09/2022 – 10/12/2026 | 28/12/2026 02:13 |
 
 ## Cómo funciona
 
@@ -33,41 +33,44 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 
 | Fecha | Misión | Localidad |
 |---|---|---|
+| 10/12/2026 | [20261210](https://jesuschaves.github.io/geoportal_v2/#m=m20261224T002800) | Itálica |
+| 22/10/2026 | [Presa de Rules](https://jesuschaves.github.io/geoportal_v2/#m=m20261223T144509) | Presa pantano de Rules |
 | 20/10/2026 | [20261020_IR_Navas_B05](https://jesuschaves.github.io/geoportal_v2/#m=m20261215T103926) | Las Navas Berrocal |
-| 02/06/2025 | [20250602_Laguna_Ruiz_Sanchez_PHOROS](https://jesuschaves.github.io/geoportal_v2/#m=m20250610T112347) | Laguna de Ruiz Sánchez (TM Ecija) |
-| 27/05/2025 | [20250527_Montes_Dunas_Odiel_Garcera](https://jesuschaves.github.io/geoportal_v2/#m=m20250610T113329) | Montes Dunas del Odiel (TM Palos de la Frontera. Huelva) |
-| 26/05/2025 | [20250526_Jardin_Dunas_Odiel](https://jesuschaves.github.io/geoportal_v2/#m=m20250610T115037) | Jardin botánico Dunas del Odiel |
-| 26/05/2025 | [20250526_HU_Tomamuestras](https://jesuschaves.github.io/geoportal_v2/#m=m20250529T095332) | Huelva |
+| 09/07/2026 | [20260709_Conteo_Pollos_MDO](https://jesuschaves.github.io/geoportal_v2/#m=m20261223T153806) | Isla de la Liebre (Marismas del Odiel). Balsa E2, E3 y E4 |
+| 30/06/2026 | [20260630_Conteo_Pollos_MDO](https://jesuschaves.github.io/geoportal_v2/#m=m20261223T153805) | Isla de la Liebre (Marismas del Odiel). Balsa E2, E3 y E4 |
 
 ### Por departamento
 
 | Departamento | Misiones |
 |---|---:|
-| IDi | 67 |
-| UGC | 35 |
-| Oficina Proyectos | 1 |
+| IDi | 158 |
+| UGC | 48 |
+| Cauces | 5 |
+| Oficina Proyectos | 3 |
+| Oficina Técnica | 2 |
 
 ### Por tipo de vuelo
 
 | Tipo de vuelo | Misiones |
 |---|---:|
-| Fotogrametria | 64 |
-| Fotogrametria e inspeccion | 28 |
-| Inspeccion | 6 |
-| Fotogrametria y audiovisual | 2 |
+| Fotogrametria | 122 |
+| Fotogrametria e inspeccion | 79 |
+| Inspeccion | 7 |
+| Fotogrametria y audiovisual | 4 |
 | Audiovisual | 1 |
 | Demostrativo | 1 |
+| Fotogrametria y 3D | 1 |
 | Toma de muestras | 1 |
 
 ### Por año
 
 | Año | Misiones |
 |---|---:|
-| 2026 | 1 |
-| 2025 | 21 |
-| 2024 | 8 |
-| 2023 | 26 |
-| 2022 | 47 |
+| 2026 | 29 |
+| 2025 | 32 |
+| 2024 | 27 |
+| 2023 | 80 |
+| 2022 | 48 |
 
 ## El visor
 

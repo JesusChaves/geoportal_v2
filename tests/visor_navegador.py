@@ -56,6 +56,13 @@ with sync_playwright() as p:
     ctx.route(re.compile(r"data/misiones\.geojson"), lambda r: r.fulfill(status=200, content_type="application/geo+json",
                                                                           body=json.dumps(datos_prueba)))
     pag = ctx.new_page()
+    # Imagen grande simulada (como las capturas reales de 1600 px) para probar el zoom.
+    # Se enruta antes de abrir la ficha, porque la ficha ya precarga la imagen grande.
+    from PIL import Image as _Img
+    grande = Path("/tmp/img_grande_prueba.jpg")
+    if not grande.exists():
+        _Img.new("RGB", (1600, 1000), (60, 110, 90)).save(grande, quality=70)
+    pag.route(re.compile(r"googleusercontent\.com/d/.*=w(1600|4000)"), lambda r: (imagenes_pedidas.append(r.request.url), r.fulfill(path=str(grande))))
     errs = []
     errores_consola(pag, errs)
     pag.goto(URL_HTTP)
@@ -91,12 +98,6 @@ with sync_playwright() as p:
     con_imagen = bool(primero.get("imagen_url"))
     comprobar(pag.locator("#ficha-figura").is_visible() == con_imagen, f"miniatura visible si la misión tiene imagen ({con_imagen})")
     if con_imagen:
-        # Imagen grande simulada (como las capturas reales de 1600 px) para probar el zoom.
-        from PIL import Image as _Img
-        grande = Path("/tmp/img_grande_prueba.jpg")
-        if not grande.exists():
-            _Img.new("RGB", (1600, 1000), (60, 110, 90)).save(grande, quality=70)
-        pag.route(re.compile(r"googleusercontent\.com/d/.*=w(1600|4000)"), lambda r: (imagenes_pedidas.append(r.request.url), r.fulfill(path=str(grande))))
         pag.click("#ficha-miniatura")
         pag.wait_for_timeout(400)
         comprobar(pag.evaluate("document.getElementById('visor-imagen').open"), "la miniatura abre el visor de imagen")
@@ -273,8 +274,8 @@ with sync_playwright() as p:
     comprobar(len(deps) >= 2, f"panel de simbología con departamentos ({deps})")
     pag.select_option("#s-dep", "IDi")
     n_idi = sum(1 for f in datos["features"] if f["properties"]["departamento"] == "IDi")
-    defecto = pag.evaluate("[...document.querySelectorAll('.leaflet-poligonos-pane path')].filter(p => p.getAttribute('stroke') === '#ffffff' && p.getAttribute('stroke-dasharray') && p.getAttribute('fill-opacity') === '0').length")
-    comprobar(defecto == n_idi, f"IDi por defecto sobre imagen: blanco discontinuo sin relleno ({defecto})")
+    defecto = pag.evaluate("[...document.querySelectorAll('.leaflet-poligonos-pane path')].filter(p => p.getAttribute('stroke') === '#1002cf' && p.getAttribute('stroke-dasharray') && (p.getAttribute('fill') || '').startsWith('url(')).length")
+    comprobar(defecto == n_idi, f"IDi por defecto sobre imagen: azul #1002cf discontinuo con rayado diagonal ({defecto})")
     colores_lista = set(pag.evaluate("[...document.querySelectorAll('.item')].map(i => i.style.getPropertyValue('--color'))"))
     comprobar("#ffffff" not in colores_lista, f"lista: ninguna barra blanca sobre el panel claro ({colores_lista})")
     vers = pag.evaluate("[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e => e.getAttribute('src') || e.getAttribute('href'))")
