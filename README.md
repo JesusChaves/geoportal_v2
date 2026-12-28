@@ -8,7 +8,7 @@ Repositorio de misiones aéreas con dron del operador **AMAYA** (departamento ID
 
 | Misiones | Superficie volada (suma) | Periodo | Última actualización |
 |---:|---:|---|---|
-| **216** | 16.407,5 ha | 15/09/2022 – 10/12/2026 | 28/12/2026 12:40 |
+| **217** | 16.485,5 ha | 15/09/2022 – 10/12/2026 | 28/12/2026 12:58 |
 
 ## Cómo funciona
 
@@ -35,15 +35,15 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 |---|---|---|
 | 10/12/2026 | [20261210](https://jesuschaves.github.io/geoportal_v2/#m=m20261224T002800) | Itálica |
 | 22/10/2026 | [Presa de Rules](https://jesuschaves.github.io/geoportal_v2/#m=m20261223T144509) | Presa pantano de Rules |
+| 21/10/2026 | [20261021_K05_T03_MANV](https://jesuschaves.github.io/geoportal_v2/#m=m20261228T125734) | Parcela K05 (Cinegeticas IR). Las Navas el Berrocal |
 | 20/10/2026 | [20261020_IR_Navas_B05](https://jesuschaves.github.io/geoportal_v2/#m=m20261215T103926) | Las Navas Berrocal |
 | 09/07/2026 | [20260709_Conteo_Pollos_MDO](https://jesuschaves.github.io/geoportal_v2/#m=m20261223T153806) | Isla de la Liebre (Marismas del Odiel). Balsa E2, E3 y E4 |
-| 30/06/2026 | [20260630_Conteo_Pollos_MDO](https://jesuschaves.github.io/geoportal_v2/#m=m20261223T153805) | Isla de la Liebre (Marismas del Odiel). Balsa E2, E3 y E4 |
 
 ### Por departamento
 
 | Departamento | Misiones |
 |---|---:|
-| IDi | 158 |
+| IDi | 159 |
 | UGC | 48 |
 | Cauces | 5 |
 | Oficina Proyectos | 3 |
@@ -53,7 +53,7 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 
 | Tipo de vuelo | Misiones |
 |---|---:|
-| Fotogrametria | 122 |
+| Fotogrametria | 123 |
 | Fotogrametria e inspeccion | 79 |
 | Inspeccion | 7 |
 | Fotogrametria y audiovisual | 4 |
@@ -66,7 +66,7 @@ Una misión nueva aparece en el visor en 1-2 minutos. Las filas con errores no s
 
 | Año | Misiones |
 |---|---:|
-| 2026 | 29 |
+| 2026 | 30 |
 | 2025 | 32 |
 | 2024 | 27 |
 | 2023 | 80 |
